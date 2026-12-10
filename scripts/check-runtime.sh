@@ -60,6 +60,7 @@ check_nvim() {
         XDG_CACHE_HOME="$TMP/cache" \
         nvim --headless -i NONE \
         '+lua if vim.v.errmsg ~= "" or not package.loaded["core.statusline"] then vim.cmd("cquit 1") end' \
+        "+lua local ok, err = pcall(dofile, [[$ROOT/scripts/test-nvim.lua]]); if not ok then print(err); vim.cmd('cquit 1') end" \
         '+qa!'
 }
 
