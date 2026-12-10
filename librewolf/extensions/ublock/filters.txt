@@ -1,18 +1,2 @@
-! ========================================
-! Website Typography — SF Compact
-! ========================================
-
-! Body & Interface
-*##:is(body,p,a,li,dt,dd,label,button,input,textarea,select,td,th,blockquote,figcaption):not(:is([class*="icon" i],[class*="material-symbol" i],.monaco-editor *,.cm-editor *,.ace_editor *,.xterm *,[role="img"])):style(font-family: "SF Compact", sans-serif !important;)
-
-! Headings & Display
-*##:is(h1,h2,h3,h4,h5,h6,[role="heading"]):style(font-family: "SF Compact Display", sans-serif !important;)
-
-! Heading text
-*##:is(h1,h2,h3,h4,h5,h6,[role="heading"]) :is(span,a,strong,b):not([class*="icon" i],[class*="material-symbol" i]):style(font-family: "SF Compact Display", sans-serif !important;)
-
-! Programming
-*##:is(pre,code,kbd,samp):not(:is(.monaco-editor *,.cm-editor *,.ace_editor *,.xterm *)):style(font-family: "Maple Mono", monospace !important;)
-
 ! YouTube — Vim controls
 www.youtube.com##+js(youtube-vim-controls)

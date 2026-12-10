@@ -1,0 +1,46 @@
+/* Global website typography.
+ * DuckDuckGo owns its typography through spectral-search.css.
+ */
+
+@-moz-document regexp("^https?://(?!(?:[^/?#]+\\.)?duckduckgo\\.com(?::[0-9]+)?(?:[/?#]|$)).*") {
+
+    /* Body and interface */
+
+    :is(
+        body, p, a, li, dt, dd,
+        label, button, input, textarea, select,
+        td, th, blockquote, figcaption
+    ):not(:is(
+        [class*="icon" i],
+        [class*="material-symbol" i],
+        .monaco-editor *,
+        .cm-editor *,
+        .ace_editor *,
+        .xterm *,
+        [role="img"]
+    )) {
+        font-family: "SF Compact", sans-serif !important;
+    }
+
+    /* Headings */
+
+    :is(h1, h2, h3, h4, h5, h6, [role="heading"]),
+    :is(h1, h2, h3, h4, h5, h6, [role="heading"])
+        :is(span, a, strong, b):not(
+            [class*="icon" i],
+            [class*="material-symbol" i]
+        ) {
+        font-family: var(--tn-display) !important;
+    }
+
+    /* Programming */
+
+    :is(pre, code, kbd, samp):not(:is(
+        .monaco-editor *,
+        .cm-editor *,
+        .ace_editor *,
+        .xterm *
+    )) {
+        font-family: var(--tn-mono) !important;
+    }
+}

@@ -12,7 +12,7 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 - Square corners and consistent typography
 - Sidebery vertical tabs and container-based panels
 - Vimium keyboard navigation
-- uBlock Origin custom typography filters
+- Native browser website typography
 - Native YouTube keyboard controls and seek animations
 - Configurable fingerprinting protection
 - No additional userscript extensions
@@ -43,6 +43,7 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
     ├── profile/
     │   ├── chrome/
     │   │   ├── tokens.css
+│   │   ├── typography.css
     │   │   ├── userChrome.css
     │   │   ├── userContent.css
     │   │   └── spectral-search.css
@@ -63,7 +64,8 @@ From the repository root, run:
 The installer creates relative symlinks, preserves existing
 files and supports repeated execution.
 
-Existing unmanaged configuration files are skipped.
+Existing unmanaged configuration files are preserved.
+Incomplete deployments return a nonzero exit status.
 Back them up before replacing them with repository files.
 
 The optional `profile/chrome/local.css` stylesheet is
@@ -116,8 +118,10 @@ with the tested configuration.
 
 ### uBlock Origin
 
-Provides content filtering, custom website typography
-and YouTube-specific keyboard controls.
+Provides content filtering and YouTube-specific keyboard controls.
+
+Website typography is managed natively through `typography.css`.
+DuckDuckGo uses its independent `spectral-search.css` theme.
 
 The filters.txt file mirrors the exported custom filters.
 
@@ -193,6 +197,9 @@ other available FPP protections.
 Run these commands from the librewolf directory.
 
 ## Known Limitations
+
+- DuckDuckGo navigation edge-fade selectors depend on upstream class names.
+- Global typography excludes DuckDuckGo and its subdomains.
 
 - Extension shortcut registration may require manual setup.
 - YouTube internal player APIs may change.
