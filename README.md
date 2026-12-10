@@ -96,6 +96,162 @@ For Neovim, install Node.js and Bun separately, then run `bash ~/.config/nvim/bo
 
 The check validates package presence, external assets and Stow conflicts, not all possible runtime behaviours. Nonzero means at least one check failed. On the development system, breeze-icons, qt6-wayland and xdg-desktop-portal-hyprland were still missing; installation was deferred. The full fresh-install workflow has not been tested. Qt palette rendering and Hyprpaper startup after portability changes still need verification. Hyprland automatically selects preferred monitor mode and position at scale 1; review scale, layout and DDC/CI brightness commands on other hardware.
 
+## Design System
+
+Spectral Glass uses the Tokyo Night palette with native,
+application-specific configuration.
+
+| Token | Color |
+| --- | --- |
+| Dark | `#16161e` |
+| Background | `#1a1b26` |
+| Surface | `#24283b` |
+| Selection | `#292e42` |
+| Border | `#414868` |
+| Foreground | `#c0caf5` |
+| Muted | `#9aa5ce` |
+| Inactive | `#565f89` |
+| Blue | `#7aa2f7` |
+| Cyan | `#7dcfff` |
+| Purple | `#bb9af7` |
+| Green | `#9ece6a` |
+| Yellow | `#e0af68` |
+| Orange | `#ff9e64` |
+| Red | `#f7768e` |
+
+### Visual Identity
+
+| Property | Configuration |
+| --- | --- |
+| Geometry | Square corners |
+| Floating borders | Single line |
+| Terminal | Maple Mono NF |
+| Status bar | Maple Mono NF |
+| Desktop typography | SF Compact |
+| Browser typography | SF Compact |
+| DuckDuckGo typography | SF Pro |
+| Icons | Kora Tokyo Night |
+| Transparency | Application-specific |
+| Blur | Application-specific |
+
+Applications retain native theme formats and intentional
+color variations. No runtime theme generator or background
+theme service is required.
+
+## Engineering Architecture
+
+| Component | Implementation |
+| --- | --- |
+| Desktop | Native Lua-based Hyprland configuration |
+| Deployment | GNU Stow with conflict detection |
+| Shell | Bash with shared persistent history |
+| Prompt | Starship |
+| Navigation | FZF and Zoxide |
+| Multiplexer | Tmux with application-aware navigation |
+| Editor | Pluginless Neovim |
+| Search | Asynchronous fd and ripgrep |
+| Language intelligence | Native LSP |
+| Code quality | Biome |
+| Syntax highlighting | Tree-sitter |
+| Statusline | Event-driven cached state |
+| Browser | LibreWolf with native CSS |
+| Content filtering | uBlock Origin |
+| Validation | Python and native application checks |
+| CI | GitHub Actions |
+
+## Validation
+
+Run from the repository root:
+
+```bash
+python3 -m unittest discover -s scripts -p 'test_*.py'
+python3 scripts/validate.py --strict
+./scripts/check-runtime.sh
+./scripts/test-install.sh
+```
+
+| Script | Responsibility |
+| --- | --- |
+| `scripts/validate.py` | Static configuration validation |
+| `scripts/test_validate.py` | Validator regression tests |
+| `scripts/check-runtime.sh` | Native configuration validation |
+| `scripts/test-nvim.lua` | Neovim behavioural regression tests |
+| `scripts/test-install.sh` | Isolated Arch deployment tests |
+
+### Verified Development Environment
+
+| Check | Result |
+| --- | --- |
+| Python regression tests | 21 passed |
+| Neovim behavioural tests | 8 passed |
+| Native configuration checks | 6 passed |
+| Static validation | 564 passed at the latest configuration audit |
+| Desktop deployment | 99 valid relative symlinks |
+| LibreWolf deployment | 6 required symlinks |
+| Optional browser stylesheet | 7 total symlinks |
+| Repeated deployment | Passed |
+| Existing file protection | Passed |
+| GitHub Actions | Passed before final documentation changes |
+
+Unsupported file formats are reported as skipped.
+
+GitHub Actions executes static validation and Python
+regression tests. Native runtime and installer integration
+tests are executed locally.
+
+Installer integration tests use temporary home directories
+and committed configuration files with the current installer.
+
+Neovim headless startup averaged approximately 15 ms in
+a small local benchmark. This is a measured observation,
+not a guaranteed startup time.
+
+## Security and Privacy
+
+- Read-only GitHub Actions repository permissions.
+- Disabled checkout credential persistence.
+- Immutable checkout action commit pinning.
+- Exact Neovim dependency versions.
+- Frozen Bun dependency lockfile.
+- Disabled package installation lifecycle scripts.
+- SHA-256 verification of Tree-sitter parser archives.
+- Commit-pinned Tree-sitter queries.
+- Commit-pinned browser scriptlet resources.
+- Private asset exclusion from Git.
+- Existing configuration conflict protection.
+- Historical credential-pattern screening.
+- Relative symlink validation.
+
+Review upstream software, AUR build files and project-local
+executables before trusting them.
+
+Repository screening covers common credential patterns.
+It is not a comprehensive security or dependency
+vulnerability assessment.
+
+LibreWolf fingerprinting settings intentionally prioritize
+keyboard compatibility while retaining available fingerprinting
+protections. See the browser documentation for details.
+
+## Known Limitations
+
+- A complete fresh Arch Linux installation remains unverified.
+- Native configuration checks do not cover every interactive behaviour.
+- Hardware-specific monitor and brightness settings may require adjustment.
+- The previously observed AMDGPU display-related I/O stall remains unresolved.
+- Large-project Neovim search memory usage is not comprehensively tested.
+- Actual language-server attachment and Git refresh races require further testing.
+- Tree-sitter archive availability depends on upstream.
+- Parser archive checksum mismatches intentionally stop installation.
+- DuckDuckGo selectors may change upstream.
+- YouTube internal player APIs may change upstream.
+- Third-party dependency vulnerabilities have not been comprehensively audited.
+- External themes and fonts require separate installation and licensing review.
+
+## Version History
+
+See [CHANGELOG.md](CHANGELOG.md) for notable changes.
+
 ## Maintenance
 
 Edit linked configuration files normally; Git tracks the repository copy.

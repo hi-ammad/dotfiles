@@ -65,11 +65,14 @@ Install Bun separately if it is not already available.
 Back up your existing Neovim configuration before installing.
 
 ```bash
-git clone https://github.com/hi-ammad/nvim-native.git ~/.config/nvim
+# Run from the Spectral Glass repository root.
 
-cd ~/.config/nvim
+stow --target="$HOME" --no-folding --simulate nvim
 
-bash bootstrap.sh
+# Resolve existing configuration conflicts first.
+stow --target="$HOME" --no-folding nvim
+
+bash ~/.config/nvim/bootstrap.sh
 
 nvim
 ```
@@ -113,7 +116,7 @@ nvim/
 | compiler | Compiler and errorformat configuration |
 | after | Filetype-specific configuration |
 | packages | Dependency manifests and lockfiles |
-| scripts | Dependency installation |
+| scripts | Dependency installation and health checks |
 
 ## Language Servers
 
@@ -207,7 +210,7 @@ The leader key is Space.
 | gy | Go to type definition |
 | gr | Find references |
 | K | Hover documentation |
-| Ctrl + s | Signature help |
+| Leader + ls | Signature help |
 | Leader + rn | Rename symbol |
 | Leader + ca | Code actions |
 | Leader + ds | Document symbols |
@@ -280,6 +283,24 @@ bash bootstrap.sh
 
 Dependency updates are intentional rather than automatic.
 
+Dependencies are installed using:
+
+```bash
+bun install --frozen-lockfile --ignore-scripts
+```
+
+Biome prefers project-local executables where available.
+
+TypeScript supports a native workspace server and an
+isolated legacy language-server fallback.
+
+Other configured language servers use isolated,
+editor-managed executables.
+
+The Tree-sitter parser archive is checksum-pinned,
+but its upstream URL is mutable. A checksum mismatch
+intentionally stops installation.
+
 ## Runtime Directories
 
 The configuration follows XDG Base Directory conventions.
@@ -297,11 +318,55 @@ Actual paths depend on the XDG environment and NVIM_APPNAME.
 
 ```vim
 :checkhealth
+:checkhealth native
 :checkhealth vim.lsp
 :checkhealth vim.treesitter
 :checkhealth vim.provider
 :checkhealth vim.deprecated
 ```
+
+## Resource Lifecycle
+
+The native editor uses:
+
+- Shared buffer validation utilities.
+- Protected picker initialization and cleanup.
+- Debounced asynchronous searches.
+- Cancellation of superseded search processes.
+- Generation-based stale callback protection.
+- Event-driven statusline updates.
+- Repository-level Git branch caching.
+- Buffer lifecycle cache cleanup.
+- Coalesced Netrw icon refreshes.
+
+No third-party Neovim plugins or testing frameworks
+are required.
+
+## Regression Tests
+
+From the dotfiles repository root:
+
+```bash
+./scripts/check-runtime.sh
+```
+
+The native validator runs Neovim in an isolated
+XDG environment and executes behavioural tests.
+
+| Test | Responsibility |
+| --- | --- |
+| Regular buffer detection | File buffer validation |
+| Scratch buffer exclusion | Finder correctness |
+| Modified buffer protection | Unsaved changes |
+| Picker filtering and cleanup | Selection and resource lifecycle |
+| Debounce and stale callbacks | Asynchronous search correctness |
+| Late callback after closure | Closed resource protection |
+| Statusline rendering | Valid statusline output |
+| Modified indicator | Buffer modification state |
+
+The test suite does not comprehensively cover actual
+language-server attachment, interactive rendering,
+large-project search memory usage or Git refresh races.
 
 ## Performance
 
