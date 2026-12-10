@@ -1,0 +1,69 @@
+# Desktop
+hyprland
+hyprlock
+hyprpaper
+hyprpolkitagent
+waybar
+rofi
+swaync
+qt6ct
+nwg-look
+nautilus
+
+# Terminal and shell
+ghostty
+tmux
+starship
+eza
+zoxide
+fzf
+fd
+fastfetch
+btop
+yazi
+
+# Desktop utilities
+cava
+cliphist
+wl-clipboard
+grim
+slurp
+ddcutil
+networkmanager
+wireplumber
+pipewire
+pavucontrol
+resvg
+
+# Development and configuration
+git
+stow
+python
+neovim
+tree-sitter-cli
+jq
+base-devel
+
+# Fonts and fallback icons
+noto-fonts
+hicolor-icon-theme
+breeze-icons
+ripgrep
+curl
+unzip
+libnotify
+pacman-contrib
+
+noto-fonts-emoji
+fontconfig
+gtk3
+gtk4
+qt6-wayland
+loupe
+
+# Runtime dependencies
+bash
+perl
+pipewire-pulse
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk

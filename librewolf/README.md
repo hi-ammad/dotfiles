@@ -1,0 +1,203 @@
+# LibreWolf
+
+A minimal, keyboard-driven LibreWolf configuration designed
+for Arch Linux and Hyprland, using the Tokyo Night color palette.
+
+## Features
+
+- Tokyo Night browser appearance
+- Square corners and consistent typography
+- Sidebery vertical tabs and container-based panels
+- Vimium keyboard navigation
+- uBlock Origin custom typography filters
+- Native YouTube keyboard controls and seek animations
+- Configurable fingerprinting protection
+- No additional userscript extensions
+
+## Dependencies
+
+- LibreWolf
+- Sidebery
+- Vimium
+- uBlock Origin
+- SF Compact
+- Maple Mono
+
+## Directory Structure
+
+    librewolf/
+    ├── extensions/
+    │   ├── sidebery/
+    │   │   └── settings.json
+    │   ├── ublock/
+    │   │   ├── filters.txt
+    │   │   ├── scriptlets.js
+    │   │   └── settings.json
+    │   └── vimium/
+    │       └── settings.json
+    ├── profile/
+    │   ├── chrome/
+    │   │   ├── tokens.css
+    │   │   ├── userChrome.css
+    │   │   └── userContent.css
+    │   └── user.js
+    └── README.md
+
+## Installation
+
+Launch LibreWolf once to initialize a browser profile.
+
+Open `about:profiles` and locate the active profile's
+root directory. Close LibreWolf before linking configuration files.
+
+Run the following commands from Bash, replacing PROFILE
+with the actual profile directory:
+
+    REPO="$HOME/Developer/dotfiles/librewolf"
+    PROFILE="/path/to/active/profile"
+
+    test -d "$PROFILE" &&
+    ln -s "$REPO/profile/chrome" "$PROFILE/chrome" &&
+    ln -s "$REPO/profile/user.js" "$PROFILE/user.js"
+
+Back up existing chrome and user.js files before linking.
+Do not overwrite existing profile configurations blindly.
+
+Restart LibreWolf.
+
+## Extensions
+
+Install Sidebery, Vimium and uBlock Origin.
+
+Import each extension's settings.json using its
+built-in backup and restore interface.
+
+Browser-registered extension shortcuts may require
+manual configuration through about:addons.
+
+### Sidebery
+
+Provides vertical tabs and separate container-based panels:
+
+- Development
+- Work
+- AI
+- Personal
+- Banking
+- Shopping
+
+Browsing snapshots and favicon caches are excluded
+from the repository.
+
+### Vimium
+
+Uses native Vim-style navigation with customized
+tab switching and Tokyo Night styling.
+
+| Key | Action |
+| --- | --- |
+| h | Scroll left |
+| j | Scroll down |
+| k | Scroll up |
+| l | Scroll right |
+| J | Next tab |
+| K | Previous tab |
+| f | Link hints |
+| / | Find |
+
+No YouTube-specific exclusion rule is required
+with the tested configuration.
+
+### uBlock Origin
+
+Provides content filtering, custom website typography
+and YouTube-specific keyboard controls.
+
+The filters.txt file mirrors the exported custom filters.
+
+## YouTube Keyboard Controls
+
+| Shortcut | Action |
+| --- | --- |
+| Alt+h | Seek backward 10 seconds |
+| Alt+l | Seek forward 10 seconds |
+| Alt+j | Decrease volume by 5% |
+| Alt+k | Increase volume by 5% |
+| j/k | Vimium scrolling |
+| J/K | Vimium tab switching |
+| Ctrl+j/k | Search suggestion navigation (verify locally) |
+
+The scriptlet reuses YouTube's native seek animations.
+No custom animation, overlay or recurring timer is used.
+
+Native player APIs and event listener ordering may
+change with browser, extension or YouTube updates.
+
+## Custom Scriptlet Loading
+
+Enable custom filters and the required trusted-filter
+option in uBlock Origin.
+
+For local development, run:
+
+    cd ~/Developer/dotfiles/librewolf/extensions/ublock
+    python3 -m http.server 8765 --bind 127.0.0.1
+
+Set the following uBlock Origin advanced preference:
+
+    userResourcesLocation http://127.0.0.1:8765/scriptlets.js
+
+Ensure My Filters contains:
+
+    www.youtube.com##+js(youtube-vim-controls)
+
+Refresh uBlock Origin resources and reload YouTube
+after modifying the scriptlet.
+
+Only load scriptlets from sources you control and trust.
+
+Serverless resource loading is deferred until the
+repository is published. A reviewed, commit-pinned
+remote resource URL is the intended production approach.
+
+## Privacy
+
+This configuration uses Fingerprinting Protection (FPP)
+instead of Resist Fingerprinting (RFP).
+
+    privacy.resistFingerprinting = false
+    privacy.fingerprintingProtection = true
+    privacy.fingerprintingProtection.overrides = +AllTargets,-KeyboardEvents
+
+Keyboard event protection is disabled to preserve
+Alt-based shortcuts.
+
+FPP is not equivalent to RFP. This configuration
+prioritizes keyboard compatibility while retaining
+other available FPP protections.
+
+## Validation
+
+    node --check profile/user.js
+    node --check extensions/ublock/scriptlets.js
+
+    for file in extensions/*/settings.json; do
+        jq empty "$file"
+    done
+
+Run these commands from the librewolf directory.
+
+## Known Limitations
+
+- Custom scriptlet loading currently requires a local HTTP server.
+- Extension shortcut registration may require manual setup.
+- YouTube internal player APIs may change.
+- Fresh-profile restoration has not yet been fully tested.
+
+## Design
+
+- Theme: Tokyo Night
+- Interface font: SF Compact
+- Monospace font: Maple Mono
+- Geometry: Square corners
+- Navigation: Keyboard-first

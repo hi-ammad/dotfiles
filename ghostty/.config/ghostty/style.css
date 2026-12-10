@@ -1,0 +1,12 @@
+/* Spectral Glass — Ghostty */
+
+window.background {
+    background-color: transparent;
+    background-image: none;
+}
+
+/* Quick Terminal */
+window.background.quick-terminal {
+    border: 1px solid #565f89;
+    border-radius: 0;
+}

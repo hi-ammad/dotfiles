@@ -1,0 +1,36 @@
+{
+    "parsers": {
+        "architecture": "x86_64",
+        "url": "https://github.com/anasrar/nvim-treesitter-parser-bin/releases/download/linux/all.zip",
+        "sha256": "739ae10705a6055e95df5c71a902c9bb42130ec41f8315d720d758b9fcb31c5e",
+        "languages": [
+            "javascript",
+            "typescript",
+            "tsx",
+            "html",
+            "css",
+            "scss",
+            "json",
+            "jsonc",
+            "bash",
+            "yaml",
+            "toml",
+            "sql",
+            "regex",
+            "jsdoc",
+            "dockerfile",
+            "comment",
+            "graphql",
+            "prisma",
+            "gitignore",
+            "gitcommit",
+            "git_config",
+            "diff",
+            "hyprlang"
+        ],
+        "queries": {
+            "repository": "https://github.com/nvim-treesitter/nvim-treesitter.git",
+            "commit": "cf12346a3414fa1b06af75c79faebe7f76df080a"
+        }
+    }
+}

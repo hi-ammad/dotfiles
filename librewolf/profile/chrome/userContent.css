@@ -1,0 +1,122 @@
+@import url("tokens.css");
+
+/* Tokyo Night — Internal Pages */
+
+@-moz-document url-prefix("about:") {
+
+    /* Theme */
+
+    :root {
+        color-scheme: dark !important;
+
+        --in-content-page-background: var(--tn-bg) !important;
+        --in-content-page-color: var(--tn-fg) !important;
+
+        --background-color-canvas: var(--tn-bg) !important;
+        --background-color-box: var(--tn-surface) !important;
+        --background-color-box-info: var(--tn-surface) !important;
+        --background-color-information: var(--tn-selection) !important;
+
+        --text-color: var(--tn-fg) !important;
+        --text-color-deemphasized: var(--tn-muted) !important;
+
+        --color-accent-primary: var(--tn-blue) !important;
+        --color-accent-primary-hover: var(--tn-cyan) !important;
+        --color-accent-secondary: var(--tn-cyan) !important;
+
+        --border-color: var(--tn-border) !important;
+        --border-color-deemphasized: var(--tn-selection) !important;
+
+        --button-background-color-muted: var(--tn-selection) !important;
+        --button-text-color-ghost-disabled: var(--tn-muted) !important;
+
+        --table-background-color: var(--tn-surface) !important;
+        --table-border-color: var(--tn-border) !important;
+        --table-header-background-color: var(--tn-selection) !important;
+        --table-row-background-color-alternate: var(--tn-surface) !important;
+
+        --border-radius-small: 0px !important;
+        --border-radius-medium: 0px !important;
+        --border-radius-large: 0px !important;
+    }
+
+    /* Base */
+
+    html,
+    body {
+        background-color: var(--tn-bg) !important;
+        color: var(--tn-fg) !important;
+        font-family: var(--tn-font) !important;
+        font-weight: 400 !important;
+        font-variant-ligatures: contextual common-ligatures !important;
+    }
+
+    * {
+        border-radius: var(--tn-radius) !important;
+        corner-shape: square !important;
+    }
+
+    /* Typography */
+
+    input,
+    button,
+    textarea,
+    select,
+    label {
+        font-family: var(--tn-font) !important;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--tn-display) !important;
+        font-weight: 600 !important;
+    }
+
+    button,
+    .button,
+    select {
+        font-weight: 500 !important;
+    }
+
+    pre,
+    code,
+    kbd,
+    samp {
+        font-family: var(--tn-mono) !important;
+    }
+
+    /* Content */
+
+    #preferences-root,
+    #mainPrefPane,
+    .main-content,
+    .sticky-container,
+    .navigation,
+    .pane-container,
+    #categories {
+        background-color: transparent !important;
+    }
+
+    /* Selection */
+
+    ::selection {
+        background-color: var(--tn-border) !important;
+        color: var(--tn-fg) !important;
+    }
+}
+
+/* ChatGPT — Content Fade Fix */
+
+@-moz-document domain("chatgpt.com") {
+    [class*="--app-shell-content-fade-opacity"] {
+        --app-shell-content-fade-opacity: 0 !important;
+    }
+}
+
+/* Global — Square Corners */
+
+*,
+*::before,
+*::after {
+    border-radius: 0 !important;
+    corner-shape: square !important;
+}

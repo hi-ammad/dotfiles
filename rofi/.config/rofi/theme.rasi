@@ -1,0 +1,106 @@
+
+/* Spectral Identity — Rofi */
+
+@import "colors.rasi"
+
+/* Global */
+
+* {
+    font: "Maple Mono NF 13";
+
+    background-color: transparent;
+    text-color: @foreground;
+
+    border: 0;
+    border-radius: 0;
+}
+
+/* Window */
+
+window {
+    location: center;
+    anchor: center;
+    width: 480px;
+
+    transparency: "real";
+    background-color: @glass;
+
+    border: 0;
+    padding: 12px;
+}
+
+/* Layout */
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+/* Search */
+
+inputbar {
+    children: [ prompt, entry ];
+
+    background-color: @surface;
+
+    padding: 12px;
+    spacing: 12px;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search...";
+    placeholder-color: @muted;
+    text-color: @foreground;
+}
+
+/* Results */
+
+listview {
+    lines: 7;
+    columns: 1;
+
+    spacing: 4px;
+
+    scrollbar: false;
+    fixed-height: true;
+}
+
+/* Application */
+
+element {
+    children: [ element-icon, element-text ];
+
+    padding: 10px;
+    spacing: 12px;
+
+    border: 0 0 0 2px;
+    border-color: transparent;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected.normal {
+    background-color: @selection;
+    text-color: @accent;
+
+    border-color: @accent;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

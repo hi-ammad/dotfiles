@@ -1,0 +1,442 @@
+
+/* Spectral Identity — Tokyo Night */
+
+/* Palette */
+
+@define-color bg        #1a1b26;
+@define-color dark      #16161e;
+@define-color surface   #292e42;
+@define-color border    #414868;
+@define-color fg        #c0caf5;
+@define-color secondary #9aa5ce;
+@define-color muted     #565f89;
+@define-color blue      #7aa2f7;
+@define-color cyan      #7dcfff;
+@define-color red       #f7768e;
+
+:root {
+    --cc-bg: rgba(26, 27, 38, 0.75);
+    --noti-bg: 41, 46, 66;
+    --noti-bg-alpha: 1;
+    --noti-bg-darker: #16161e;
+    --noti-bg-hover: #414868;
+    --noti-bg-focus: #292e42;
+    --noti-border-color: transparent;
+    --noti-close-bg: #292e42;
+    --noti-close-bg-hover: #414868;
+    --text-color: #c0caf5;
+    --text-color-disabled: #565f89;
+    --bg-selected: #7aa2f7;
+    --border-radius: 0px;
+    --border: none;
+    --notification-shadow: none;
+    --font-size-body: 13px;
+    --font-size-summary: 13px;
+    --notification-group-icon-size: 24px;
+}
+
+/* Global */
+
+* {
+    font-family: "Maple Mono NF",
+                 "Maple Mono",
+                 "Symbols Nerd Font",
+                 monospace;
+
+    font-size: 13px;
+    font-weight: 400;
+    color: @fg;
+
+    min-height: 0;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Windows */
+
+window,
+notificationwindow,
+blankwindow,
+.blank-window,
+.floating-notifications {
+    background: transparent;
+    background-image: none;
+    outline: none;
+}
+
+/* Control Center */
+
+.control-center {
+    background: rgba(26, 27, 38, 0.75);
+    margin: 0;
+    padding: 12px;
+    outline: none;
+}
+
+.control-center-list,
+.control-center-list > scrolledwindow,
+.control-center-list > scrolledwindow > viewport {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+.control-center-list-placeholder {
+    color: @secondary;
+    opacity: 1;
+}
+
+/* Buttons */
+
+button {
+    background: transparent;
+    background-image: none;
+    color: @fg;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 5px 8px;
+}
+
+button:hover {
+    background: @surface;
+    color: @cyan;
+}
+
+button:active {
+    background: @border;
+    color: @blue;
+}
+
+button:focus-visible {
+    outline: 1px solid @blue;
+    outline-offset: -1px;
+}
+
+button:disabled {
+    color: @muted;
+}
+
+/* Widgets */
+
+.widget {
+    background: transparent;
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+/* Title */
+
+.widget-title {
+    margin: 0 0 10px;
+    padding: 0 0 8px;
+
+    border-bottom: 1px solid @surface;
+}
+
+.widget-title > label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.widget-title > button {
+    background: @surface;
+    color: @secondary;
+
+    font-size: 12px;
+    padding: 6px 10px;
+}
+
+.widget-title > button:hover {
+    background: @border;
+    color: @blue;
+}
+
+/* Do Not Disturb */
+
+.widget-dnd {
+    background: @surface;
+    margin: 0 0 10px;
+    padding: 10px;
+}
+
+.widget-dnd > switch {
+    background: @border;
+    background-image: none;
+
+    min-width: 30px;
+    min-height: 14px;
+
+    padding: 2px;
+}
+
+.widget-dnd > switch slider {
+    background: @secondary;
+    background-image: none;
+
+    min-width: 12px;
+    min-height: 12px;
+}
+
+.widget-dnd > switch:checked {
+    background: @blue;
+}
+
+.widget-dnd > switch:checked slider {
+    background: @dark;
+}
+
+/* Notification Layout */
+
+.notification-row,
+.notification-row:hover,
+.notification-row:focus {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    outline: none;
+}
+
+.notification-row .notification-background {
+    background: transparent;
+    margin: 0;
+    padding: 3px 0;
+}
+
+.notification-row .notification-background .notification {
+    background: @surface;
+    margin: 0;
+    padding: 0;
+}
+
+.notification-row:hover .notification-background .notification {
+    background: @border;
+}
+
+.notification-row:focus .notification-background .notification {
+    outline: 1px solid @blue;
+    outline-offset: -1px;
+}
+
+.notification-row .notification-background .notification.critical {
+    border-left: 2px solid @red;
+}
+
+.notification-row .notification-background .notification
+.notification-default-action {
+    background: transparent;
+    margin: 0;
+    padding: 10px;
+}
+
+.notification-row .notification-background .notification
+.notification-default-action:hover {
+    background: transparent;
+}
+
+.notification-content {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+.notification-content .image {
+    margin: 0 8px 0 0;
+}
+
+.notification-content .app-icon {
+    -gtk-icon-shadow: none;
+}
+
+/* Notification Typography */
+
+.notification-content .text-box .summary {
+    color: @fg;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+}
+
+.notification-content .text-box .body {
+    color: @secondary;
+    font-size: 12px;
+    background: transparent;
+}
+
+.notification-content .text-box .time {
+    color: @secondary;
+    font-size: 11px;
+    margin-right: 20px;
+    background: transparent;
+}
+
+.notification.critical .notification-content .text-box .summary {
+    color: @red;
+}
+
+/* Notification Actions */
+
+.notification-alt-actions {
+    background: transparent;
+    padding: 0 8px 8px;
+}
+
+.notification-action {
+    background: transparent;
+    margin: 2px;
+    padding: 0;
+}
+
+.notification-action > button {
+    background: @dark;
+    padding: 5px 8px;
+}
+
+.notification-action > button:hover {
+    background: @border;
+    color: @cyan;
+}
+
+/* Close Button */
+
+.notification-row .close-button,
+.close-button {
+    background: transparent;
+    color: @secondary;
+
+    min-width: 18px;
+    min-height: 18px;
+
+    padding: 0;
+    margin: 4px;
+}
+
+.notification-row .close-button:hover,
+.close-button:hover {
+    background: @red;
+    color: @dark;
+}
+
+/* Notification Groups */
+
+.notification-group {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+.notification-group .notification-group-headers {
+    margin: 4px 0;
+    padding: 0;
+}
+
+.notification-group .notification-group-header {
+    color: @secondary;
+    font-size: 12px;
+}
+
+.notification-group .notification-group-icon {
+    color: @blue;
+    -gtk-icon-size: 24px;
+}
+
+.notification-group .notification-group-buttons {
+    margin: 0;
+    padding: 0;
+}
+
+.notification-group .notification-group-buttons button {
+    background: transparent;
+    color: @secondary;
+
+    min-width: 22px;
+    min-height: 22px;
+
+    margin: 0 0 0 2px;
+    padding: 2px;
+}
+
+.notification-group .notification-group-buttons button:hover {
+    background: @surface;
+    color: @cyan;
+}
+
+.notification-group .notification-group-close-button .close-button {
+    margin: 4px;
+}
+
+/* Inline Reply */
+
+.inline-reply-entry {
+    background: @dark;
+    padding: 6px;
+}
+
+.inline-reply-entry:focus {
+    outline: 1px solid @blue;
+    outline-offset: -1px;
+}
+
+.inline-reply-button {
+    background: @surface;
+    color: @blue;
+}
+
+/* Progress Bars */
+
+progressbar trough {
+    background: @dark;
+    min-height: 3px;
+}
+
+progressbar progress {
+    background: @blue;
+    min-height: 3px;
+}
+
+/* Scrollbar */
+
+scrollbar,
+scrollbar trough {
+    background: transparent;
+    background-image: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+scrollbar.vertical,
+scrollbar.vertical trough {
+    min-width: 3px;
+}
+
+scrollbar.vertical slider {
+    background: @muted;
+    background-image: none;
+
+    min-width: 3px;
+    min-height: 24px;
+
+    padding: 0;
+    margin: 0;
+}
+
+scrollbar.vertical slider:hover {
+    background: @blue;
+}
+
+/* Tooltips */
+
+tooltip {
+    background: @bg;
+    color: @fg;
+}
+
+tooltip label {
+    font-size: 12px;
+    padding: 6px;
+}

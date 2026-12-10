@@ -1,0 +1,23 @@
+configuration {
+    modi: "drun,run,window";
+
+    show-icons: true;
+    icon-theme: "kora-tokyonight";
+
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+
+    drun-display-format: "{name}";
+
+    matching: "fuzzy";
+    sort: true;
+
+    kb-row-up: "Up,Control+k";
+    kb-row-down: "Down,Control+j";
+    kb-remove-to-eol: "";
+    kb-accept-entry: "Return";
+    kb-cancel: "Escape";
+}
+
+@theme "theme.rasi"

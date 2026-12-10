@@ -1,0 +1,16 @@
+{
+    "name": "syed-native-neovim-tools",
+    "version": "1.0.0",
+    "private": true,
+    "dependencies": {
+        "@biomejs/biome": "2.6.10",
+        "@olrtg/emmet-language-server": "2.8.0",
+        "@tailwindcss/language-server": "0.16.0",
+        "bash-language-server": "5.8.1",
+        "dockerfile-language-server-nodejs": "0.15.0",
+        "typescript": "6.0.3",
+        "typescript-language-server": "6.1.0",
+        "vscode-langservers-extracted": "4.10.0",
+        "yaml-language-server": "2.0.0"
+    }
+}

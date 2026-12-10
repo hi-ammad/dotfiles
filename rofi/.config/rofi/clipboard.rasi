@@ -1,0 +1,26 @@
+/* Spectral Glass — Clipboard */
+
+@import "theme.rasi"
+
+window {
+    width: 720px;
+}
+
+entry {
+    placeholder: "Search history...";
+}
+
+listview {
+    lines: 10;
+    fixed-height: false;
+}
+
+element {
+    children: [ element-text ];
+    padding: 6px 10px;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}

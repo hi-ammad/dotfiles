@@ -1,0 +1,55 @@
+{
+  "timeStamp": 1796926348314,
+  "version": "1.77.4",
+  "userSettings": {
+    "advancedUserEnabled": true,
+    "importedLists": [],
+    "popupPanelSections": 31,
+    "userFiltersTrusted": true
+  },
+  "selectedFilterLists": [
+    "user-filters",
+    "ublock-filters",
+    "ublock-badware",
+    "ublock-privacy",
+    "ublock-quick-fixes",
+    "ublock-unbreak",
+    "easylist",
+    "easyprivacy",
+    "LegitimateURLShortener",
+    "adguard-spyware-url",
+    "urlhaus-1",
+    "curben-phishing",
+    "plowe-0"
+  ],
+  "hiddenSettings": {
+    "userResourcesLocation": "http://127.0.0.1:8765/scriptlets.js"
+  },
+  "whitelist": [
+    "chrome-extension-scheme",
+    "moz-extension-scheme"
+  ],
+  "dynamicFilteringString": "behind-the-scene * * noop\nbehind-the-scene * inline-script noop\nbehind-the-scene * 1p-script noop\nbehind-the-scene * 3p-script noop\nbehind-the-scene * 3p-frame noop\nbehind-the-scene * image noop\nbehind-the-scene * 3p noop",
+  "urlFilteringString": "",
+  "hostnameSwitchesString": "no-large-media: behind-the-scene false\nno-remote-fonts: * true\nno-csp-reports: * true",
+  "userFilters": [
+    "! ========================================",
+    "! Website Typography — SF Compact",
+    "! ========================================",
+    "",
+    "! Body & Interface",
+    "*##:is(body,p,a,li,dt,dd,label,button,input,textarea,select,td,th,blockquote,figcaption):not(:is([class*=\"icon\" i],[class*=\"material-symbol\" i],.monaco-editor *,.cm-editor *,.ace_editor *,.xterm *,[role=\"img\"])):style(font-family: \"SF Compact\", sans-serif !important;)",
+    "",
+    "! Headings & Display",
+    "*##:is(h1,h2,h3,h4,h5,h6,[role=\"heading\"]):style(font-family: \"SF Compact Display\", sans-serif !important;)",
+    "",
+    "! Heading text",
+    "*##:is(h1,h2,h3,h4,h5,h6,[role=\"heading\"]) :is(span,a,strong,b):not([class*=\"icon\" i],[class*=\"material-symbol\" i]):style(font-family: \"SF Compact Display\", sans-serif !important;)",
+    "",
+    "! Programming",
+    "*##:is(pre,code,kbd,samp):not(:is(.monaco-editor *,.cm-editor *,.ace_editor *,.xterm *)):style(font-family: \"Maple Mono\", monospace !important;)",
+    "",
+    "! YouTube — Vim controls",
+    "www.youtube.com##+js(youtube-vim-controls)"
+  ]
+}

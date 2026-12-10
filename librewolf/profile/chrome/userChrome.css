@@ -1,0 +1,204 @@
+@import url("tokens.css");
+
+/* Tokyo Night — Browser Interface */
+
+/* Theme */
+
+:root {
+    font-family: var(--tn-font) !important;
+    font-weight: 500 !important;
+
+    --toolbar-bgcolor: var(--tn-bg) !important;
+    --toolbar-color: var(--tn-fg) !important;
+
+    --toolbar-field-background-color: var(--tn-dark) !important;
+    --toolbar-field-color: var(--tn-fg) !important;
+
+    --toolbarbutton-icon-fill: var(--tn-muted) !important;
+    --toolbarbutton-hover-background: var(--tn-selection) !important;
+    --toolbarbutton-active-background: var(--tn-border) !important;
+
+    --border-radius-xsmall: var(--tn-radius) !important;
+    --border-radius-small: var(--tn-radius) !important;
+    --border-radius-medium: var(--tn-radius) !important;
+    --border-radius-large: var(--tn-radius) !important;
+    --border-radius-xlarge: var(--tn-radius) !important;
+
+    --panel-border-radius: var(--tn-radius) !important;
+    --arrowpanel-border-radius: var(--tn-radius) !important;
+    --toolbarbutton-border-radius: var(--tn-radius) !important;
+    --tab-border-radius: var(--tn-radius) !important;
+
+    --arrowpanel-background: var(--tn-bg) !important;
+    --arrowpanel-color: var(--tn-fg) !important;
+    --arrowpanel-border-color: var(--tn-border) !important;
+}
+
+/* Geometry */
+
+* {
+    border-radius: var(--tn-radius) !important;
+    corner-shape: square !important;
+}
+
+/* Typography */
+
+#urlbar,
+#urlbar-input,
+#sidebar-box,
+#PersonalToolbar,
+.tabbrowser-tab,
+toolbarbutton,
+menupopup,
+menuitem,
+panel {
+    font-family: var(--tn-font) !important;
+    font-size: var(--tn-font-size) !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+}
+
+/* Toolbar */
+
+#navigator-toolbox,
+#nav-bar,
+#PersonalToolbar {
+    background-color: var(--tn-bg) !important;
+}
+
+#navigator-toolbox {
+    border-bottom: 1px solid var(--tn-selection) !important;
+}
+
+/* Content containers */
+
+#browser,
+#appcontent,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserStack,
+.browserContainer,
+browser {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hide redundant native UI */
+
+#TabsToolbar,
+#sidebar-main,
+#sidebar-header,
+#sidebar-panel-header {
+    display: none !important;
+}
+
+/* Sidebery */
+
+#sidebar-box {
+    width: var(--tn-sidebar-width) !important;
+    min-width: var(--tn-sidebar-width) !important;
+    max-width: var(--tn-sidebar-width) !important;
+    padding-inline-start: 0 !important;
+}
+
+#sidebar-box,
+#sidebar {
+    background-color: var(--tn-bg) !important;
+    box-shadow: none !important;
+}
+
+#sidebar-splitter {
+    width: 1px !important;
+    background-color: var(--tn-selection) !important;
+    border: none !important;
+}
+
+/* Address bar */
+
+#urlbar-background {
+    background-color: var(--tn-dark) !important;
+    border: none !important;
+}
+
+#urlbar[open] #urlbar-background {
+    background-color: var(--tn-bg) !important;
+    border: 1px solid var(--tn-border) !important;
+}
+
+#urlbar,
+.urlbarView {
+    --urlbarView-highlight-background: var(--tn-selection) !important;
+    --urlbarView-highlight-color: var(--tn-fg) !important;
+    --urlbarView-hover-background: var(--tn-surface) !important;
+
+    --urlbarview-background-color-selected: var(--tn-selection) !important;
+    --urlbarview-background-color-hover: var(--tn-surface) !important;
+    --urlbarview-text-color-selected: var(--tn-fg) !important;
+
+    --autocomplete-popup-highlight-background: var(--tn-selection) !important;
+    --autocomplete-popup-highlight-color: var(--tn-fg) !important;
+}
+
+/* Address bar suggestions */
+
+.urlbarView {
+    background-color: var(--tn-bg) !important;
+    color: var(--tn-fg) !important;
+}
+
+.urlbarView-row,
+.urlbarView-row-inner {
+    background-color: transparent !important;
+    color: var(--tn-fg) !important;
+}
+
+.urlbarView-row:hover:not([selected]) {
+    background-color: var(--tn-surface) !important;
+}
+
+.urlbarView-row[selected],
+.urlbarView-row[selected] .urlbarView-row-inner {
+    background-color: var(--tn-selection) !important;
+    color: var(--tn-fg) !important;
+}
+
+.urlbarView-title,
+.urlbarView-title strong,
+.urlbarView-url strong {
+    color: var(--tn-fg) !important;
+}
+
+.urlbarView-url {
+    color: var(--tn-blue) !important;
+    opacity: 1 !important;
+}
+
+.urlbarView-action,
+.urlbarView-title-separator,
+.urlbarView-tags {
+    color: var(--tn-muted) !important;
+    opacity: 1 !important;
+}
+
+.urlbarView-title strong,
+.urlbarView-url strong {
+    font-weight: 600 !important;
+}
+
+.urlbarView-favicon,
+.urlbarView-type-icon {
+    opacity: 1 !important;
+}
+
+#urlbar-input::selection {
+    background-color: var(--tn-border) !important;
+    color: var(--tn-fg) !important;
+}
+
+/* Menus */
+
+menupopup {
+    --panel-background: var(--tn-bg) !important;
+    --panel-color: var(--tn-fg) !important;
+    --panel-border-color: var(--tn-border) !important;
+}

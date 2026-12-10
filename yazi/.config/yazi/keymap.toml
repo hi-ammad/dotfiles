@@ -1,0 +1,19 @@
+[mgr]
+prepend_keymap = [
+    # Development
+    { on = "<C-e>", run = "shell --block -- nvim .", desc = "Open Neovim here" },
+    { on = "<C-t>", run = "shell --orphan -- ghostty --working-directory=.", desc = "Open Ghostty here" },
+    { on = ["e", "f"], run = "shell --block -- nvim %s", desc = "Edit selected files" },
+    { on = ["g", "r"], run = 'shell -- root=$(git rev-parse --show-toplevel) && ya emit cd "$root"', desc = "Git root" },
+
+    # Media
+    { on = ["m", "p"], run = "shell --orphan -- vlc --one-instance --no-playlist-enqueue %s", desc = "Play in VLC" },
+    { on = ["m", "a"], run = "shell --orphan -- vlc --one-instance --playlist-enqueue %s", desc = "Add to VLC playlist" },
+
+    # Archives
+    { on = ["c", "z"], run = "shell --block --interactive --cursor=7 -- zip -r .zip %s", desc = "Compress to ZIP" },
+    { on = ["c", "7"], run = "shell --block --interactive --cursor=5 -- 7z a .7z %s", desc = "Compress to 7z" },
+
+    # Shell
+    { on = "!", run = 'shell --block -- "$SHELL"', desc = "Open shell here" },
+]

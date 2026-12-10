@@ -1,0 +1,94 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/logos/machine-01.png",
+    "width": 30,
+    "height": 16,
+    "padding": {
+      "left": 1,
+      "right": 1,
+      "top": 0
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "#7aa2f7",
+      "output": "#c0caf5"
+    },
+    "key": {
+      "width": 16
+    },
+    "brightColor": false
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[1;38;2;122;162;247mMACHINE / 01\u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;65;72;104m──────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "{#38;2;86;95;137}01{#38;2;122;162;247}  System"
+    },
+    {
+      "type": "kernel",
+      "key": "{#38;2;86;95;137}02{#38;2;122;162;247}  Kernel"
+    },
+    {
+      "type": "wm",
+      "key": "{#38;2;86;95;137}03{#38;2;122;162;247}  Compositor"
+    },
+    {
+      "type": "cpu",
+      "key": "{#38;2;86;95;137}04{#38;2;122;162;247}  Processor",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "{#38;2;86;95;137}05{#38;2;122;162;247}  Graphics",
+      "format": "{name}"
+    },
+    {
+      "type": "display",
+      "key": "{#38;2;86;95;137}06{#38;2;122;162;247}  Display",
+      "format": "{width}×{height} @ {refresh-rate}Hz"
+    },
+    {
+      "type": "terminal",
+      "key": "{#38;2;86;95;137}07{#38;2;122;162;247}  Terminal"
+    },
+    {
+      "type": "uptime",
+      "key": "{#38;2;86;95;137}08{#38;2;122;162;247}  Uptime"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;65;72;104m──────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "command",
+      "key": "RAM",
+      "keyColor": "#bb9af7",
+      "text": "p=$(awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {if(t>0) printf \"%.0f\",100*(t-a)/t; else print 0}' /proc/meminfo); awk -v p=\"$p\" 'BEGIN {n=int(p/5+0.5); for(i=0;i<20;i++) {printf \"\\033[38;2;%sm■\", (i<n ? \"187;154;247\" : \"41;46;66\")} printf \"\\033[38;2;187;154;247m  %d%%\\033[0m\",p}' "
+    },
+    {
+      "type": "command",
+      "key": "SSD",
+      "keyColor": "#7dcfff",
+      "text": "p=$(df -P / | awk 'NR==2 {sub(/%/,\"\",$5); print $5}'); awk -v p=\"$p\" 'BEGIN {n=int(p/5+0.5); for(i=0;i<20;i++) {printf \"\\033[38;2;%sm■\", (i<n ? \"125;207;255\" : \"41;46;66\")} printf \"\\033[38;2;125;207;255m  %d%%\\033[0m\",p}' "
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;65;72;104m──────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;65;72;104m■ \u001b[0m\u001b[38;2;122;162;247m■ \u001b[0m\u001b[38;2;125;207;255m■ \u001b[0m\u001b[38;2;187;154;247m■ \u001b[0m\u001b[38;2;158;206;106m■ \u001b[0m\u001b[38;2;224;175;104m■ \u001b[0m\u001b[38;2;247;118;142m■ \u001b[0m\u001b[38;2;192;202;245m■ \u001b[0m"
+    }
+  ]
+}

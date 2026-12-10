@@ -1,0 +1,15 @@
+github-cli
+git-delta
+lazygit
+brave-origin-bin
+mongodb-bin
+mongodb-compass-bin
+mongosh-bin
+postman-bin
+visual-studio-code-bin
+vlc
+zip
+7zip
+
+# Optional language fonts
+noto-fonts-cjk

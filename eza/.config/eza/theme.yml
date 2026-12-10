@@ -1,0 +1,79 @@
+# Tokyo Night
+# Eza native theme
+
+colourful: true
+
+filekinds:
+  normal: { foreground: "#c0caf5" }
+  directory: { foreground: "#7aa2f7", is_bold: true }
+  symlink: { foreground: "#7dcfff" }
+  executable: { foreground: "#9ece6a" }
+  special: { foreground: "#bb9af7" }
+
+file_type:
+  image: { foreground: "#bb9af7" }
+  video: { foreground: "#7dcfff" }
+  music: { foreground: "#bb9af7" }
+  document: { foreground: "#c0caf5" }
+  compressed: { foreground: "#f7768e" }
+  temp: { foreground: "#565f89" }
+  compiled: { foreground: "#565f89" }
+  build: { foreground: "#e0af68" }
+  source: { foreground: "#c0caf5" }
+
+extensions:
+  js:
+    filename: { foreground: "#e0af68" }
+  mjs:
+    filename: { foreground: "#e0af68" }
+  ts:
+    filename: { foreground: "#7aa2f7" }
+  jsx:
+    filename: { foreground: "#7dcfff" }
+  tsx:
+    filename: { foreground: "#7dcfff" }
+  json:
+    filename: { foreground: "#bb9af7" }
+  lua:
+    filename: { foreground: "#7aa2f7" }
+  py:
+    filename: { foreground: "#e0af68" }
+  html:
+    filename: { foreground: "#ff9e64" }
+  css:
+    filename: { foreground: "#7aa2f7" }
+  md:
+    filename: { foreground: "#c0caf5" }
+  sh:
+    filename: { foreground: "#9ece6a" }
+  yaml:
+    filename: { foreground: "#bb9af7" }
+  yml:
+    filename: { foreground: "#bb9af7" }
+  toml:
+    filename: { foreground: "#bb9af7" }
+
+filenames:
+  ".gitignore":
+    filename: { foreground: "#565f89" }
+  ".env":
+    filename: { foreground: "#bb9af7" }
+  "package.json":
+    filename: { foreground: "#9ece6a" }
+  "bun.lock":
+    filename: { foreground: "#565f89" }
+  "tsconfig.json":
+    filename: { foreground: "#7aa2f7" }
+  "Dockerfile":
+    filename: { foreground: "#7dcfff" }
+
+git:
+  new: { foreground: "#9ece6a" }
+  modified: { foreground: "#e0af68" }
+  deleted: { foreground: "#f7768e" }
+  renamed: { foreground: "#7dcfff" }
+  ignored: { foreground: "#565f89" }
+
+punctuation: { foreground: "#565f89" }
+date: { foreground: "#7dcfff" }
+header: { foreground: "#7aa2f7" }

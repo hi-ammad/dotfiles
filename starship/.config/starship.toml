@@ -1,0 +1,252 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+scan_timeout = 30
+add_newline = false
+palette = "tokyonight"
+
+format = """
+$directory\
+${custom.giturl}\
+$git_branch\
+$git_state\
+$git_status\
+$nodejs\
+$bun\
+$deno\
+$c\
+$rust\
+$golang\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+$docker_context\
+$package\
+$cmd_duration\
+$character\
+"""
+
+right_format = ""
+
+# ==========================================
+# Tokyo Night Palette
+# ==========================================
+
+[palettes.tokyonight]
+
+background = "#1a1b26"
+surface = "#24283b"
+selection = "#292e42"
+border = "#414868"
+active = "#565f89"
+foreground = "#c0caf5"
+secondary = "#a9b1d6"
+muted = "#9aa5ce"
+subtle = "#565f89"
+
+blue = "#7aa2f7"
+cyan = "#7dcfff"
+green = "#9ece6a"
+purple = "#bb9af7"
+orange = "#ff9e64"
+yellow = "#e0af68"
+red = "#f7768e"
+teal = "#73daca"
+magenta = "#bb9af7"
+
+black = "#16161e"
+white = "#c0caf5"
+
+# ==========================================
+# Directory
+# ==========================================
+
+[directory]
+style = "fg:blue"
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only_style = "fg:red"
+truncation_length = 2
+truncate_to_repo = false
+fish_style_pwd_dir_length = 1
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+"Developer" = "󰲋 "
+"Others" = " "
+
+# ==========================================
+# Git Remote
+# ==========================================
+
+[custom.giturl]
+description = "Git remote provider"
+
+command = '''
+remote=$(git config --get remote.origin.url 2>/dev/null)
+
+case "$remote" in
+    *github.com*)    printf '' ;;
+    *gitlab*)        printf '' ;;
+    *bitbucket*)     printf '' ;;
+    *)               printf '' ;;
+esac
+'''
+
+when = true
+require_repo = true
+shell = ["sh"]
+format = '[$output](foreground)  '
+
+# ==========================================
+# Git Branch
+# ==========================================
+
+[git_branch]
+symbol = ""
+style = "fg:purple"
+format = '[$branch]($style) '
+
+# ==========================================
+# Git Status
+# ==========================================
+
+[git_status]
+style = "fg:yellow"
+format = '([$all_status$ahead_behind]($style) )'
+
+[git_state]
+style = "fg:orange"
+format = '([$state( $progress_current/$progress_total)]($style) )'
+
+# ==========================================
+# JavaScript / TypeScript
+# ==========================================
+
+[nodejs]
+symbol = ""
+style = "fg:green"
+format = '[ $symbol( $version) ]($style)'
+
+[bun]
+symbol = ""
+style = "fg:#e0af9b"
+format = '[$symbol( $version)]($style) '
+
+[deno]
+style = "fg:teal"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# C
+# ==========================================
+
+[c]
+symbol = " "
+style = "fg:blue"
+format = '[$symbol $version]($style)'
+
+# ==========================================
+# Rust
+# ==========================================
+
+[rust]
+symbol = ""
+style = "fg:orange"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# Go
+# ==========================================
+
+[golang]
+symbol = ""
+style = "fg:cyan"
+format = '[ $symbol( $version) ]($style)'
+detect_files = ["go.mod"]
+
+# ==========================================
+# PHP
+# ==========================================
+
+[php]
+symbol = ""
+style = "fg:purple"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# Java
+# ==========================================
+
+[java]
+symbol = " "
+style = "fg:orange"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# Kotlin
+# ==========================================
+
+[kotlin]
+symbol = ""
+style = "fg:purple"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# Haskell
+# ==========================================
+
+[haskell]
+symbol = ""
+style = "fg:purple"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# Python
+# ==========================================
+
+[python]
+symbol = ""
+style = "fg:yellow"
+format = '[ $symbol( $version) ]($style)'
+
+# ==========================================
+# Docker
+# ==========================================
+
+[docker_context]
+symbol = ""
+style = "fg:blue"
+format = '[ $symbol( $context) ]($style)'
+
+# ==========================================
+# Package Version
+# ==========================================
+
+[package]
+style = "fg:muted"
+
+# ==========================================
+# Command Duration
+# ==========================================
+
+[cmd_duration]
+style = "fg:muted"
+
+# ==========================================
+# Prompt Character
+# ==========================================
+
+[character]
+disabled = false
+
+success_symbol = '[❯](fg:blue)'
+error_symbol = '[❯](fg:red)'
+
+vimcmd_symbol = '[ :](bold fg:yellow)'
+vimcmd_replace_one_symbol = '[󰝿 :](bold fg:purple)'
+vimcmd_replace_symbol = '[  :](bold fg:purple)'
+vimcmd_visual_symbol = '[  :](bold fg:cyan)'

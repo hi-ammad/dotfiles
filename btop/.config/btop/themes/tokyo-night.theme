@@ -1,0 +1,63 @@
+# Monitor — Tokyo Night
+
+# Interface
+theme[main_bg]=""
+theme[main_fg]="#c0caf5"
+theme[title]="#7aa2f7"
+theme[hi_fg]="#7dcfff"
+
+# Selection
+theme[selected_bg]="#292e42"
+theme[selected_fg]="#7aa2f7"
+theme[inactive_fg]="#565f89"
+theme[graph_text]="#9aa5ce"
+theme[meter_bg]="#292e42"
+theme[proc_misc]="#7dcfff"
+
+# Borders
+theme[cpu_box]="#414868"
+theme[mem_box]="#414868"
+theme[net_box]="#414868"
+theme[proc_box]="#414868"
+theme[div_line]="#414868"
+
+# Temperature
+theme[temp_start]="#9ece6a"
+theme[temp_mid]="#e0af68"
+theme[temp_end]="#f7768e"
+
+# CPU
+theme[cpu_start]="#7aa2f7"
+theme[cpu_mid]="#7dcfff"
+theme[cpu_end]="#bb9af7"
+
+# Memory
+theme[free_start]="#414868"
+theme[free_mid]="#565f89"
+theme[free_end]="#9aa5ce"
+
+theme[cached_start]="#414868"
+theme[cached_mid]="#7aa2f7"
+theme[cached_end]="#7dcfff"
+
+theme[available_start]="#565f89"
+theme[available_mid]="#7aa2f7"
+theme[available_end]="#9ece6a"
+
+theme[used_start]="#565f89"
+theme[used_mid]="#7aa2f7"
+theme[used_end]="#bb9af7"
+
+# Network
+theme[download_start]="#414868"
+theme[download_mid]="#7aa2f7"
+theme[download_end]="#7dcfff"
+
+theme[upload_start]="#414868"
+theme[upload_mid]="#7aa2f7"
+theme[upload_end]="#bb9af7"
+
+# Processes
+theme[process_start]="#7aa2f7"
+theme[process_mid]="#bb9af7"
+theme[process_end]="#f7768e"

@@ -1,0 +1,23 @@
+# Local dependencies
+node_modules/
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*.swo
+
+# Generated native binaries
+*.so
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local editor overrides
+.local/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db

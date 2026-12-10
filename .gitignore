@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Runtime data
+.cache/
+*.log
+*.pid
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+icon-theme.cache
+
+# Backups and temporary files
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+*-backup
+*.tmp
+*.swp
+*.swo
+*~
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Browser private data
+cookies.sqlite
+places.sqlite
+logins.json
+key4.db
+sessionstore*
+storage/
+profiles.ini
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Local wallpaper — redistribution rights unverified
+/wallpapers/Pictures/Wallpaper/desktop-wallpaper/moonlight-mountain-4k.png
+
+# Local assets — licensing verification pending
+/fastfetch/.config/fastfetch/logos/
+
+# Local screenshots pending review
+/screenshots/

@@ -1,0 +1,55 @@
+# Ghostty — Arch Linux / Hyprland
+# Reload: Ctrl + Shift + ,
+
+# Theme
+config-file = themes/tokyo-night
+
+# Appearance
+background-opacity = 0.75
+background-blur = true
+gtk-custom-css = style.css
+
+# Typography
+font-family = Maple Mono NF
+font-size = 14
+font-feature = +liga,+calt,+dlig
+
+# Cursor
+cursor-style = underline
+cursor-style-blink = true
+cursor-color = cell-foreground
+cursor-text = cell-background
+
+# Shell
+shell-integration-features = no-cursor
+
+# Window
+window-decoration = none
+window-padding-x = 4
+window-padding-y = 2
+window-padding-balance = true
+window-inherit-working-directory = true
+confirm-close-surface = true
+
+# Mouse & Clipboard
+mouse-hide-while-typing = true
+copy-on-select = both
+
+# Quick Terminal
+quick-terminal-position = center
+quick-terminal-size = 40%,40%
+quick-terminal-autohide = false
+quick-terminal-keyboard-interactivity = on-demand
+gtk-quick-terminal-layer = top
+gtk-quick-terminal-namespace = mine-terminal
+
+# Keybindings
+keybind = f12=toggle_fullscreen
+
+# Prefix: Ctrl + Shift + B
+keybind = ctrl+shift+b>r=reload_config
+keybind = ctrl+shift+b>,=toggle_quick_terminal
+keybind = ctrl+shift+b>n=new_window
+
+# Disable custom post-processing
+custom-shader =

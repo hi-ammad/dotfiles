@@ -1,0 +1,34 @@
+/* Tokyo Night — Design Tokens */
+
+:root {
+    /* Typography */
+    --tn-font: "SF Compact Text", sans-serif;
+    --tn-display: "SF Compact Display", sans-serif;
+    --tn-mono: "Maple Mono", monospace;
+
+    /* Backgrounds */
+    --tn-bg: #1a1b26;
+    --tn-dark: #16161e;
+    --tn-surface: #24283b;
+    --tn-selection: #292e42;
+    --tn-border: #414868;
+
+    /* Foreground */
+    --tn-fg: #c0caf5;
+    --tn-muted: #9aa5ce;
+    --tn-inactive: #565f89;
+
+    /* Accents */
+    --tn-blue: #7aa2f7;
+    --tn-cyan: #7dcfff;
+    --tn-purple: #bb9af7;
+    --tn-green: #9ece6a;
+    --tn-yellow: #e0af68;
+    --tn-orange: #ff9e64;
+    --tn-red: #f7768e;
+
+    /* Geometry */
+    --tn-radius: 0px;
+    --tn-sidebar-width: 239px;
+    --tn-font-size: 13px;
+}

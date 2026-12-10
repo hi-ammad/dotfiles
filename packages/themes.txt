@@ -1,0 +1,5 @@
+# Original Kora icon theme
+https://github.com/bikass/kora
+
+# Tokyo Night GTK theme
+https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme

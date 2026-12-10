@@ -1,0 +1,135 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "margin": 0,
+  "spacing": 0,
+  "fixed-center": true,
+  "modules-left": [
+    "image#launcher",
+    "hyprland/workspaces",
+    "hyprland/window",
+    "custom/cava"
+  ],
+  "modules-center": [
+    "custom/identity"
+  ],
+  "modules-right": [
+    "image#cpu-reactor",
+    "image#ram-reactor",
+    "image#disk-reactor",
+    "custom/temp",
+    "image#network",
+    "image#volume",
+    "image#notifications",
+    "clock"
+  ],
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "disable-scroll": true,
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
+    "format-icons": {
+      "1": "I",
+      "2": "II",
+      "3": "III",
+      "4": "IV",
+      "5": "V"
+    },
+    "sort-by-number": true
+  },
+  "hyprland/window": {
+    "format": "{class}",
+    "rewrite": {
+      "^(com\\.mitchellh\\.ghostty|ghostty|Ghostty)$": "Ghostty ~",
+      "^(librewolf|LibreWolf)$": "LibreWolf",
+      "^(nvim|Neovim)$": "Neovim",
+      "^$": ""
+    },
+    "max-length": 24,
+    "separate-outputs": true,
+    "icon": true,
+    "icon-size": 16
+  },
+  "custom/identity": {
+    "exec": "python3 -B ~/.config/waybar/script/metrics.py identity",
+    "return-type": "json",
+    "restart-interval": 3,
+    "escape": false
+  },
+  "custom/temp": {
+    "exec": "python3 -B ~/.config/waybar/script/metrics.py temp",
+    "return-type": "json",
+    "interval": 5
+  },
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "interval": 30,
+    "tooltip-format": "<b>{:%A, %d %B %Y}</b>\n<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<span color='#7aa2f7'><b>{}</b></span>"
+      }
+    }
+  },
+  "custom/cava": {
+    "exec": "$HOME/.config/waybar/script/cava.sh",
+    "format": "{}",
+    "restart-interval": 2,
+    "tooltip": false,
+    "escape": false
+  },
+  "image#network": {
+    "exec": "python3 -B ~/.config/waybar/script/icons.py network",
+    "interval": 5,
+    "size": 22,
+    "tooltip": true
+  },
+  "image#volume": {
+    "exec": "python3 -B ~/.config/waybar/script/icons.py volume",
+    "interval": 2,
+    "size": 22,
+    "tooltip": true,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "image#notifications": {
+    "exec": "python3 -B ~/.config/waybar/script/icons.py notifications",
+    "interval": 2,
+    "size": 22,
+    "tooltip": true,
+    "on-click": "swaync-client -t -sw"
+  },
+  "image#launcher": {
+    "exec": "echo \"$HOME/.icons/kora-tokyonight/apps/scalable/archlinux.svg\"",
+    "size": 23,
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+  "image#cpu-reactor": {
+    "exec": "python3 -B ~/.config/waybar/script/reactor.py cpu",
+    "size": 56,
+    "interval": 2,
+    "tooltip": true
+  },
+  "image#ram-reactor": {
+    "exec": "python3 -B ~/.config/waybar/script/reactor.py ram",
+    "size": 56,
+    "interval": 5,
+    "tooltip": true
+  },
+  "image#disk-reactor": {
+    "exec": "python3 -B ~/.config/waybar/script/reactor.py disk",
+    "size": 56,
+    "interval": 60,
+    "tooltip": true
+  }
+}

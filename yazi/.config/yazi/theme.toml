@@ -1,0 +1,219 @@
+# Spectral Glass — Tokyo Night
+
+[mgr]
+cwd = { fg = "#7aa2f7", bold = true }
+
+find_keyword = { fg = "#e0af68", bold = true }
+find_position = { fg = "#bb9af7" }
+
+symlink_target = { fg = "#7dcfff" }
+
+marker_copied = { fg = "#7dcfff", bg = "#7dcfff" }
+marker_cut = { fg = "#e0af68", bg = "#e0af68" }
+marker_marked = { fg = "#bb9af7", bg = "#bb9af7" }
+marker_selected = { fg = "#e0af68", bg = "#e0af68" }
+
+border_symbol = "│"
+border_style = { fg = "#414868" }
+count_copied = { fg = "#16161e", bg = "#7dcfff" }
+count_cut = { fg = "#16161e", bg = "#e0af68" }
+count_selected = { fg = "#16161e", bg = "#e0af68" }
+
+[indicator]
+parent = { fg = "#c0caf5", bg = "#292e42", reversed = false }
+current = { fg = "#c0caf5", bg = "#292e42", bold = true, reversed = false }
+preview = { fg = "#c0caf5", bg = "#292e42", reversed = false }
+padding = { open = "", close = "" }
+
+[tabs]
+active = { fg = "#16161e", bg = "#7aa2f7", bold = true }
+inactive = { fg = "#9aa5ce", bg = "#24283b" }
+
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#16161e", bg = "#7aa2f7", bold = true }
+normal_alt = { fg = "#c0caf5", bg = "#24283b" }
+
+select_main = { fg = "#16161e", bg = "#bb9af7", bold = true }
+select_alt = { fg = "#c0caf5", bg = "#24283b" }
+
+unset_main = { fg = "#16161e", bg = "#f7768e", bold = true }
+unset_alt = { fg = "#c0caf5", bg = "#24283b" }
+
+[status]
+overall = { fg = "#c0caf5", bg = "#24283b" }
+
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+progress_label = { fg = "#16161e", bold = true }
+progress_normal = { fg = "#7aa2f7", bg = "#9aa5ce" }
+progress_error = { fg = "#f7768e", bg = "#9aa5ce" }
+perm_sep = { fg = "#565f89" }
+perm_type = { fg = "#7aa2f7" }
+perm_read = { fg = "#e0af68" }
+perm_write = { fg = "#f7768e" }
+perm_exec = { fg = "#7dcfff" }
+
+[input]
+border = { fg = "#414868" }
+title = { fg = "#7aa2f7", bold = true }
+value = { fg = "#c0caf5" }
+selected = { fg = "#16161e", bg = "#7aa2f7", bold = true, reversed = false }
+
+[pick]
+border = { fg = "#414868" }
+active = { fg = "#16161e", bg = "#7aa2f7", bold = true, reversed = false }
+inactive = { fg = "#c0caf5" }
+
+[confirm]
+border = { fg = "#414868" }
+title = { fg = "#e0af68", bold = true }
+body = { fg = "#c0caf5" }
+list = { fg = "#c0caf5" }
+btn_yes = { fg = "#16161e", bg = "#7aa2f7", bold = true, reversed = false }
+btn_no = { fg = "#9aa5ce", reversed = false }
+
+[tasks]
+border = { fg = "#414868" }
+title = { fg = "#7aa2f7", bold = true }
+hovered = { fg = "#c0caf5", bg = "#292e42", reversed = false }
+
+[help]
+border = { fg = "#414868" }
+hovered = { fg = "#c0caf5", bg = "#292e42", reversed = false }
+chord = { fg = "#bb9af7" }
+
+# Unified Spectral Glass icons
+action = { fg = "#c0caf5" }
+
+[cmp]
+border = { fg = "#414868" }
+active = { fg = "#16161e", bg = "#7aa2f7", bold = true, reversed = false }
+inactive = { fg = "#c0caf5" }
+
+[which]
+border = { fg = "#414868" }
+mask = { bg = "reset" }
+cand = { fg = "#7aa2f7", bold = true }
+rest = { fg = "#9aa5ce" }
+desc = { fg = "#c0caf5" }
+separator_style = { fg = "#565f89" }
+
+[spot]
+border = { fg = "#414868" }
+title = { fg = "#7aa2f7", bold = true }
+tbl_col = { fg = "#7aa2f7" }
+tbl_cell = { fg = "#16161e", bg = "#7aa2f7", bold = true, reversed = false }
+
+[notify]
+title_info = { fg = "#7aa2f7", bold = true }
+title_warn = { fg = "#e0af68", bold = true }
+title_error = { fg = "#f7768e", bold = true }
+
+[icon]
+
+dirs = []
+
+prepend_files = [
+    { name = ".env",          text = "", fg = "#bb9af7" },
+    { name = ".gitignore",    text = "", fg = "#565f89" },
+    { name = "package.json",  text = "", fg = "#9ece6a" },
+    { name = "bun.lock",      text = "", fg = "#565f89" },
+    { name = "bun.lockb",     text = "", fg = "#565f89" },
+    { name = "tsconfig.json", text = "", fg = "#7aa2f7" },
+    { name = "Dockerfile",    text = "󰡨", fg = "#7dcfff" },
+    { name = "README.md",     text = "", fg = "#c0caf5" },
+    { name = ".X0-lock", text = "", fg = "#9aa5ce" },
+    { name = "package-lock.json", text = "", fg = "#9aa5ce" },
+    { name = "pnpm-lock.yaml", text = "", fg = "#9aa5ce" },
+    { name = "yarn.lock", text = "", fg = "#9aa5ce" },
+]
+
+prepend_exts = [
+    { name = "js",   text = "", fg = "#e0af68" },
+    { name = "mjs",  text = "", fg = "#e0af68" },
+    { name = "cjs",  text = "", fg = "#e0af68" },
+    { name = "ts",   text = "", fg = "#7aa2f7" },
+    { name = "jsx",  text = "", fg = "#7dcfff" },
+    { name = "tsx",  text = "", fg = "#7dcfff" },
+    { name = "json", text = "", fg = "#bb9af7" },
+    { name = "lua",  text = "", fg = "#7aa2f7" },
+    { name = "py",   text = "", fg = "#e0af68" },
+    { name = "html", text = "", fg = "#ff9e64" },
+    { name = "css",  text = "", fg = "#7aa2f7" },
+    { name = "md",   text = "", fg = "#c0caf5" },
+    { name = "sh",   text = "", fg = "#9ece6a" },
+    { name = "yaml", text = "", fg = "#bb9af7" },
+    { name = "yml",  text = "", fg = "#bb9af7" },
+    { name = "toml", text = "", fg = "#bb9af7" },
+
+    # Images
+    { name = "png",  text = "", fg = "#bb9af7" },
+    { name = "jpg",  text = "", fg = "#bb9af7" },
+    { name = "jpeg", text = "", fg = "#bb9af7" },
+    { name = "webp", text = "", fg = "#bb9af7" },
+    { name = "svg",  text = "", fg = "#bb9af7" },
+
+    # Videos
+    { name = "mp4",  text = "󰕧", fg = "#7dcfff" },
+    { name = "mkv",  text = "󰕧", fg = "#7dcfff" },
+    { name = "webm", text = "󰕧", fg = "#7dcfff" },
+    { name = "avi",  text = "󰕧", fg = "#7dcfff" },
+
+    # Audio
+    { name = "mp3",  text = "", fg = "#bb9af7" },
+    { name = "flac", text = "", fg = "#bb9af7" },
+    { name = "wav",  text = "", fg = "#bb9af7" },
+
+    # Archives
+    { name = "zip",  text = "", fg = "#f7768e" },
+    { name = "tar",  text = "", fg = "#f7768e" },
+    { name = "gz",   text = "", fg = "#f7768e" },
+    { name = "xz",   text = "", fg = "#f7768e" },
+    { name = "7z",   text = "", fg = "#f7768e" },
+    { name = "rar",  text = "", fg = "#f7768e" },
+
+    # Documents
+    { name = "pdf",  text = "", fg = "#f7768e" },
+    { name = "txt",  text = "󰈔", fg = "#c0caf5" },
+]
+
+prepend_conds = [
+    { if = "dir", text = "", fg = "#7aa2f7" },
+]
+
+[filetype]
+
+rules = [
+    { url = "*", is = "orphan", fg = "#f7768e" },
+    { url = "*/", fg = "#7aa2f7", bold = true },
+
+
+{ url = "*.env*", fg = "#bb9af7" },
+{ url = "*.gitignore", fg = "#565f89" },
+{ url = "*bun.lock*", fg = "#565f89" },
+{ url = "*package.json", fg = "#9ece6a" },
+{ url = "*tsconfig.json", fg = "#7aa2f7" },
+{ url = "*Dockerfile", fg = "#7dcfff" },
+
+    { url = "*.{js,mjs,cjs}", fg = "#e0af68" },
+    { url = "*.ts", fg = "#7aa2f7" },
+    { url = "*.{jsx,tsx}", fg = "#7dcfff" },
+    { url = "*.json", fg = "#bb9af7" },
+    { url = "*.lua", fg = "#7aa2f7" },
+    { url = "*.py", fg = "#e0af68" },
+    { url = "*.html", fg = "#ff9e64" },
+    { url = "*.css", fg = "#7aa2f7" },
+    { url = "*.sh", fg = "#9ece6a" },
+    { url = "*.{yaml,yml,toml}", fg = "#bb9af7" },
+
+    { mime = "image/*", fg = "#bb9af7" },
+    { mime = "video/*", fg = "#7dcfff" },
+    { mime = "audio/*", fg = "#bb9af7" },
+
+    { url = "*.{zip,tar,gz,xz,7z,rar}", fg = "#f7768e" },
+    { url = "*", is = "exec", fg = "#9ece6a" },
+    { url = "*", fg = "#c0caf5" },
+]

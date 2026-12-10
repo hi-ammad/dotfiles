@@ -1,0 +1,45 @@
+# Third-Party Notices
+
+The root MIT license applies to original work authored by
+the repository owner. Third-party materials retain their
+respective licenses.
+
+## Kora Tokyo Night
+
+- Author: bikass
+- Source: https://github.com/bikass/kora
+- License: GNU GPL v3
+- Location: icons/.icons/kora-tokyonight/
+- Customizations: Syed Ammad
+
+The upstream license and authorship information are retained
+within the icon theme directory.
+
+## Tokyo Night
+
+- Author: folke
+- Source: https://github.com/folke/tokyonight.nvim
+- Upstream license: Apache-2.0
+
+The desktop uses a customized Tokyo Night-inspired palette.
+Applicable upstream licensing requirements are retained.
+
+## External Dependencies
+
+The following assets are installed separately:
+
+- Kora
+- Tokyo Night GTK
+- Maple Mono
+- SF Compact
+- New York
+- Bibata Cursor
+
+These assets are subject to their respective licenses.
+
+## Local Assets
+
+Wallpapers and Fastfetch logo assets with unverified
+redistribution rights are excluded from public distribution.
+
+Users must provide their own permitted assets.

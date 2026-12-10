@@ -1,0 +1,105 @@
+
+/* Tokyo Night — Power Menu */
+
+@import "colors.rasi"
+
+/* Global */
+
+* {
+    font: "Maple Mono NF 13";
+
+    background-color: transparent;
+    text-color: @foreground;
+
+    border: 0;
+    border-radius: 0;
+}
+
+/* Window */
+
+window {
+    location: center;
+    anchor: center;
+
+    width: 320px;
+
+    transparency: "real";
+    background-color: @glass;
+
+    border: 1px;
+    border-color: @border;
+
+    padding: 16px;
+}
+
+/* Layout */
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+/* Header */
+
+inputbar {
+    children: [ prompt ];
+
+    padding: 4px 10px 12px 10px;
+
+    border: 0 0 1px 0;
+    border-color: @selection;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    enabled: false;
+}
+
+/* Actions */
+
+listview {
+    lines: 5;
+    columns: 1;
+
+    spacing: 4px;
+
+    scrollbar: false;
+    fixed-height: false;
+}
+
+element {
+    children: [ element-icon, element-text ];
+
+    padding: 12px;
+    spacing: 12px;
+
+    border: 0 0 0 2px;
+    border-color: transparent;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected.normal {
+    background-color: @selection;
+    text-color: @accent;
+
+    border-color: @accent;
+}
+
+element-icon {
+    size: 20px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}

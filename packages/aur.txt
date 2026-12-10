@@ -1,0 +1,3 @@
+apple-fonts
+maplemono-nf
+bibata-cursor-theme-bin
