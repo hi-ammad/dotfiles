@@ -29,7 +29,14 @@ require_command() {
 }
 
 read_packages() {
-    awk 'NF && $1 !~ /^#/ {print $1}' "$1"
+    local manifest="$1"
+
+    [[ -f "$manifest" && -r "$manifest" ]] || {
+        printf '[ERROR] Unreadable manifest: %s\n' "$manifest" >&2
+        return 1
+    }
+
+    awk 'NF && $1 !~ /^#/ {print $1}' "$manifest"
 }
 
 check_environment() {
@@ -44,6 +51,14 @@ check_packages() {
     local manifest="$1"
     local package
     local missing=0
+    local packages
+
+    require_command pacman
+    require_command awk
+
+    packages="$(read_packages "$manifest")" || return 1
+
+    [[ -n "$packages" ]] || return 0
 
     while IFS= read -r package; do
         if pacman -Q "$package" >/dev/null 2>&1; then
@@ -55,7 +70,7 @@ check_packages() {
             printf '[MISSING] %s\n' "$package"
             missing=1
         fi
-    done < <(read_packages "$manifest")
+    done <<< "$packages"
 
     return "$missing"
 }
@@ -63,8 +78,16 @@ check_packages() {
 install_packages() {
     local -a packages=()
     local package
+    local manifest
 
     require_command sudo
+    require_command pacman
+    require_command awk
+
+    manifest="$(read_packages packages/official.txt)" ||
+        fail "Cannot read official package manifest"
+
+    [[ -n "$manifest" ]] || return 0
 
     while IFS= read -r package; do
         if [[ "$package" == starship ]] &&
@@ -75,7 +98,7 @@ install_packages() {
         fi
 
         packages+=("$package")
-    done < <(read_packages packages/official.txt)
+    done <<< "$manifest"
 
     ((${#packages[@]})) || return 0
 
@@ -85,6 +108,14 @@ install_packages() {
 install_aur() {
     local -a packages=()
     local helper
+    local manifest
+
+    require_command awk
+
+    manifest="$(read_packages packages/aur.txt)" ||
+        fail "Cannot read AUR package manifest"
+
+    [[ -n "$manifest" ]] || return 0
 
     if command -v yay >/dev/null; then
         helper=yay
@@ -94,9 +125,7 @@ install_aur() {
         fail "Install yay or paru before installing AUR packages."
     fi
 
-    mapfile -t packages < <(
-        read_packages packages/aur.txt
-    )
+    mapfile -t packages <<< "$manifest"
 
     ((${#packages[@]})) || return 0
 
@@ -125,15 +154,19 @@ check_assets() {
     return "$missing"
 }
 
-check_stow() {
+stow_configs() {
     require_command stow
 
     stow \
         --dir="$ROOT" \
         --target="$HOME" \
         --no-folding \
-        --simulate \
+        "$@" \
         "${STOW_PACKAGES[@]}"
+}
+
+check_stow() {
+    stow_configs --simulate
 }
 
 ensure_wallpaper() {
@@ -144,8 +177,10 @@ ensure_wallpaper() {
     require_command python3
 
     python3 - "$wallpaper" <<'PYTHON'
+import os
 import struct
 import sys
+import tempfile
 import zlib
 from pathlib import Path
 
@@ -171,8 +206,23 @@ png = (
     + chunk(b"IEND", b"")
 )
 
-with path.open("xb") as file:
-    file.write(png)
+# Prepare the complete file before publishing it.
+with tempfile.NamedTemporaryFile(
+    dir=path.parent,
+    prefix=".wallpaper-",
+    delete=False,
+) as file:
+    temporary = Path(file.name)
+
+    try:
+        file.write(png)
+        file.flush()
+        file.close()
+
+        # Publish atomically without replacing an existing file.
+        os.link(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 PYTHON
 
     info "Generated Tokyo Night fallback wallpaper"
@@ -184,13 +234,9 @@ deploy_stow() {
     check_stow ||
         fail "Resolve Stow conflicts before deployment."
 
-    stow \
-        --dir="$ROOT" \
-        --target="$HOME" \
-        --no-folding \
-        "${STOW_PACKAGES[@]}"
-
     ensure_wallpaper
+
+    stow_configs
 
     info "Configuration deployment complete"
     info "Review external theme setup in README.md"
@@ -231,6 +277,8 @@ must be configured separately.
 Existing configuration files are never forcibly adopted.
 HELP
 }
+
+(($# <= 1)) || fail "Expected at most one argument."
 
 case "${1:---help}" in
     --help|-h)
