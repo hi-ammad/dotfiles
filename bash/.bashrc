@@ -56,11 +56,46 @@ unset -f path_prepend path_deduplicate
     source "$NVM_DIR/bash_completion"
 
 # Shell integrations
+# FZF — Spectral Minimal
 if command -v fzf &>/dev/null; then
+    export FZF_DEFAULT_OPTS="
+        --height=40%
+        --layout=reverse
+        --bind=ctrl-j:down,ctrl-k:up
+        --border=sharp
+        --prompt='❯ '
+        --pointer='❯'
+        --marker='+'
+        --info=inline-right
+        --gutter=' '
+        --no-scrollbar
+        --color=fg:#c0caf5,bg:-1
+        --color=fg+:#c0caf5:regular,bg+:#292e42
+        --color=hl:#7dcfff:regular,hl+:#7dcfff:regular
+        --color=gutter:-1
+        --color=prompt:#7aa2f7,pointer:#7aa2f7
+        --color=border:#414868,info:#565f89
+        --color=marker:#9ece6a,spinner:#bb9af7
+        --color=header:#9aa5ce
+    "
+
     eval "$(fzf --bash)"
 fi
 
+# Zoxide — Spectral Directory Finder
 if command -v zoxide &>/dev/null; then
+    export _ZO_FZF_OPTS="${FZF_DEFAULT_OPTS:-}
+        --exact
+        --no-sort
+        --cycle
+        --keep-right
+        --exit-0
+        --tabstop=1
+        --bind=ctrl-z:ignore,btab:up,tab:down
+        --preview='command -p ls -Cp --color=always --group-directories-first -- {2..}'
+        --preview-window=down,30%,sharp
+    "
+
     eval "$(zoxide init --cmd cd bash)"
 fi
 
@@ -104,28 +139,27 @@ fi
 # Shared shell history
 HISTSIZE=10000
 HISTFILESIZE=20000
-HISTCONTROL=ignoredups:ignorespace
+HISTCONTROL=ignoreboth:erasedups
+HISTTIMEFORMAT="%F %T "
 
-shopt -s histappend
+shopt -s histappend cmdhist lithist
 
 __bash_history_sync() {
-    [[ -n "${HISTFILE:-}" ]] || return 0
-
-    builtin history -a || return
-    [[ -r "$HISTFILE" ]] || return 0
-
-    builtin history -c
-    builtin history -r
+    builtin history -a
 }
 
 if [[ " ${PROMPT_COMMAND[*]} " != *" __bash_history_sync "* ]]; then
     PROMPT_COMMAND+=(__bash_history_sync)
 fi
 
-# Refresh shared history before FZF search.
+# Refresh shared history only when opening the history picker.
 if declare -F __fzf_history__ >/dev/null; then
     __fzf_shared_history__() {
-        __bash_history_sync
+        builtin history -a || return
+        if [[ -r "$HISTFILE" ]]; then
+            builtin history -c
+            builtin history -r
+        fi
         __fzf_history__
     }
 
