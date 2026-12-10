@@ -465,11 +465,17 @@ api.nvim_create_autocmd({
 
 api.nvim_create_autocmd({
   "ModeChanged",
-  "BufModifiedSet",
   "FileType",
 }, {
   group = group,
   desc = "Refresh statusline presentation",
+  callback = redraw,
+})
+
+api.nvim_create_autocmd("OptionSet", {
+  group = group,
+  pattern = "modified",
+  desc = "Refresh buffer modification indicator",
   callback = redraw,
 })
 
