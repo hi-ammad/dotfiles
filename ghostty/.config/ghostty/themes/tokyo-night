@@ -1,5 +1,8 @@
 # Tokyo Night theme
 # Based on folke's Tokyo Night color scheme
+# Source: https://github.com/folke/tokyonight.nvim
+# SPDX-License-Identifier: Apache-2.0
+# Customized terminal palette by Syed Ammad
 
 # Standard colors (0-15)
 palette = 0=#15161e

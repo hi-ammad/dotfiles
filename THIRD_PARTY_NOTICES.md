@@ -20,6 +20,7 @@ within the icon theme directory.
 - Author: folke
 - Source: https://github.com/folke/tokyonight.nvim
 - Upstream license: Apache-2.0
+- License copy: [Apache-2.0](licenses/tokyonight-LICENSE)
 
 The desktop uses a customized Tokyo Night-inspired palette.
 Applicable upstream licensing requirements are retained.
