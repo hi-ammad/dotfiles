@@ -1,0 +1,323 @@
+/* Spectral Search — DuckDuckGo */
+
+@-moz-document domain("duckduckgo.com") {
+
+    /* Design tokens */
+
+    :root {
+        --ddg-bg: #10121e;
+
+        --ddg-card: rgba(36, 40, 59, 0.48);
+        --ddg-hover: rgba(41, 46, 66, 0.72);
+        --ddg-search: rgba(36, 40, 59, 0.82);
+
+        --ddg-title: #91abe0;
+        --ddg-visited: #a89acb;
+        --ddg-text: #b3bbd8;
+        --ddg-domain: #a0a8bf;
+        --ddg-url: #8993b5;
+        --ddg-nav: #929bb5;
+
+        --ddg-font: "SF Pro Text", sans-serif;
+        --ddg-display: "SF Pro Display", sans-serif;
+
+        --ddg-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Aurora background */
+
+    html {
+        background:
+            radial-gradient(
+                ellipse at 95% 12%,
+                rgba(110, 55, 175, 0.26),
+                transparent 38%
+            ),
+            radial-gradient(
+                ellipse at 5% 42%,
+                rgba(45, 95, 165, 0.22),
+                transparent 35%
+            ),
+            radial-gradient(
+                ellipse at 85% 85%,
+                rgba(55, 85, 190, 0.25),
+                transparent 40%
+            ),
+            var(--ddg-bg) !important;
+
+        background-attachment: fixed !important;
+        min-height: 100vh;
+    }
+
+    body,
+    #react-layout,
+    .site-wrapper,
+    .body--serp {
+        background: transparent !important;
+    }
+
+    body {
+        color: var(--ddg-text) !important;
+        font-family: var(--ddg-font) !important;
+        letter-spacing: 0 !important;
+    }
+
+    /* Navigation surfaces */
+
+    :is(.zcm, .zcm-wrap, .zcm__menu, .zcm__item),
+    :is(.zcm, .zcm-wrap, .zcm__menu)::before,
+    :is(.zcm, .zcm-wrap, .zcm__menu)::after {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Typography */
+
+    :is(p, label, input, textarea, dt, dd):not(
+        [class*="icon" i],
+        [role="img"]
+    ) {
+        font-family: var(--ddg-font) !important;
+        letter-spacing: 0 !important;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--ddg-display) !important;
+        font-weight: 400 !important;
+        color: var(--ddg-text) !important;
+    }
+
+    /* Header */
+
+    :is(.header-wrap, .header, .js-header-wrap) {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Search bar */
+
+    form:has(input[name="q"]) {
+        background: var(--ddg-search) !important;
+        border: none !important;
+        box-shadow: var(--ddg-shadow) !important;
+        backdrop-filter: blur(14px) !important;
+        min-height: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    form:has(input[name="q"]) div:has(input[name="q"]) {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    input[name="q"] {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+
+        height: 44px !important;
+        padding-block: 0 !important;
+        box-sizing: border-box !important;
+
+        color: var(--ddg-text) !important;
+        caret-color: var(--tn-blue) !important;
+
+        font-size: 16px !important;
+        font-weight: 400 !important;
+    }
+
+    input[name="q"]::placeholder {
+        color: var(--ddg-url) !important;
+    }
+
+    form:has(input[name="q"]):focus-within {
+        background: var(--ddg-hover) !important;
+    }
+
+    /* Navigation */
+
+    .zcm__link {
+        color: var(--ddg-nav) !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        letter-spacing: 0 !important;
+    }
+
+    .zcm__link--active {
+        color: var(--ddg-title) !important;
+    }
+
+    .zcm__link:hover {
+        color: var(--ddg-text) !important;
+    }
+
+    /* Result cards */
+
+    :is(article[data-testid="result"], .result) {
+        background: var(--ddg-card) !important;
+        border: none !important;
+        box-shadow: var(--ddg-shadow) !important;
+        backdrop-filter: blur(10px) !important;
+
+        padding: 14px !important;
+        margin-block: 0 8px !important;
+        box-sizing: border-box !important;
+    }
+
+    :is(article[data-testid="result"], .result):hover {
+        background: var(--ddg-hover) !important;
+    }
+
+    /* Result titles */
+
+    :is(.result__a, [data-testid="result-title-a"]),
+    :is(.result__a, [data-testid="result-title-a"]) span {
+        font-family: var(--ddg-display) !important;
+        font-size: 20px !important;
+        font-weight: 400 !important;
+        line-height: 1.4 !important;
+        color: var(--ddg-title) !important;
+    }
+
+    :is(.result__a, [data-testid="result-title-a"]):visited {
+        color: var(--ddg-visited) !important;
+    }
+
+    :is(.result__a, [data-testid="result-title-a"]):hover {
+        color: var(--tn-cyan) !important;
+    }
+
+    /* Descriptions */
+
+    :is(.result__snippet, [data-result="snippet"]),
+    :is(.result__snippet, [data-result="snippet"]) span {
+        font-family: var(--ddg-font) !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        color: var(--ddg-text) !important;
+    }
+
+    /* Domains and URLs */
+
+    [data-testid="result-extras-url-link"] {
+        color: var(--ddg-domain) !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+    }
+
+    :is(.result__url, [data-testid="result-extras-url-link"]) span {
+        color: var(--ddg-url) !important;
+        font-size: 12px !important;
+        font-weight: 400 !important;
+    }
+
+    /* Favicons */
+
+    article[data-testid="result"] :is(
+        .result__icon,
+        [data-testid*="favicon"],
+        [data-testid*="result-icon"],
+        [class*="favicon" i],
+        :has(> img[src*="/ip3/"]),
+        :has(> img[src*="icons.duckduckgo.com"]),
+        img[src*="/ip3/"],
+        img[src*="icons.duckduckgo.com"]
+    ) {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Supporting panels */
+
+    :is(.module, .about-module, .dropdown__menu) {
+        background: var(--ddg-card) !important;
+        color: var(--ddg-text) !important;
+        border: none !important;
+        box-shadow: var(--ddg-shadow) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+
+    /* Selection */
+
+    ::selection {
+        background: var(--tn-border) !important;
+        color: var(--ddg-text) !important;
+    }
+
+    /* DuckDuckGo — Spectral logo */
+
+    .header__logo-wrap {
+        filter: none !important;
+    }
+
+    /* Navigation edge fades */
+
+    nav.DrcPyihFGyKMlg6lpwsa::before,
+    ul.XvPRmQVeIoCP5lQhICTv::before,
+    nav.ph1UFslrkUMqoYJEtp3t::before,
+    nav.ph1UFslrkUMqoYJEtp3t::after {
+        background: none !important;
+    }
+
+    /* Compact search bar */
+
+    #search_form,
+    .searchbox,
+    .searchbox__wrapper {
+        height: 38px !important;
+        min-height: 38px !important;
+        box-sizing: border-box !important;
+    }
+
+    #search_form {
+        width: 640px !important;
+        max-width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 0 14px !important;
+    }
+
+    #search_form input[name="q"],
+    .searchbox_input,
+    .searchbox__input {
+        height: 100% !important;
+        min-height: 38px !important;
+        line-height: 38px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        font-size: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    :is(.searchbox_search, .searchbox__search) {
+        height: 38px !important;
+        min-height: 38px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 !important;
+        padding: 0 2px 0 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    :is(.searchbox_search, .searchbox__search) :is(svg, .icon) {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* Compact logo */
+
+    #header-logo-wrapper,
+    #header-logo-wrapper .header__logo {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        background-size: 32px 32px !important;
+    }
+}
+
+/* End Spectral Search */

@@ -6,6 +6,9 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 ## Features
 
 - Tokyo Night browser appearance
+- Spectral Aurora DuckDuckGo theme
+- Compact search interface with glass effects
+- Native browser session restoration
 - Square corners and consistent typography
 - Sidebery vertical tabs and container-based panels
 - Vimium keyboard navigation
@@ -21,11 +24,13 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 - Vimium
 - uBlock Origin
 - SF Compact
+- SF Pro (DuckDuckGo)
 - Maple Mono
 
 ## Directory Structure
 
     librewolf/
+    ├── install.sh
     ├── extensions/
     │   ├── sidebery/
     │   │   └── settings.json
@@ -39,7 +44,8 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
     │   ├── chrome/
     │   │   ├── tokens.css
     │   │   ├── userChrome.css
-    │   │   └── userContent.css
+    │   │   ├── userContent.css
+    │   │   └── spectral-search.css
     │   └── user.js
     └── README.md
 
@@ -48,22 +54,22 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 Launch LibreWolf once to initialize a browser profile.
 
 Open `about:profiles` and locate the active profile's
-root directory. Close LibreWolf before linking configuration files.
+root directory. Close LibreWolf before deployment.
 
-Run the following commands from Bash, replacing PROFILE
-with the actual profile directory:
+From the repository root, run:
 
-    REPO="$HOME/Developer/dotfiles/librewolf"
-    PROFILE="/path/to/active/profile"
+    ./librewolf/install.sh "/path/to/active/profile"
 
-    test -d "$PROFILE" &&
-    ln -s "$REPO/profile/chrome" "$PROFILE/chrome" &&
-    ln -s "$REPO/profile/user.js" "$PROFILE/user.js"
+The installer creates relative symlinks, preserves existing
+files and supports repeated execution.
 
-Back up existing chrome and user.js files before linking.
-Do not overwrite existing profile configurations blindly.
+Existing unmanaged configuration files are skipped.
+Back them up before replacing them with repository files.
 
-Restart LibreWolf.
+The optional `profile/chrome/local.css` stylesheet is
+excluded from version control and linked only when present.
+
+Restart LibreWolf after installation.
 
 ## Extensions
 
@@ -138,14 +144,14 @@ change with browser, extension or YouTube updates.
 Enable custom filters and the required trusted-filter
 option in uBlock Origin.
 
-For local development, run:
+To verify the remote scriptlet, run:
 
     cd ~/Developer/dotfiles/librewolf/extensions/ublock
-    curl -fsSL "https://raw.githubusercontent.com/hi-ammad/dotfiles/e835e01f66c84795ceaad1493db4dad14843a1e5/librewolf/extensions/ublock/scriptlets.js" -o /dev/null
+    curl -fsSL "https://raw.githubusercontent.com/hi-ammad/dotfiles/534494730344db8eb7f0579d57afedd7bed29dcb/librewolf/extensions/ublock/scriptlets.js" -o /dev/null
 
 Set the following uBlock Origin advanced preference:
 
-    userResourcesLocation https://raw.githubusercontent.com/hi-ammad/dotfiles/e835e01f66c84795ceaad1493db4dad14843a1e5/librewolf/extensions/ublock/scriptlets.js
+    userResourcesLocation https://raw.githubusercontent.com/hi-ammad/dotfiles/534494730344db8eb7f0579d57afedd7bed29dcb/librewolf/extensions/ublock/scriptlets.js
 
 Ensure My Filters contains:
 
@@ -156,9 +162,8 @@ after modifying the scriptlet.
 
 Only load scriptlets from sources you control and trust.
 
-Serverless resource loading is deferred until the
-repository is published. A reviewed, commit-pinned
-remote resource URL is the intended production approach.
+Custom resources are loaded directly from a reviewed,
+commit-pinned GitHub Raw URL.
 
 ## Privacy
 
@@ -189,7 +194,6 @@ Run these commands from the librewolf directory.
 
 ## Known Limitations
 
-- Custom scriptlet loading currently requires a local HTTP server.
 - Extension shortcut registration may require manual setup.
 - YouTube internal player APIs may change.
 - Fresh-profile restoration has not yet been fully tested.

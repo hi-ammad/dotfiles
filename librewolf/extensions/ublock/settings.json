@@ -23,7 +23,7 @@
     "plowe-0"
   ],
   "hiddenSettings": {
-    "userResourcesLocation": "https://raw.githubusercontent.com/hi-ammad/dotfiles/e835e01f66c84795ceaad1493db4dad14843a1e5/librewolf/extensions/ublock/scriptlets.js"
+    "userResourcesLocation": "https://raw.githubusercontent.com/hi-ammad/dotfiles/534494730344db8eb7f0579d57afedd7bed29dcb/librewolf/extensions/ublock/scriptlets.js"
   },
   "whitelist": [
     "chrome-extension-scheme",

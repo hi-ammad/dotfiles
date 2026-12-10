@@ -53,3 +53,6 @@ Thumbs.db
 
 # Local screenshots pending review
 /screenshots/
+
+# Private browser customizations
+/librewolf/profile/chrome/local.css

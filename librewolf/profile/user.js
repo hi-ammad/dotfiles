@@ -17,3 +17,7 @@ user_pref("ui.key.menuAccessKeyFocuses", false);
 user_pref("privacy.resistFingerprinting", false);
 user_pref("privacy.fingerprintingProtection", true);
 user_pref("privacy.fingerprintingProtection.overrides", "+AllTargets,-KeyboardEvents");
+
+// Session restoration
+user_pref("browser.startup.page", 3);
+user_pref("browser.sessionstore.resume_from_crash", true);
