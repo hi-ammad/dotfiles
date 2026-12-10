@@ -27,7 +27,7 @@ diagnostic.config({
   severity_sort = true,
 
   float = {
-    border = "rounded",
+    border = "single",
     source = "if_many",
   },
 })

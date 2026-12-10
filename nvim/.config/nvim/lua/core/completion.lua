@@ -25,10 +25,10 @@ opt.completeopt = {
 
 opt.pumheight = 10
 opt.pumblend = 0
-opt.winborder = "rounded"
+opt.winborder = "single"
 
 if fn.exists("+pumborder") == 1 then
-  opt.pumborder = "rounded"
+  opt.pumborder = "single"
 end
 
 -- Completion and snippet navigation

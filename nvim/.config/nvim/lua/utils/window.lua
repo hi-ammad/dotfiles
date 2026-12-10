@@ -38,7 +38,7 @@ function M.float(opts)
     row = row,
     col = col,
     style = "minimal",
-    border = opts.border or "rounded",
+    border = opts.border or "single",
   })
 
   if not ok then
