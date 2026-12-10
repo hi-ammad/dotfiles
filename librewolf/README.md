@@ -141,11 +141,11 @@ option in uBlock Origin.
 For local development, run:
 
     cd ~/Developer/dotfiles/librewolf/extensions/ublock
-    python3 -m http.server 8765 --bind 127.0.0.1
+    curl -fsSL "https://raw.githubusercontent.com/hi-ammad/dotfiles/e835e01f66c84795ceaad1493db4dad14843a1e5/librewolf/extensions/ublock/scriptlets.js" -o /dev/null
 
 Set the following uBlock Origin advanced preference:
 
-    userResourcesLocation http://127.0.0.1:8765/scriptlets.js
+    userResourcesLocation https://raw.githubusercontent.com/hi-ammad/dotfiles/e835e01f66c84795ceaad1493db4dad14843a1e5/librewolf/extensions/ublock/scriptlets.js
 
 Ensure My Filters contains:
 
@@ -201,3 +201,12 @@ Run these commands from the librewolf directory.
 - Monospace font: Maple Mono
 - Geometry: Square corners
 - Navigation: Keyboard-first
+
+## Permanent scriptlet resource
+
+Custom scriptlets are hosted through a commit-pinned GitHub Raw URL.
+No local HTTP server, Python runtime or authentication token is required
+for browser integration.
+
+The resource URL is preserved in the uBlock Origin settings backup.
+Update the pinned commit deliberately when modifying scriptlets.
