@@ -2,7 +2,8 @@ local path = require("utils.path")
 
 return {
   cmd = {
-    vim.fs.joinpath(path.node_bin, "docker-langserver"),
+    path.executable("docker-langserver")
+      or vim.fs.joinpath(path.node_bin, "docker-langserver"),
     "--stdio",
   },
 

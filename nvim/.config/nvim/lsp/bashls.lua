@@ -2,7 +2,8 @@ local path = require("utils.path")
 
 return {
   cmd = {
-    vim.fs.joinpath(path.node_bin, "bash-language-server"),
+    path.executable("bash-language-server")
+      or vim.fs.joinpath(path.node_bin, "bash-language-server"),
     "start",
   },
 

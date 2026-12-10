@@ -2,7 +2,8 @@ local path = require("utils.path")
 
 return {
   cmd = {
-    vim.fs.joinpath(path.node_bin, "tailwindcss-language-server"),
+    path.executable("tailwindcss-language-server")
+      or vim.fs.joinpath(path.node_bin, "tailwindcss-language-server"),
     "--stdio",
   },
 

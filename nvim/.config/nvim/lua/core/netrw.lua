@@ -17,6 +17,7 @@ local group = api.nvim_create_augroup("NativeNetrw", {
 })
 
 local ns = api.nvim_create_namespace("NativeNetrwIcons")
+local pending = {}
 
 -- Render file icons
 local function render(buf)
@@ -56,6 +57,20 @@ local function render(buf)
       })
     end
   end
+end
+
+-- Coalesce repeated icon refresh requests
+local function schedule_render(buf)
+  if pending[buf] then
+    return
+  end
+
+  pending[buf] = true
+
+  vim.schedule(function()
+    pending[buf] = nil
+    render(buf)
+  end)
 end
 
 -- Maintain sidebar width
@@ -113,7 +128,7 @@ api.nvim_create_autocmd("FileType", {
         desc = "Refresh explorer",
       })
 
-      render(buf)
+      schedule_render(buf)
     end)
   end,
 })
@@ -127,10 +142,10 @@ api.nvim_create_autocmd({
   group = group,
 
   callback = function(ev)
-    if vim.bo[ev.buf].filetype == "netrw" then
-      vim.schedule(function()
-        render(ev.buf)
-      end)
+    if api.nvim_buf_is_valid(ev.buf)
+      and vim.bo[ev.buf].filetype == "netrw"
+    then
+      schedule_render(ev.buf)
     end
   end,
 })

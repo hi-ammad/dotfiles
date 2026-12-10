@@ -87,6 +87,7 @@ local diagnostic_types = {
 local buffer_roots = {}
 local git_cache = {}
 local git_pending = {}
+local git_dirty = {}
 
 local diagnostic_cache = {}
 local lsp_cache = {}
@@ -161,13 +162,34 @@ local function resolve_root(buf)
   return fs.root(filename, ".git")
 end
 
+local function release_root(root)
+  if not root then
+    return
+  end
+
+  for _, candidate in pairs(buffer_roots) do
+    if candidate == root then
+      return
+    end
+  end
+
+  git_cache[root] = nil
+  git_dirty[root] = nil
+end
+
 local function refresh_git(buf, force)
   if not has_git then
     return
   end
 
   if force or buffer_roots[buf] == nil then
+    local previous = buffer_roots[buf]
+
     buffer_roots[buf] = resolve_root(buf) or false
+
+    if previous ~= buffer_roots[buf] then
+      release_root(previous)
+    end
   end
 
   local root = buffer_roots[buf]
@@ -177,6 +199,10 @@ local function refresh_git(buf, force)
   end
 
   if git_pending[root] then
+    if force then
+      git_dirty[root] = true
+    end
+
     return
   end
 
@@ -206,12 +232,27 @@ local function refresh_git(buf, force)
         git_cache[root] = ""
       end
 
+      release_root(root)
       redraw()
+
+      if git_dirty[root] then
+        git_dirty[root] = nil
+
+        for candidate, candidate_root in pairs(buffer_roots) do
+          if candidate_root == root
+            and api.nvim_buf_is_valid(candidate)
+          then
+            refresh_git(candidate, true)
+            break
+          end
+        end
+      end
     end)
   end)
 
   if not ok then
     git_pending[root] = nil
+    git_dirty[root] = nil
   end
 end
 
@@ -393,6 +434,12 @@ end
 
 -- Lifecycle
 
+local function initialize_buffer(buf)
+  refresh_git(buf, false)
+  refresh_diagnostics(buf)
+  refresh_lsp(buf)
+end
+
 local group = api.nvim_create_augroup("NativeStatusline", {
   clear = true,
 })
@@ -402,9 +449,7 @@ api.nvim_create_autocmd("BufEnter", {
   desc = "Initialize statusline state",
 
   callback = function(event)
-    refresh_git(event.buf, false)
-    refresh_diagnostics(event.buf)
-    refresh_lsp(event.buf)
+    initialize_buffer(event.buf)
     redraw()
   end,
 })
@@ -484,9 +529,13 @@ api.nvim_create_autocmd("BufWipeout", {
   desc = "Release buffer statusline state",
 
   callback = function(event)
+    local root = buffer_roots[event.buf]
+
     buffer_roots[event.buf] = nil
     diagnostic_cache[event.buf] = nil
     lsp_cache[event.buf] = nil
+
+    release_root(root)
   end,
 })
 
@@ -497,10 +546,6 @@ vim.o.statusline =
 
 -- Initial state
 
-local buf = api.nvim_get_current_buf()
-
-refresh_git(buf, false)
-refresh_diagnostics(buf)
-refresh_lsp(buf)
+initialize_buffer(api.nvim_get_current_buf())
 
 return M

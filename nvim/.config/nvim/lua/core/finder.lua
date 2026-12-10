@@ -5,8 +5,12 @@ local fn = vim.fn
 local map = vim.keymap.set
 local picker = require("core.picker")
 local quickfix = require("core.quickfix")
+local buffer = require("utils.buffer")
 
 local LIMIT = 1000
+
+local file_process
+local file_generation = 0
 
 local excluded = {
   ".git",
@@ -135,7 +139,18 @@ function M.files()
 
   local directory = fn.getcwd()
 
-  run(file_command(), directory, function(result)
+  file_generation = file_generation + 1
+  local current = file_generation
+
+  cancel(file_process)
+
+  file_process = run(file_command(), directory, function(result)
+    if current ~= file_generation then
+      return
+    end
+
+    file_process = nil
+
     if result.code ~= 0 then
       report_error(result)
       return
@@ -167,10 +182,7 @@ function M.buffers()
   local items = {}
 
   for _, buf in ipairs(api.nvim_list_bufs()) do
-    if vim.bo[buf].buflisted
-      and vim.bo[buf].buftype == ""
-      and vim.bo[buf].filetype ~= "netrw"
-    then
+    if buffer.is_file_buffer(buf) then
       local path = api.nvim_buf_get_name(buf)
       local name = path
 
@@ -281,16 +293,19 @@ function M.grep()
   local process
   local generation = 0
 
+  local function reset_search()
+    generation = generation + 1
+
+    cancel(process)
+    process = nil
+  end
+
   picker.open({
     title = "Live Grep",
     live = true,
 
-    on_close = function()
-      generation = generation + 1
-
-      cancel(process)
-      process = nil
-    end,
+    on_change = reset_search,
+    on_close = reset_search,
 
     on_export = function(results)
       local items = {}
@@ -311,12 +326,9 @@ function M.grep()
     end,
 
     search = function(query, callback)
-      generation = generation + 1
+      reset_search()
 
       local current = generation
-
-      cancel(process)
-      process = nil
 
       if query == "" then
         callback({})

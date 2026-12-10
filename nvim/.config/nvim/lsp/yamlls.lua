@@ -2,7 +2,8 @@ local path = require("utils.path")
 
 return {
   cmd = {
-    vim.fs.joinpath(path.node_bin, "yaml-language-server"),
+    path.executable("yaml-language-server")
+      or vim.fs.joinpath(path.node_bin, "yaml-language-server"),
     "--stdio",
   },
 

@@ -2,7 +2,8 @@ local path = require("utils.path")
 
 return {
   cmd = {
-    vim.fs.joinpath(path.node_bin, "vscode-json-language-server"),
+    path.executable("vscode-json-language-server")
+      or vim.fs.joinpath(path.node_bin, "vscode-json-language-server"),
     "--stdio",
   },
 

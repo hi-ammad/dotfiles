@@ -7,8 +7,6 @@ map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Close window" })
 map("n", "<leader>Q", "<cmd>qa<CR>", { desc = "Quit Neovim" })
 map("n", "<C-a>", "ggVG", { desc = "Select all" })
 
--- Window navigation
-
 -- Window management
 map("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Vertical split" })
 map("n", "<leader>sh", "<cmd>split<CR>", { desc = "Horizontal split" })

@@ -3,7 +3,7 @@ local M = {}
 local api = vim.api
 local fn = vim.fn
 
-local function is_file_buffer(buf)
+function M.is_file_buffer(buf)
   return buf > 0
     and api.nvim_buf_is_valid(buf)
     and vim.bo[buf].buflisted
@@ -14,12 +14,12 @@ end
 local function find_replacement(buf)
   local alternate = fn.bufnr("#")
 
-  if alternate ~= buf and is_file_buffer(alternate) then
+  if alternate ~= buf and M.is_file_buffer(alternate) then
     return alternate
   end
 
   for _, candidate in ipairs(api.nvim_list_bufs()) do
-    if candidate ~= buf and is_file_buffer(candidate) then
+    if candidate ~= buf and M.is_file_buffer(candidate) then
       return candidate
     end
   end
@@ -34,7 +34,7 @@ function M.delete(buf)
     buf = api.nvim_get_current_buf()
   end
 
-  if not is_file_buffer(buf) then
+  if not M.is_file_buffer(buf) then
     vim.notify(
       "Not a regular file buffer",
       vim.log.levels.WARN

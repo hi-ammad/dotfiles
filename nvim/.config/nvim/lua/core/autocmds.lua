@@ -71,7 +71,6 @@ autocmd("FileType", {
   group = group,
   pattern = {
     "help",
-    "qf",
     "man",
     "checkhealth",
     "lspinfo",

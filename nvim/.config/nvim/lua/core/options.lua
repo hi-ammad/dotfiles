@@ -73,7 +73,6 @@ opt.foldenable = true
 -- Persistent state
 for _, directory in ipairs({
   path.undo,
-  path.swap,
   path.backup,
 }) do
   vim.fn.mkdir(directory, "p")
@@ -86,7 +85,6 @@ opt.undolevels = 10000
 
 -- Swap
 opt.swapfile = false
-opt.directory = path.swap .. "//"
 
 -- Backup
 opt.backup = false

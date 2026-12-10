@@ -103,6 +103,16 @@ function M.open(opts)
   local selected = 1
   local generation = 0
   local closed = false
+  local timer
+
+  local function cancel_timer()
+    if timer and not timer:is_closing() then
+      timer:stop()
+      timer:close()
+    end
+
+    timer = nil
+  end
 
   local columns = vim.o.columns
   local lines = vim.o.lines - vim.o.cmdheight
@@ -118,8 +128,8 @@ function M.open(opts)
   local row = math.max(0, math.floor((lines - height - 1) / 2))
   local col = math.max(0, math.floor((columns - width - 2) / 2))
 
-  local input_buf = create_buffer()
-  local result_buf = create_buffer()
+  local input_buf
+  local result_buf
 
   local input_win
   local result_win
@@ -134,6 +144,8 @@ function M.open(opts)
 
     closed = true
     generation = generation + 1
+
+    cancel_timer()
 
     if close_autocmd then
       pcall(api.nvim_del_autocmd, close_autocmd)
@@ -161,7 +173,10 @@ function M.open(opts)
       end
     end
 
-    for _, buf in ipairs({ input_buf, result_buf }) do
+    for _, buf in pairs({
+      input = input_buf,
+      result = result_buf,
+    }) do
       if api.nvim_buf_is_valid(buf) then
         api.nvim_buf_delete(buf, { force = true })
       end
@@ -175,6 +190,9 @@ function M.open(opts)
   -- Create floating windows
 
   local ok, err = pcall(function()
+    input_buf = create_buffer()
+    result_buf = create_buffer()
+
     result_win = api.nvim_open_win(result_buf, false, {
       relative = "editor",
       width = width,
@@ -381,6 +399,12 @@ function M.open(opts)
 
     local current = generation
 
+    cancel_timer()
+
+    if opts.on_change then
+      opts.on_change()
+    end
+
     selected = 1
 
     if not opts.search then
@@ -395,10 +419,12 @@ function M.open(opts)
       query == "" and "Type to search..." or "Searching..."
     )
 
-    vim.defer_fn(function()
+    timer = vim.defer_fn(function()
       if not is_active() or current ~= generation then
         return
       end
+
+      timer = nil
 
       local success, search_err = pcall(
         opts.search,

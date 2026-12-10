@@ -43,13 +43,17 @@ function M.navigate(direction)
   end
 
   -- Navigate to the adjacent Tmux pane
-  vim.system({
+  local ok, err = pcall(vim.system, {
     "tmux",
     "select-pane",
     "-t",
     vim.env.TMUX_PANE,
     target.tmux,
   }, { text = true })
+
+  if not ok then
+    vim.notify(tostring(err), vim.log.levels.ERROR)
+  end
 end
 
 for key, direction in pairs(directions) do
