@@ -34,12 +34,8 @@
             return;
         }
         if (target.isContentEditable || target.closest(EDITABLE)) return;
-        if (!ctrlKey && !altKey) {
-            if (code === "KeyJ" || code === "KeyK") {
-                event.stopImmediatePropagation();
-            }
-            return;
-        }
+        // Leave unmodified keys to Vimium.
+        if (!ctrlKey && !altKey) return;
         if (ctrlKey || !altKey || location.pathname !== "/watch") return;
         const player = document.querySelector("#movie_player");
         if (!player?.querySelector("video")) return;
