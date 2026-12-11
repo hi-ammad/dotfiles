@@ -46,6 +46,7 @@ base-devel
 
 # Fonts and fallback icons
 noto-fonts
+noto-fonts-cjk
 hicolor-icon-theme
 breeze-icons
 ripgrep
