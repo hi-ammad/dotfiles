@@ -34,6 +34,9 @@
   "hostnameSwitchesString": "no-large-media: behind-the-scene false\nno-remote-fonts: * true\nno-csp-reports: * true",
   "userFilters": [
     "! YouTube — Vim controls",
-    "www.youtube.com##+js(youtube-vim-controls)"
+    "www.youtube.com##+js(youtube-vim-controls)",
+    "",
+    "! DuckDuckGo — Vim controls",
+    "duckduckgo.com##+js(duckduckgo-vim-controls)"
   ]
 }

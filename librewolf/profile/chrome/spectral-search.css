@@ -124,6 +124,9 @@
     /* Search layout — single square surface */
 
     #search_form {
+        position: relative !important;
+        z-index: 10 !important;
+        backdrop-filter: none !important;
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
@@ -161,6 +164,115 @@
 
     .zcm__link:hover {
         color: var(--ddg-text) !important;
+    }
+
+
+    /* Autocomplete — Spectral Aurora */
+
+    #search_form #search-autocomplete-menu {
+        background: var(--tn-bg) !important;
+        border: none !important;
+        border-radius: var(--tn-radius) !important;
+        backdrop-filter: none !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    #search-autocomplete-menu :is(
+        .shadow-wrapper,
+        [role="listbox"],
+        [role="group"]
+    ) {
+        background: transparent !important;
+        border: none !important;
+        border-radius: var(--tn-radius) !important;
+        box-shadow: none !important;
+    }
+
+    #search-autocomplete-menu [role="option"] {
+        position: relative !important;
+        background: transparent !important;
+        color: var(--tn-fg) !important;
+        font-family: var(--ddg-font) !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        padding-inline: 32px 14px !important;
+        border: none !important;
+        border-radius: var(--tn-radius) !important;
+        box-shadow: none !important;
+    }
+
+    #search-autocomplete-menu [role="option"] span {
+        color: var(--tn-fg) !important;
+        font-family: var(--ddg-font) !important;
+    }
+
+    #search-autocomplete-menu [role="option"] strong {
+        color: var(--tn-muted) !important;
+        font-weight: 400 !important;
+    }
+
+    #search-autocomplete-menu [role="option"] svg {
+        display: none !important;
+    }
+
+    /* Active indicator — consistent with FZF */
+
+    #search-autocomplete-menu [role="option"]::before {
+        content: "❯" !important;
+        position: absolute !important;
+        left: 14px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        font-family: var(--tn-mono) !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        color: transparent !important;
+        pointer-events: none !important;
+    }
+
+    #search-autocomplete-menu [role="option"]:is(
+        :hover,
+        :focus,
+        [data-spectral-active],
+        [aria-selected="true"],
+        [data-focused],
+        [data-focus-visible],
+        [data-hovered],
+        [data-selected]
+    ) {
+        background: var(--tn-selection) !important;
+        color: var(--tn-fg) !important;
+    }
+
+    #search-autocomplete-menu [role="option"]:is(
+        :hover,
+        :focus,
+        [data-spectral-active],
+        [aria-selected="true"],
+        [data-focused],
+        [data-focus-visible],
+        [data-hovered],
+        [data-selected]
+    ) strong {
+        color: var(--tn-blue) !important;
+    }
+
+    #search-autocomplete-menu [role="option"][data-spectral-active]::before {
+        color: var(--tn-blue) !important;
+    }
+
+    /* Search action buttons */
+
+    #search_form button:is([type="submit"], [type="reset"]) {
+        background: transparent !important;
+        color: var(--tn-muted) !important;
+        border: none !important;
+        border-radius: var(--tn-radius) !important;
+    }
+
+    #search_form button[type="submit"]:is(:hover, :focus-visible) {
+        background: var(--tn-selection) !important;
+        color: var(--tn-blue) !important;
     }
 
     /* Result cards */

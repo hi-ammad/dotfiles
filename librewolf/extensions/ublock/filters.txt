@@ -1,2 +1,5 @@
 ! YouTube — Vim controls
 www.youtube.com##+js(youtube-vim-controls)
+
+! DuckDuckGo — Vim controls
+duckduckgo.com##+js(duckduckgo-vim-controls)
