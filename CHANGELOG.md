@@ -1,5 +1,38 @@
 # Changelog
 
+## System security — 2026-12-12
+
+### Added
+
+- Minimal stateful nftables workstation firewall.
+- Encrypted DNS using dnscrypt-proxy.
+- Redundant Cloudflare Security DoH endpoints.
+- Local DNS caching and malware domain filtering.
+- Minimal kernel pointer and ICMP redirect hardening.
+- Version-controlled system configuration.
+- Manual deployment and rollback documentation.
+
+### Changed
+
+- Excluded timestamped configuration backups from Git.
+
+### Verified
+
+- Firewall and initial DNS configuration after reboot.
+- Both encrypted DNS upstream endpoints.
+- Malware filtering and HTTPS connectivity.
+- Kernel hardening runtime values.
+- System service and package configuration audits.
+
+### Deferred
+
+- Disk and swap encryption.
+- Secure Boot.
+- Comprehensive DNS leak and failover testing.
+- Kernel hardening reboot verification.
+- Comprehensive package vulnerability assessment.
+
+
 Notable changes to Spectral Glass are documented here.
 
 ## [1.1.0] - 2026-12-11

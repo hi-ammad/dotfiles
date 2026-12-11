@@ -56,3 +56,6 @@ Thumbs.db
 
 # Private browser customizations
 /librewolf/profile/chrome/local.css
+
+# Timestamped configuration backups
+*.backup.*

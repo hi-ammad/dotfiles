@@ -285,3 +285,19 @@ Third-party assets retain their respective licenses. The Kora overlay includes i
 Syed Ammad
 
 [Website](https://ammad.tech) · [GitHub](https://github.com/hi-ammad)
+
+## System Security
+
+Spectral includes an optional minimal Arch Linux
+workstation security configuration:
+
+- Stateful nftables firewall.
+- Encrypted DNS with redundant Cloudflare Security endpoints.
+- Malware domain filtering.
+- Minimal kernel hardening.
+
+System configuration is separate from GNU Stow and
+requires explicit administrator deployment.
+
+See [System Security](system/README.md) for installation,
+verification, rollback and limitations.

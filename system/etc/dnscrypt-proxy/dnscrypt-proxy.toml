@@ -1,0 +1,44 @@
+# Spectral - Encrypted DNS
+
+server_names = ['cloudflare-security', 'cloudflare-security-primary']
+listen_addresses = ['127.0.0.1:53']
+
+ipv4_servers = true
+ipv6_servers = false
+
+dnscrypt_servers = false
+doh_servers = true
+odoh_servers = false
+
+require_dnssec = true
+require_nolog = false
+require_nofilter = false
+
+timeout = 5000
+keepalive = 30
+
+http3 = false
+http3_probe = false
+
+use_syslog = true
+
+bootstrap_resolvers = []
+ignore_system_dns = true
+
+netprobe_timeout = 60
+netprobe_address = '1.0.0.2:443'
+
+block_ipv6 = false
+
+cache = true
+cache_size = 4096
+cache_min_ttl = 0
+cache_max_ttl = 86400
+cache_neg_min_ttl = 0
+cache_neg_max_ttl = 600
+
+[static.'cloudflare-security']
+stamp = 'sdns://AgMAAAAAAAAABzEuMC4wLjIABzEuMC4wLjIKL2Rucy1xdWVyeQ'
+
+[static.'cloudflare-security-primary']
+stamp = 'sdns://AgMAAAAAAAAABzEuMS4xLjIABzEuMS4xLjIKL2Rucy1xdWVyeQ'
