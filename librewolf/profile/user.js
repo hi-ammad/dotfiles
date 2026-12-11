@@ -13,10 +13,8 @@ user_pref("sidebar.revamp.round-content-area", false);
 user_pref("ui.key.menuAccessKey", 0);
 user_pref("ui.key.menuAccessKeyFocuses", false);
 
-// Privacy — FPP with keyboard compatibility
-user_pref("privacy.resistFingerprinting", false);
-user_pref("privacy.fingerprintingProtection", true);
-user_pref("privacy.fingerprintingProtection.overrides", "+AllTargets,-KeyboardEvents");
+// Privacy — Resist Fingerprinting
+user_pref("privacy.resistFingerprinting", true);
 
 // Session restoration
 user_pref("browser.startup.page", 3);

@@ -5,7 +5,7 @@
     "advancedUserEnabled": true,
     "importedLists": [],
     "popupPanelSections": 31,
-    "userFiltersTrusted": true
+    "userFiltersTrusted": false
   },
   "selectedFilterLists": [
     "user-filters",
@@ -22,9 +22,7 @@
     "curben-phishing",
     "plowe-0"
   ],
-  "hiddenSettings": {
-    "userResourcesLocation": "https://raw.githubusercontent.com/hi-ammad/dotfiles/534494730344db8eb7f0579d57afedd7bed29dcb/librewolf/extensions/ublock/scriptlets.js"
-  },
+  "hiddenSettings": {},
   "whitelist": [
     "chrome-extension-scheme",
     "moz-extension-scheme"
@@ -34,9 +32,8 @@
   "hostnameSwitchesString": "no-large-media: behind-the-scene false\nno-remote-fonts: * true\nno-csp-reports: * true",
   "userFilters": [
     "! YouTube — Vim controls",
-    "www.youtube.com##+js(youtube-vim-controls)",
+    "! www.youtube.com##+js(youtube-vim-controls)",
     "",
-    "! DuckDuckGo — Vim controls",
-    "duckduckgo.com##+js(duckduckgo-vim-controls)"
+    "! DuckDuckGo — Vim controls"
   ]
 }

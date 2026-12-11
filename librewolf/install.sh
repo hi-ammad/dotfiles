@@ -10,7 +10,6 @@ files=(
     chrome/typography.css
     chrome/userChrome.css
     chrome/userContent.css
-    chrome/spectral-search.css
     user.js
 )
 

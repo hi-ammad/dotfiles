@@ -6,15 +6,13 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 ## Features
 
 - Tokyo Night browser appearance
-- Spectral Aurora DuckDuckGo theme
-- Compact search interface with glass effects
 - Native browser session restoration
 - Square corners and consistent typography
 - Sidebery vertical tabs and container-based panels
 - Vimium keyboard navigation
-- Native browser website typography
-- Native YouTube keyboard controls and seek animations
-- Configurable fingerprinting protection
+- Global website typography via userContent CSS
+- Optional YouTube scriptlet retained for future development
+- Resist Fingerprinting (RFP) enabled
 - No additional userscript extensions
 
 ## Dependencies
@@ -23,8 +21,8 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 - Sidebery
 - Vimium
 - uBlock Origin
+- Dark Reader (optional)
 - SF Compact
-- SF Pro (DuckDuckGo)
 - Maple Mono
 
 ## Directory Structure
@@ -32,6 +30,8 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
     librewolf/
     ├── install.sh
     ├── extensions/
+    │   ├── darkreader/
+    │   │   └── settings.json
     │   ├── sidebery/
     │   │   └── settings.json
     │   ├── ublock/
@@ -43,10 +43,9 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
     ├── profile/
     │   ├── chrome/
     │   │   ├── tokens.css
-│   │   ├── typography.css
+    │   │   ├── typography.css
     │   │   ├── userChrome.css
-    │   │   ├── userContent.css
-    │   │   └── spectral-search.css
+    │   │   └── userContent.css
     │   └── user.js
     └── README.md
 
@@ -118,72 +117,55 @@ with the tested configuration.
 
 ### uBlock Origin
 
-Provides content filtering and YouTube-specific keyboard controls.
+Provides content filtering, tracking protection and ad blocking.
 
 Website typography is managed natively through `typography.css`.
-DuckDuckGo uses its independent `spectral-search.css` theme.
 
 The filters.txt file mirrors the exported custom filters.
 
-## YouTube Keyboard Controls
+## Dark Reader (Optional)
 
-| Shortcut | Action |
-| --- | --- |
-| Alt+h | Seek backward 10 seconds |
-| Alt+l | Seek forward 10 seconds |
-| Alt+j | Decrease volume by 5% |
-| Alt+k | Increase volume by 5% |
-| j/k | Vimium scrolling |
-| J/K | Vimium tab switching |
-| Ctrl+j/k | Search suggestion navigation (verify locally) |
+Dark Reader provides selective website theming using
+the Tokyo Night color palette.
 
-The scriptlet reuses YouTube's native seek animations.
-No custom animation, overlay or recurring timer is used.
+Install the extension from Mozilla Add-ons:
 
-Native player APIs and event listener ordering may
-change with browser, extension or YouTube updates.
+https://addons.mozilla.org/firefox/addon/darkreader/
 
-## Custom Scriptlet Loading
+Import the configuration from:
 
-Enable custom filters and the required trusted-filter
-option in uBlock Origin.
+    extensions/darkreader/settings.json
 
-To verify the remote scriptlet, run:
+Configuration:
 
-    cd ~/Developer/dotfiles/librewolf/extensions/ublock
-    curl -fsSL "https://raw.githubusercontent.com/hi-ammad/dotfiles/534494730344db8eb7f0579d57afedd7bed29dcb/librewolf/extensions/ublock/scriptlets.js" -o /dev/null
+- Dynamic theme engine
+- Background: #1a1b26
+- Foreground: #c0caf5
+- Selective website activation
+- Native dark theme detection enabled
+- Browser theme and font overrides disabled
+- Settings synchronization disabled
+- Remote site fixes synchronization disabled
+- News fetching disabled
+- Protected pages and PDF theming disabled
 
-Set the following uBlock Origin advanced preference:
+Prefer native website themes whenever available.
+Enable Dark Reader only when necessary.
 
-    userResourcesLocation https://raw.githubusercontent.com/hi-ammad/dotfiles/534494730344db8eb7f0579d57afedd7bed29dcb/librewolf/extensions/ublock/scriptlets.js
-
-Ensure My Filters contains:
-
-    www.youtube.com##+js(youtube-vim-controls)
-
-Refresh uBlock Origin resources and reload YouTube
-after modifying the scriptlet.
-
-Only load scriptlets from sources you control and trust.
-
-Custom resources are loaded directly from a reviewed,
-commit-pinned GitHub Raw URL.
+Dark Reader requires website access permissions.
+Selective activation does not revoke these permissions.
 
 ## Privacy
 
-This configuration uses Fingerprinting Protection (FPP)
-instead of Resist Fingerprinting (RFP).
+Resist Fingerprinting (RFP) is enabled.
 
-    privacy.resistFingerprinting = false
-    privacy.fingerprintingProtection = true
-    privacy.fingerprintingProtection.overrides = +AllTargets,-KeyboardEvents
+    privacy.resistFingerprinting = true
 
-Keyboard event protection is disabled to preserve
-Alt-based shortcuts.
+LibreWolf's default FPP settings are inherited.
+No custom keyboard fingerprinting exception is configured.
 
-FPP is not equivalent to RFP. This configuration
-prioritizes keyboard compatibility while retaining
-other available FPP protections.
+Custom fonts, extensions and keyboard behavior may still
+contribute to browser fingerprinting.
 
 ## Validation
 
@@ -196,15 +178,6 @@ other available FPP protections.
 
 Run these commands from the librewolf directory.
 
-## Known Limitations
-
-- DuckDuckGo navigation edge-fade selectors depend on upstream class names.
-- Global typography excludes DuckDuckGo and its subdomains.
-
-- Extension shortcut registration may require manual setup.
-- YouTube internal player APIs may change.
-- Fresh-profile restoration has not yet been fully tested.
-
 ## Design
 
 - Theme: Tokyo Night
@@ -213,11 +186,19 @@ Run these commands from the librewolf directory.
 - Geometry: Square corners
 - Navigation: Keyboard-first
 
-## Permanent scriptlet resource
+## Known Limitations
 
-Custom scriptlets are hosted through a commit-pinned GitHub Raw URL.
-No local HTTP server, Python runtime or authentication token is required
-for browser integration.
+- Custom YouTube keyboard controls are deferred.
+- The reviewed scriptlet source is retained for future development.
+- Remote scriptlet loading and trusted user filters are disabled.
+- Vimium scrolling remains available on YouTube.
+- Use Vimium Insert Mode (i) for native playback controls.
+- Press Escape to resume Vimium navigation.
+- Website typography and square corners may not apply to
+  every isolated or canvas-rendered component.
+- Dark Reader does not guarantee identical colors on every website.
+- Browser customization may increase fingerprintability.
+- Extension settings require manual import.
 
-The resource URL is preserved in the uBlock Origin settings backup.
-Update the pinned commit deliberately when modifying scriptlets.
+Security and privacy take priority over custom keyboard controls.
+Resist Fingerprinting remains enabled.
