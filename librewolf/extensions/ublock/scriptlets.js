@@ -63,47 +63,32 @@
 /// duckduckgo-vim-controls.js
 (function () {
     "use strict";
-
     if (window.top !== window.self) return;
-
-    const SEARCH = "#search_form_input";
     const FORM = "#search_form";
-    const MENU = "#search-autocomplete-menu";
+    const INPUT = "#search_form_input";
+    const ROW = '#search-autocomplete-menu [role="option"]';
     const ACTIVE = "data-spectral-active";
-
-    let observedForm = null;
-
+    let form = null;
     function syncCursor() {
-        const input = observedForm?.querySelector(SEARCH);
-        const menu = observedForm?.querySelector(MENU);
-
-        if (!menu) return;
-
-        const active = input?.getAttribute("aria-expanded") === "true"
-            ? input.getAttribute("aria-activedescendant")
-            : null;
-
-        for (const row of menu.querySelectorAll('[role="option"]')) {
-            const matches = Boolean(active) && (
-                row.id === active ||
+        if (!form) return;
+        const input = form.querySelector(INPUT);
+        const active = input?.getAttribute("aria-activedescendant");
+        for (const row of form.querySelectorAll(ROW)) {
+            const selected = Boolean(active) && (
                 row.dataset.key === active ||
+                row.id === active ||
                 row.id.endsWith("-option-" + active)
             );
-
-            row.toggleAttribute(ACTIVE, matches);
+            row.toggleAttribute(ACTIVE, selected);
         }
     }
-
     const observer = new MutationObserver(syncCursor);
-
-    function attachObserver() {
-        const form = document.querySelector(FORM);
-
-        if (!form || form === observedForm) return;
-
+    function initialize() {
+        const next = document.querySelector(FORM);
+        if (next === form) return;
         observer.disconnect();
-        observedForm = form;
-
+        form = next;
+        if (!form) return;
         observer.observe(form, {
             subtree: true,
             childList: true,
@@ -113,10 +98,8 @@
                 "aria-expanded"
             ]
         });
-
         syncCursor();
     }
-
     window.addEventListener("keydown", event => {
         if (
             !event.isTrusted ||
@@ -126,27 +109,16 @@
             event.shiftKey ||
             event.metaKey
         ) return;
-
-        const input = document.querySelector(SEARCH);
-
-        if (
-            !input ||
-            document.activeElement !== input ||
-            input.getAttribute("aria-expanded") !== "true"
-        ) return;
-
+        const input = document.querySelector(INPUT);
+        if (!input || document.activeElement !== input) return;
         const direction = {
             KeyJ: "ArrowDown",
             KeyK: "ArrowUp"
         }[event.code];
-
         if (!direction) return;
-
-        attachObserver();
-
+        initialize();
         event.preventDefault();
         event.stopImmediatePropagation();
-
         input.dispatchEvent(new KeyboardEvent("keydown", {
             key: direction,
             code: direction,
@@ -155,17 +127,15 @@
             composed: true
         }));
     }, true);
-
-    document.addEventListener("focusin", attachObserver, true);
-    window.addEventListener("pageshow", attachObserver);
-
+    document.addEventListener("focusin", initialize, true);
+    window.addEventListener("pageshow", initialize);
     if (document.readyState === "loading") {
         document.addEventListener(
             "DOMContentLoaded",
-            attachObserver,
+            initialize,
             { once: true }
         );
     } else {
-        attachObserver();
+        initialize();
     }
 })();
