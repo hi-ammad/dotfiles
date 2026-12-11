@@ -1,39 +1,51 @@
 # Changelog
 
-## System security — 2026-12-12
+Notable changes to Spectral Glass are documented here.
+
+## [1.2.0] - 2026-12-12
 
 ### Added
 
-- Minimal stateful nftables workstation firewall.
+- Optional stateful nftables workstation firewall.
 - Encrypted DNS using dnscrypt-proxy.
-- Redundant Cloudflare Security DoH endpoints.
+- Two Cloudflare Security DoH endpoints.
 - Local DNS caching and malware domain filtering.
 - Minimal kernel pointer and ICMP redirect hardening.
-- Version-controlled system configuration.
-- Manual deployment and rollback documentation.
+- Version-controlled system security configuration.
+- Manual security deployment and rollback documentation.
 
 ### Changed
 
+- Simplified LibreWolf configuration.
+- Restored browser fingerprinting protection defaults.
+- Retained Sidebery and Vimium integration.
+- Refined native website typography.
+- Disabled remote custom scriptlet resources.
 - Excluded timestamped configuration backups from Git.
+
+### Removed
+
+- Custom DuckDuckGo search stylesheet.
+- Unnecessary search autocomplete scriptlets.
+- Custom fingerprinting protection exceptions.
 
 ### Verified
 
-- Firewall and initial DNS configuration after reboot.
+- Firewall and initial encrypted DNS after reboot.
 - Both encrypted DNS upstream endpoints.
 - Malware filtering and HTTPS connectivity.
-- Kernel hardening runtime values.
+- Kernel hardening runtime values after reboot.
 - System service and package configuration audits.
+- Desktop installer integration and conflict protection.
+- Static configuration validation and regression tests.
 
-### Deferred
+### Limitations
 
-- Disk and swap encryption.
-- Secure Boot.
-- Comprehensive DNS leak and failover testing.
-- Kernel hardening reboot verification.
-- Comprehensive package vulnerability assessment.
-
-
-Notable changes to Spectral Glass are documented here.
+- System security deployment remains manual and optional.
+- Fresh-machine security deployment is not independently tested.
+- Comprehensive DNS leak and failover testing remains pending.
+- Disk encryption and Secure Boot are outside this release.
+- Comprehensive package vulnerability assessment remains pending.
 
 ## [1.1.0] - 2026-12-11
 
