@@ -170,9 +170,14 @@ check_stow() {
 }
 
 ensure_wallpaper() {
-    local wallpaper="$HOME/Pictures/Wallpaper/desktop-wallpaper/moonlight-mountain-4k.png"
+    local relative="Pictures/Wallpaper/desktop-wallpaper/moonlight-mountain-4k.png"
+    local wallpaper="$HOME/$relative"
+    local source="$ROOT/wallpapers/$relative"
 
     [[ -r "$wallpaper" ]] && return 0
+
+    # Let Stow deploy an existing local repository asset.
+    [[ -f "$source" && -r "$source" ]] && return 0
 
     require_command python3
 

@@ -2,7 +2,7 @@
 
 Notable changes to Spectral Glass are documented here.
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-11
 
 ### Added
 
@@ -48,6 +48,7 @@ Notable changes to Spectral Glass are documented here.
 - CLI argument validation.
 - Shared GNU Stow implementation.
 - Atomic fallback wallpaper publication.
+- Conflict-free deployment of locally available wallpapers.
 - Deployment conflict protection.
 - Repeated installation verification.
 
