@@ -2,7 +2,7 @@
 
 Notable changes to Spectral Glass are documented here.
 
-## [1.3.0] - Unreleased
+## [1.3.0] - 2026-12-13
 
 ### Added
 
