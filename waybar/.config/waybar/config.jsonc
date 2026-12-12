@@ -19,6 +19,7 @@
     "image#ram-reactor",
     "image#disk-reactor",
     "custom/temp",
+    "custom/vpn",
     "image#network",
     "image#volume",
     "image#notifications",
@@ -131,5 +132,13 @@
     "size": 56,
     "interval": 60,
     "tooltip": true
+  },
+  "custom/vpn": {
+    "exec": "python3 -B ~/.config/waybar/script/vpn.py",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 5,
+    "tooltip": true,
+    "escape": true
   }
 }

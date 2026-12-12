@@ -179,3 +179,29 @@ tooltip label {
     margin-left: 10px;
     color: @fg;
 }
+
+/* Proton VPN Indicator */
+
+#custom-vpn {
+    margin-left: 8px;
+    padding: 0 2px;
+    font-size: 13px;
+    font-weight: 500;
+    background: transparent;
+}
+
+#custom-vpn.connected {
+    color: #9ece6a;
+}
+
+#custom-vpn.blocked {
+    color: #e0af68;
+}
+
+#custom-vpn.off {
+    color: @red;
+}
+
+#custom-vpn.unknown {
+    color: @muted;
+}
