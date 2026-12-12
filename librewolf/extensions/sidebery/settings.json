@@ -237,7 +237,7 @@
     "previewTabsInPageOffsetY": 0,
     "previewTabsInPageOffsetX": 0,
     "previewTabsCropRight": 0,
-    "hideInact": false,
+    "hideInact": true,
     "hideFoldedTabs": false,
     "hideFoldedParent": "none",
     "hideUnloadedTabs": false,
