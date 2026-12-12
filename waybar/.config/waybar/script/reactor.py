@@ -58,11 +58,24 @@ with (root / f'{mode}.lock').open('a') as lock:
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="56" height="22" viewBox="0 0 56 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#343b50" stroke-width="2"/>{progress}<g fill="none" stroke="{c}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">{icons[mode]}</g><text x="24" y="15.5" font-family="Maple Mono NF, monospace" font-size="11.75" fill="{c}">{label}</text></svg>'
     # Bounded cache: alternate paths to force image refresh; content is atomic.
     marker=root/f'{mode}-slot'
+    previous_slot = None
     try:
         previous_slot = marker.read_text().strip()
         slot = 1 - int(previous_slot) if previous_slot in {"0", "1"} else 0
     except (OSError, ValueError):
         slot = 0
-    atomic(marker,str(slot))
-    p=root/f'{mode}-{slot}.svg'; atomic(p,svg)
-    print(p); print(tip)
+    if previous_slot in {"0", "1"}:
+        current = root / f'{mode}-{previous_slot}.svg'
+        try:
+            if current.read_text() == svg:
+                print(current)
+                print(tip)
+                raise SystemExit(0)
+        except OSError:
+            pass
+
+    p = root / f'{mode}-{slot}.svg'
+    atomic(p, svg)
+    atomic(marker, str(slot))
+    print(p)
+    print(tip)

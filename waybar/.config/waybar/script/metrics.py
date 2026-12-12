@@ -60,11 +60,22 @@ def network_up():
 def identity_loop():
     threading.Thread(target=check_updates,daemon=True).start()
     previous=cpu_ticks(); high_cpu=high_ram=0
+    cache = {}
+
+    def cached(key, interval, reader):
+        now = time.monotonic()
+        if key not in cache or now - cache[key][0] >= interval:
+            cache[key] = (now, reader())
+        return cache[key][1]
+
     while True:
         time.sleep(2)
         current=cpu_ticks(); cpu=cpu_usage(previous,current); previous=current
-        ram=ram_usage(); temperature=temp(); disk=shutil.disk_usage('/')
-        free=100*disk.free/disk.total; online=network_up()
+        ram = ram_usage()
+        temperature = cached('temp', 5, temp)
+        disk = cached('disk', 30, lambda: shutil.disk_usage('/'))
+        free = 100 * disk.free / disk.total
+        online = cached('network', 5, network_up)
         high_cpu=high_cpu+1 if cpu>=85 else 0; high_ram=high_ram+1 if ram>=85 else 0
         issues=[]
         if temperature is not None and temperature>=85: issues.append(('Hot',RED))
