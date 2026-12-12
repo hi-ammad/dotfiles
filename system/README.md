@@ -302,3 +302,20 @@ sudo pacman -Syu
 - https://networkmanager.dev/docs/api/latest/NetworkManager.conf.html
 - https://www.freedesktop.org/software/systemd/man/latest/sysctl.d.html
 - https://docs.kernel.org/admin-guide/sysctl/
+
+## Optional Proton VPN
+
+Install Proton VPN using the supported Arch Linux
+installation method documented by Proton.
+
+- Authenticate locally using the official client.
+- Select WireGuard.
+- Enable the permanent kill switch.
+- Verify effective routing and DNS resolution.
+- Test connectivity after VPN disconnection.
+- Reboot and verify protection again.
+
+VPN credentials, private keys and personal connection
+profiles must never be committed.
+
+See https://protonvpn.com/support/linux-vpn-setup/

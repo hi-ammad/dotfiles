@@ -1,0 +1,1278 @@
+/* Spectral Search — Tokyo Night */
+
+:root {
+    color-scheme: dark;
+
+    --spectral-bg: #1a1b26;
+    --spectral-surface: #24283b;
+    --spectral-border: #414868;
+    --spectral-text: #c0caf5;
+    --spectral-muted: #9aa5ce;
+    --spectral-blue: #7aa2f7;
+    --spectral-purple: #bb9af7;
+    --spectral-green: #9ece6a;
+    --spectral-red: #f7768e;
+
+    --spectral-ui: "SF Compact Text", sans-serif;
+    --spectral-mono: "Maple Mono NF", monospace;
+}
+
+html.theme-dark,
+html.theme-auto,
+body {
+    background: var(--spectral-bg) !important;
+    color: var(--spectral-text) !important;
+    font-family: var(--spectral-ui) !important;
+}
+
+body {
+    font-size: 15px;
+}
+
+a {
+    color: var(--spectral-blue);
+}
+
+a:hover {
+    color: var(--spectral-purple);
+}
+
+input,
+button,
+select,
+textarea,
+article,
+fieldset,
+details {
+    border-radius: 0 !important;
+}
+
+input,
+select,
+textarea,
+button {
+    font-family: var(--spectral-ui);
+}
+
+#search,
+#search_header,
+#search_view {
+    background: var(--spectral-bg) !important;
+}
+
+#search_form,
+.search_box {
+    background: var(--spectral-surface) !important;
+    border: 1px solid var(--spectral-border);
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#q {
+    background: transparent !important;
+    color: var(--spectral-text) !important;
+    font-family: var(--spectral-mono);
+}
+
+#q::placeholder {
+    color: var(--spectral-muted);
+}
+
+#search_form:focus-within,
+.search_box:focus-within {
+    border-color: var(--spectral-blue);
+}
+
+#categories {
+    border-bottom: 1px solid var(--spectral-border);
+}
+
+#categories label {
+    color: var(--spectral-muted);
+}
+
+#categories input:checked + label {
+    color: var(--spectral-blue);
+    border-bottom-color: var(--spectral-blue);
+}
+
+/* Result cards */
+
+#urls article.result:not(.result-images) {
+    background: #1f2335;
+    border: 1px solid var(--spectral-border);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    box-shadow: none;
+}
+
+#urls article.result:not(.result-images):hover {
+    border-color: var(--spectral-blue);
+}
+
+#urls article.result h3 {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 6px 0;
+}
+
+#urls article.result h3 a {
+    color: var(--spectral-blue);
+    text-decoration: none;
+}
+
+#urls article.result h3 a:hover {
+    color: var(--spectral-purple);
+}
+
+.result .url_header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--spectral-muted);
+    font-family: var(--spectral-mono);
+    font-size: 12px;
+}
+
+.result .content {
+    color: var(--spectral-text);
+    line-height: 1.65;
+    margin-top: 8px;
+}
+
+.result .content b,
+.result .content strong {
+    color: #e0af68;
+}
+
+/* Site favicon */
+
+.spectral-site-icon {
+    display: inline-flex;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+}
+
+.spectral-site-icon img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* Search engine badges */
+
+.result .engines {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 10px;
+    font-family: var(--spectral-mono);
+    font-size: 11px;
+    text-align: left;
+}
+
+.result .engines .spectral-engine {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: var(--spectral-surface);
+    border: 1px solid var(--spectral-border);
+    color: var(--spectral-muted);
+    line-height: 16px;
+}
+
+.spectral-engine img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.result .engines .spectral-engine:hover {
+    border-color: var(--spectral-blue);
+    color: var(--spectral-text);
+}
+
+/* Sidebar */
+
+#sidebar details,
+#infoboxes,
+.infobox {
+    background: var(--spectral-surface);
+    border-color: var(--spectral-border);
+    border-radius: 0 !important;
+}
+
+#sidebar summary {
+    color: var(--spectral-purple);
+}
+
+/* Branding */
+
+.spectral-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+}
+
+.spectral-brand img {
+    width: 56px;
+    height: 56px;
+}
+
+.spectral-brand h1 {
+    margin: 0;
+    font-family: var(--spectral-mono);
+    font-size: 36px;
+    color: var(--spectral-text);
+    background: none !important;
+    text-indent: 0 !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+.spectral-tagline {
+    text-align: center;
+    font-family: var(--spectral-mono);
+    font-size: 12px;
+    color: var(--spectral-muted);
+    margin: 10px 0 28px;
+}
+
+#links_on_top {
+    font-family: var(--spectral-mono);
+    font-size: 12px;
+}
+
+footer {
+    color: var(--spectral-muted);
+    border-color: var(--spectral-border);
+    font-size: 12px;
+}
+
+::selection {
+    background: #565f89;
+    color: #ffffff;
+}
+
+@media (max-width: 700px) {
+    #urls article.result:not(.result-images) {
+        padding: 12px;
+    }
+
+    .spectral-brand h1 {
+        font-size: 26px;
+    }
+}
+
+/* Spectral refinement — result layout */
+
+#urls {
+    width: 100%;
+    min-width: 0;
+}
+
+#urls article.result:not(.result-images) {
+    padding: 16px 20px !important;
+    margin-bottom: 12px !important;
+    min-height: 0 !important;
+    background: #1f2335 !important;
+}
+
+#urls article.result h3 {
+    font-family: "SF Compact Text", sans-serif !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    margin: 6px 0 !important;
+}
+
+#urls article.result .content {
+    font-family: "SF Compact Text", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    margin: 8px 0 !important;
+}
+
+#urls article.result .url_header {
+    font-family: "Maple Mono NF", monospace !important;
+    font-size: 12px !important;
+}
+
+.spectral-site-icon {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 26px !important;
+}
+
+.spectral-site-icon img {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+#urls .result .engines {
+    display: flex !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    margin: 12px 0 0 !important;
+    gap: 8px !important;
+}
+
+#urls .result .engines .spectral-engine {
+    display: inline-flex !important;
+    padding: 5px 9px !important;
+    font-family: "Maple Mono NF", monospace !important;
+    font-size: 12px !important;
+    color: #c0caf5 !important;
+    text-transform: capitalize;
+    align-items: center;
+    gap: 7px;
+}
+
+#urls .spectral-engine img {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+#urls .result .engines .cache_link {
+    margin-inline-start: auto;
+    color: #565f89;
+}
+
+
+/* =========================================
+   Spectral Search — Layout refinement
+   ========================================= */
+
+html,
+body {
+    background: #1a1b26 !important;
+    background-image: none !important;
+}
+
+/* Homepage branding */
+
+.spectral-brand {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+}
+
+.spectral-wordmark {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-family: "Maple Mono NF", monospace !important;
+    font-size: 36px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    color: #c0caf5 !important;
+    letter-spacing: -1px;
+}
+
+.spectral-tagline {
+    color: #9aa5ce !important;
+    font-size: 13px !important;
+    margin: 12px 0 32px !important;
+}
+
+/* Results branding */
+
+.spectral-results-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 0 18px;
+}
+
+.spectral-results-brand > img {
+    width: 46px;
+    height: 46px;
+}
+
+.spectral-results-brand .spectral-wordmark {
+    font-size: 26px !important;
+}
+
+.spectral-results-brand small {
+    display: block;
+    font-family: "Maple Mono NF", monospace;
+    color: #9aa5ce;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+#search_logo {
+    display: none !important;
+}
+
+/* Desktop layout */
+
+@media (min-width: 1100px) {
+    #main_results {
+        max-width: 1500px !important;
+        width: calc(100% - 80px) !important;
+        margin-inline: auto !important;
+        padding-inline: 0 !important;
+    }
+
+    #main_results #search {
+        width: 100% !important;
+        max-width: none !important;
+        margin-inline: 0 !important;
+    }
+
+    #main_results #search_header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        padding-inline: 0 !important;
+    }
+
+    #main_results #search_view {
+        width: 100% !important;
+        max-width: 1050px !important;
+        margin-inline: 0 !important;
+    }
+
+    #main_results .search_box {
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box;
+    }
+
+    #main_results #categories {
+        width: 100% !important;
+        margin-inline: 0 !important;
+        padding-inline: 0 !important;
+    }
+
+    #main_results .search_filters {
+        margin-inline: 0 !important;
+        padding-inline: 0 !important;
+    }
+
+    #results:not(.only_template_images) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 330px !important;
+        column-gap: 28px !important;
+        row-gap: 12px !important;
+        align-items: start !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 18px 0 !important;
+        padding: 0 !important;
+    }
+
+    #results:not(.only_template_images) > #urls {
+        grid-area: auto !important;
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    #results:not(.only_template_images) > #sidebar {
+        grid-area: auto !important;
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    #results > :not(#urls):not(#sidebar) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Search field */
+
+.search_box {
+    min-height: 48px;
+    background: #24283b !important;
+    border: 1px solid #414868 !important;
+}
+
+#q {
+    font-size: 16px !important;
+    color: #c0caf5 !important;
+    font-family: "Maple Mono NF", monospace !important;
+}
+
+#send_search {
+    background: #7aa2f7 !important;
+    color: #1a1b26 !important;
+}
+
+/* Result cards */
+
+#urls article.result:not(.result-images) {
+    background: #1f2335 !important;
+    border: 1px solid #414868 !important;
+    margin: 0 0 12px !important;
+    padding: 16px 20px !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+#urls article.result:hover {
+    border-color: #7aa2f7 !important;
+}
+
+#urls article.result h3 {
+    font-family: "Maple Mono NF", monospace !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+}
+
+#urls article.result .content {
+    color: #c0caf5 !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+/* Large site favicon on the left */
+
+#urls article.result-default {
+    position: relative;
+    padding-inline-start: 84px !important;
+}
+
+#urls .result-default .spectral-site-icon {
+    position: absolute !important;
+    inset-inline-start: 20px;
+    top: 18px;
+    width: 46px !important;
+    height: 46px !important;
+    background: #1a1b26;
+    border: 1px solid #414868;
+    box-sizing: border-box;
+}
+
+#urls .result-default .spectral-site-icon img {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+/* Engine badges */
+
+#urls .result .engines {
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+}
+
+#urls .result .engines .spectral-engine {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    padding: 4px 9px !important;
+    background: #24283b !important;
+    border: 1px solid #414868 !important;
+    color: #c0caf5 !important;
+}
+
+#urls .spectral-engine img {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Sidebar panels */
+
+#sidebar details,
+#sidebar .infobox {
+    border: 1px solid #414868 !important;
+    background: #1f2335 !important;
+    margin-bottom: 12px !important;
+}
+
+#sidebar summary {
+    padding: 12px !important;
+    color: #bb9af7 !important;
+    font-size: 14px !important;
+}
+
+@media (max-width: 700px) {
+    .spectral-wordmark {
+        font-size: 25px !important;
+    }
+
+    #urls article.result-default {
+        padding-inline-start: 60px !important;
+    }
+
+    #urls .result-default .spectral-site-icon {
+        inset-inline-start: 12px;
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    #urls .result-default .spectral-site-icon img {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+/* Spectral — Result alignment fix */
+
+#urls article.result-default {
+    position: relative !important;
+    padding: 16px 20px 16px 84px !important;
+    min-height: 0 !important;
+}
+
+#urls article.result-default .result_inner {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+#urls article.result-default .spectral-site-icon {
+    position: absolute !important;
+    top: 18px !important;
+    left: 20px !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+#urls article.result-default .url_wrapper {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#urls article.result-default h3 {
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+    margin: 5px 0 8px !important;
+}
+
+#urls article.result-default .content {
+    width: auto !important;
+    max-width: none !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    margin: 8px 0 !important;
+}
+
+#urls article.result-default .engines {
+    margin: 10px 0 0 !important;
+    padding: 0 !important;
+}
+
+#urls .result .cache_link {
+    font-size: 11px !important;
+    color: #9aa5ce !important;
+}
+
+#urls .result .break {
+    clear: both;
+}
+
+.spectral-results-brand {
+    padding-bottom: 8px !important;
+}
+
+@media (max-width: 700px) {
+    #urls article.result-default {
+        padding: 12px 12px 12px 62px !important;
+    }
+
+    #urls article.result-default .spectral-site-icon {
+        left: 12px !important;
+        top: 14px !important;
+        width: 36px !important;
+        height: 36px !important;
+    }
+}
+
+/* Spectral — Compact result cards */
+
+#main_results #urls article.result:not(.result-images) {
+    padding: 12px !important;
+    margin: 0 0 8px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    border-radius: 0 !important;
+}
+
+#main_results #urls article.result-default .result_inner {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#main_results #urls article.result .spectral-site-icon {
+    position: static !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    background: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#main_results #urls article.result .spectral-site-icon img {
+    width: 18px !important;
+    height: 18px !important;
+    object-fit: contain;
+}
+
+#main_results #urls article.result .url_header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 20px !important;
+}
+
+#main_results #urls article.result h3 {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    margin: 2px 0 5px !important;
+    padding: 0 !important;
+}
+
+#main_results #urls article.result .content {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin: 4px 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+}
+
+#main_results #urls article.result .engines {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin: 7px 0 0 !important;
+    padding: 0 !important;
+}
+
+#main_results #urls .result .engines .spectral-engine {
+    padding: 2px 6px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    font-size: 11px !important;
+    line-height: 16px !important;
+    text-transform: none !important;
+    gap: 5px !important;
+}
+
+#main_results #urls .spectral-engine img {
+    width: 14px !important;
+    height: 14px !important;
+}
+
+#main_results #urls .result .cache_link {
+    margin-inline-start: auto !important;
+    font-size: 10px !important;
+}
+
+#main_results #urls article.result .break {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+}
+
+
+/* Spectral — Compact reading layout */
+
+#main_results {
+    width: calc(100% - 40px) !important;
+    max-width: 1120px !important;
+    margin-inline: auto !important;
+}
+
+#main_results #search_view {
+    max-width: 780px !important;
+}
+
+#main_results .spectral-results-brand {
+    padding-top: 16px !important;
+    padding-bottom: 12px !important;
+}
+
+#main_results #results {
+    margin-top: 12px !important;
+}
+
+/* Desktop */
+
+@media (min-width: 1100px) {
+    #main_results #results:not(.only_template_images) {
+        grid-template-columns:
+            minmax(0, 780px) 300px !important;
+        column-gap: 24px !important;
+        justify-content: center !important;
+    }
+}
+
+/* Smaller windows */
+
+@media (max-width: 1099px) {
+    #main_results #results:not(.only_template_images) {
+        display: block !important;
+    }
+
+    #main_results #urls {
+        max-width: 780px !important;
+        margin-inline: auto !important;
+    }
+
+    #main_results #sidebar {
+        position: static !important;
+        width: auto !important;
+        max-width: 780px !important;
+        margin: 0 auto 12px !important;
+    }
+}
+
+/* Compact general results */
+
+#main_results #urls article.result-default {
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    background: #1f2335 !important;
+    border: 1px solid #414868 !important;
+}
+
+#main_results #urls article.result-default .url_header {
+    font-size: 11px !important;
+    line-height: 17px !important;
+    margin-bottom: 3px !important;
+    color: #9aa5ce !important;
+}
+
+#main_results #urls article.result-default h3 {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    margin: 3px 0 5px !important;
+}
+
+#main_results #urls article.result-default .content {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin: 3px 0 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+#main_results #urls article.result-default .engines {
+    margin-top: 6px !important;
+    gap: 5px !important;
+}
+
+#main_results #urls .spectral-engine {
+    padding: 1px 6px !important;
+    font-size: 11px !important;
+}
+
+#main_results #sidebar details {
+    margin-bottom: 8px !important;
+}
+
+#main_results #sidebar summary {
+    padding: 10px !important;
+    font-size: 13px !important;
+}
+
+/* No website favicon requests */
+
+.spectral-site-icon,
+.result .favicon {
+    display: none !important;
+}
+
+
+/* Spectral — Borderless results */
+
+#main_results #urls article.result:not(.result-images),
+#main_results #sidebar details,
+#main_results #sidebar .infobox {
+    border: none !important;
+    box-shadow: none !important;
+    background: #1f2335 !important;
+}
+
+#main_results #urls article.result:not(.result-images):hover {
+    background: #24283b !important;
+}
+
+#main_results #urls .spectral-engine {
+    border: none !important;
+    background: #292e42 !important;
+}
+
+#main_results #sidebar {
+    border: none !important;
+}
+
+
+/* Spectral — Borderless search bar */
+
+#search #search_view .search_box {
+    border: none !important;
+    box-shadow: none !important;
+    background: #1f2335 !important;
+}
+
+#search #search_view .search_box input#q {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+#search #search_view .search_box button#clear_search,
+#search #search_view .search_box button#send_search {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+#search #search_view .search_box button#clear_search {
+    background: transparent !important;
+}
+
+#search #search_view .search_box button#send_search {
+    background: #7aa2f7 !important;
+}
+
+
+/* Spectral — Header alignment */
+
+#main_results {
+    position: relative !important;
+}
+
+#main_results #links_on_top {
+    position: absolute !important;
+    top: 24px !important;
+    right: 0 !important;
+    left: auto !important;
+    margin: 0 !important;
+    width: auto !important;
+}
+
+#main_results .spectral-results-brand {
+    padding: 16px 0 !important;
+}
+
+#main_results #search {
+    margin-top: 8px !important;
+}
+
+/* Accessible keyboard focus without permanent borders */
+
+#search .search_box:focus-within {
+    box-shadow: 0 2px 0 #7aa2f7 !important;
+}
+
+@media (max-width: 700px) {
+    #main_results #links_on_top {
+        position: static !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+
+/* Spectral — Unified alignment */
+
+@media (min-width: 1100px) {
+    #main_results {
+        max-width: 1104px !important;
+        width: calc(100% - 48px) !important;
+        margin-inline: auto !important;
+    }
+
+    #main_results #results {
+        grid-template-columns: minmax(0, 780px) 300px !important;
+        column-gap: 24px !important;
+        margin-inline: 0 !important;
+        padding-inline: 0 !important;
+        justify-content: start !important;
+    }
+}
+
+#main_results .spectral-results-brand,
+#main_results #search_header,
+#main_results #search_view,
+#main_results #categories,
+#main_results .search_filters,
+#main_results #urls {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#main_results #search_view {
+    width: 100% !important;
+    max-width: 780px !important;
+}
+
+#main_results .search_box {
+    width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#main_results #urls article.result:not(.result-images) {
+    margin-inline: 0 !important;
+}
+
+#main_results .search_filters {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    min-height: 36px !important;
+}
+
+#main_results #sidebar {
+    padding: 0 !important;
+}
+
+#main_results #sidebar details {
+    margin-top: 0 !important;
+}
+
+
+/* Spectral — remove sidebar separator line */
+
+#main_results #sidebar,
+#main_results #sidebar::before,
+#main_results #sidebar::after,
+#main_results #sidebar hr,
+#main_results #sidebar .sidebar-end,
+#main_results #sidebar .sidebar-separator {
+    border: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+#main_results #sidebar details:last-of-type {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+
+/* Spectral — remove sidebar bottom separator */
+#sidebar-end-collapsible {
+    display: none !important;
+}
+
+
+/* Spectral — sidebar separator correction */
+#sidebar-end-collapsible {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+#sidebar-end-collapsible::before,
+#sidebar-end-collapsible::after {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* Arche Search — Infobox layout */
+
+#main_results #sidebar,
+#main_results #infoboxes,
+#main_results #sidebar .infobox {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+}
+
+#main_results #infoboxes,
+#main_results #sidebar .infobox {
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+    overflow: hidden !important;
+}
+
+#main_results #sidebar .infobox img {
+    max-width: 100% !important;
+    height: auto;
+}
+
+#main_results #sidebar .infobox table {
+    width: 100% !important;
+    table-layout: fixed;
+}
+
+@media (min-width: 1100px) {
+    #main_results #results:not(.only_template_images) > #sidebar {
+        position: static !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        min-width: 0 !important;
+        align-self: start !important;
+    }
+}
+
+
+/* Arche — Consistent results grid */
+
+@media (min-width: 1100px) {
+    #main_results #results:not(.only_template_images) {
+        grid-template-areas:
+            "answers     answers"
+            "corrections corrections"
+            "urls        sidebar"
+            "pagination  pagination" !important;
+
+        grid-template-columns: minmax(0, 780px) 300px !important;
+        grid-template-rows: auto auto auto auto !important;
+        row-gap: 0 !important;
+        column-gap: 24px !important;
+        align-items: start !important;
+    }
+
+    #main_results #results:not(.only_template_images) > #answers {
+        grid-area: answers !important;
+        min-width: 0 !important;
+        margin-bottom: 12px !important;
+    }
+
+    #main_results #results:not(.only_template_images) > #corrections {
+        grid-area: corrections !important;
+        margin-bottom: 12px !important;
+    }
+
+    #main_results #results:not(.only_template_images) > #urls {
+        grid-area: urls !important;
+    }
+
+    #main_results #results:not(.only_template_images) > #sidebar {
+        grid-area: sidebar !important;
+    }
+
+    #main_results #results:not(.only_template_images) > #pagination {
+        grid-area: pagination !important;
+        margin-top: 12px !important;
+    }
+}
+
+/* Arche — Sidebar answers */
+
+#main_results #sidebar #answers {
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+#sidebar #answers-title {
+    display: block !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    color: #bb9af7 !important;
+    background: #1f2335 !important;
+    margin: 0 !important;
+    padding: 12px 12px 4px !important;
+}
+
+#sidebar #answers .answer {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    background: #1f2335 !important;
+    color: #c0caf5 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+    margin: 0 0 8px !important;
+    font-family: "SF Compact Text", sans-serif;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+#sidebar #answers .answer p,
+#sidebar #answers .answer span {
+    color: #c0caf5 !important;
+}
+
+#sidebar #answers a {
+    color: #7aa2f7 !important;
+    overflow-wrap: anywhere;
+}
+
+#sidebar #answers a:hover {
+    color: #bb9af7 !important;
+}
+
+#sidebar #answers img {
+    max-width: 100% !important;
+    height: auto;
+}
+
+#sidebar #answers pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (min-width: 1100px) {
+    #main_results #results:not(.only_template_images) {
+        grid-template-areas:
+            "corrections corrections"
+            "urls        sidebar"
+            "pagination  pagination" !important;
+
+        grid-template-rows: auto auto auto !important;
+    }
+}

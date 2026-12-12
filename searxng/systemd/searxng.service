@@ -1,0 +1,39 @@
+[Unit]
+Description=Arche Search - SearXNG
+After=network.target
+
+[Service]
+Type=simple
+
+WorkingDirectory=%h/Developer/openSource-tools/searxng
+
+Environment=SEARXNG_SETTINGS_PATH=%h/.config/searxng/settings.yml
+Environment=XDG_CACHE_HOME=%h/.cache
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/usr/bin/uwsgi \
+    --plugin python \
+    --virtualenv %h/Developer/openSource-tools/searxng/.venv \
+    --module searx.webapp \
+    --http 127.0.0.1:8080 \
+    --master --lazy-apps \
+    --processes 1 \
+    --threads 4 \
+    --enable-threads \
+    --need-app \
+    --die-on-term \
+    --disable-logging
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictSUIDSGID=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

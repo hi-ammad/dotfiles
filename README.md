@@ -17,11 +17,15 @@ A minimal, keyboard-driven Arch Linux environment built around Hyprland, Tokyo N
 - Native Neovim configuration with LSP, Tree-sitter, custom picker, Biome and persistent undo.
 - Tokyo Night appearance across GTK, Qt, terminals and browser, with a lightweight Kora overlay.
 
+- Local Arche Search powered by SearXNG.
+- Proton VPN status indicator in Waybar.
+- Optional workstation security and encrypted DNS.
+
 ## Deployment status
 
 Clean configuration deployment has been tested using an isolated HOME and Git-visible repository files only.
 
-- 99 configuration symlinks deployed.
+- 100 configuration symlinks deployed.
 - Zero broken symlinks.
 - Repeated deployment completed without conflicts.
 - Missing wallpaper generated automatically.
@@ -50,6 +54,8 @@ Each package has its own guide covering requirements, configuration files, deplo
 | [packages](packages/README.md) | Dependency manifests |
 | [qt6ct](qt6ct/README.md) | Qt6 theme |
 | [rofi](rofi/README.md) | Launcher and menus |
+| [searxng](searxng/README.md) | Local Arche Search |
+| [system](system/README.md) | Workstation security |
 | [starship](starship/README.md) | Shell prompt |
 | [swaync](swaync/README.md) | Notifications |
 | [tmux](tmux/README.md) | Terminal multiplexer |
@@ -129,7 +135,6 @@ application-specific configuration.
 | Status bar | Maple Mono NF |
 | Desktop typography | SF Compact |
 | Browser typography | SF Compact |
-| DuckDuckGo typography | SF Pro |
 | Icons | Kora Tokyo Night |
 | Transparency | Application-specific |
 | Blur | Application-specific |
@@ -185,8 +190,8 @@ python3 scripts/validate.py --strict
 | Python regression tests | 21 passed |
 | Neovim behavioural tests | 8 passed |
 | Native configuration checks | 6 passed |
-| Static validation | 564 passed at the latest configuration audit |
-| Desktop deployment | 99 valid relative symlinks |
+| Static validation | 569 passed, 0 failures, 0 warnings, 91 skipped |
+| Desktop deployment | 100 valid relative symlinks |
 | LibreWolf deployment | 6 required symlinks |
 | Optional browser stylesheet | 7 total symlinks |
 | Repeated deployment | Passed |
@@ -207,6 +212,12 @@ a small local benchmark. This is a measured observation,
 not a guaranteed startup time.
 
 ## Security and Privacy
+
+The development workstation uses Proton VPN with WireGuard,
+a permanent kill switch, encrypted DNS and a stateful firewall.
+Reboot persistence and initial leak tests have been verified.
+These tests do not guarantee complete anonymity.
+
 
 - Read-only GitHub Actions repository permissions.
 - Disabled checkout credential persistence.
@@ -243,10 +254,13 @@ protections. See the browser documentation for details.
 - Actual language-server attachment and Git refresh races require further testing.
 - Tree-sitter archive availability depends on upstream.
 - Parser archive checksum mismatches intentionally stop installation.
-- DuckDuckGo selectors may change upstream.
 - YouTube internal player APIs may change upstream.
 - Third-party dependency vulnerabilities have not been comprehensively audited.
 - External themes and fonts require separate installation and licensing review.
+
+- Fresh-machine Arche Search deployment remains unverified.
+- Browser fingerprinting remains possible; letterboxing is optional.
+- Disk encryption and Secure Boot remain separate tasks.
 
 ## Version History
 

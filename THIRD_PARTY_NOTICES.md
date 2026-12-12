@@ -44,3 +44,19 @@ Wallpapers and Fastfetch logo assets with unverified
 redistribution rights are excluded from public distribution.
 
 Users must provide their own permitted assets.
+
+## SearXNG — Arche Search
+
+- Source: https://github.com/searxng/searxng
+- License: AGPL-3.0
+- Upstream commit: 01a12255576691ce3e1c03afd1bd83a79d2e304c
+- Location: searxng/
+- License copy: searxng/LICENSE
+
+Modified upstream templates retain their applicable
+copyright and licensing requirements.
+
+Custom search engine icons with unverified redistribution
+rights are excluded from public distribution.
+
+Users must supply their own permitted icon assets.

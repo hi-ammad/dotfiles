@@ -2,6 +2,40 @@
 
 Notable changes to Spectral Glass are documented here.
 
+## [1.3.0] - Unreleased
+
+### Added
+
+- Proton VPN status indicator for Waybar.
+- Local Arche Search deployment based on SearXNG.
+- Spectral search theme overlay.
+- Portable SearXNG configuration template.
+- Hardened systemd user service configuration.
+
+### Changed
+
+- Hide inactive Sidebery panel tabs.
+- Exclude unverified search engine icon assets.
+- Document third-party licensing requirements.
+
+### Verified
+
+- Firewall persistence after reboot.
+- Proton VPN routing and permanent kill switch.
+- IPv4, IPv6 and WebRTC leak tests.
+- Expected Cloudflare DNS resolver detection.
+- Localhost-only SearXNG binding.
+- Strong browser tracker blocking.
+- 21 regression tests passed.
+
+### Limitations
+
+- Browser fingerprint remains unique in the EFF test.
+- Letterboxing intentionally disabled.
+- Fresh-machine Arche Search deployment remains untested.
+- Complete DNS tunnel verification remains pending.
+- Disk encryption and Secure Boot remain deferred.
+
 ## [1.2.0] - 2026-12-12
 
 ### Added

@@ -1,0 +1,12 @@
+{% extends "simple/base.html" %}
+{% from 'simple/icons.html' import icon_big %}
+{% block content %}
+<div class="index">
+    <div class="spectral-brand">
+    <img src="{{ url_for('static', filename='spectral/fallback.svg') }}" alt="">
+    <span class="spectral-wordmark" role="heading" aria-level="1">Arche Search</span>
+</div>
+<p class="spectral-tagline">Private by design. Powered by SearXNG.</p>
+    {% include 'simple/simple_search.html' %}
+</div>
+{% endblock %}
