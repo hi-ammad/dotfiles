@@ -15,6 +15,7 @@ user_pref("ui.key.menuAccessKeyFocuses", false);
 
 // Privacy — Resist Fingerprinting
 user_pref("privacy.resistFingerprinting", true);
+user_pref("privacy.resistFingerprinting.autoDeclineNoUserInputCanvasPrompts", false);
 
 // Session restoration
 user_pref("browser.startup.page", 3);

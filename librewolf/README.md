@@ -160,6 +160,7 @@ Selective activation does not revoke these permissions.
 Resist Fingerprinting (RFP) is enabled.
 
     privacy.resistFingerprinting = true
+    privacy.resistFingerprinting.autoDeclineNoUserInputCanvasPrompts = false
 
 LibreWolf's default FPP settings are inherited.
 No custom keyboard fingerprinting exception is configured.
