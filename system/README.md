@@ -310,9 +310,13 @@ installation method documented by Proton.
 
 - Authenticate locally using the official client.
 - Select WireGuard.
-- Enable the permanent kill switch.
+- For the Linux CLI, configure the standard kill switch:
+  `protonvpn config set kill-switch standard`.
+- Manual disconnection permits traffic outside the VPN.
+- Advanced kill-switch protection requires a supported client.
 - Verify effective routing and DNS resolution.
-- Test connectivity after VPN disconnection.
+- Verify routing after manual disconnection.
+- Test unexpected tunnel failure protection separately.
 - Reboot and verify protection again.
 
 VPN credentials, private keys and personal connection

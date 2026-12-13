@@ -18,7 +18,7 @@ A minimal, keyboard-driven Arch Linux environment built around Hyprland, Tokyo N
 - Tokyo Night appearance across GTK, Qt, terminals and browser, with a lightweight Kora overlay.
 
 - Local Arche Search powered by SearXNG.
-- Proton VPN status indicator in Waybar.
+- Proton VPN CLI status indicator with cached configuration in Waybar.
 - Optional workstation security and encrypted DNS.
 
 ## Deployment status
@@ -100,7 +100,7 @@ For Neovim, install Node.js and Bun separately, then run `bash ~/.config/nvim/bo
 ./install.sh --check
 ```
 
-The check validates package presence, external assets and Stow conflicts, not all possible runtime behaviours. Nonzero means at least one check failed. On the development system, breeze-icons, qt6-wayland and xdg-desktop-portal-hyprland were still missing; installation was deferred. The full fresh-install workflow has not been tested. Qt palette rendering and Hyprpaper startup after portability changes still need verification. Hyprland automatically selects preferred monitor mode and position at scale 1; review scale, layout and DDC/CI brightness commands on other hardware.
+The check validates package presence, external assets and Stow conflicts, not all possible runtime behaviours. Nonzero means at least one check failed. All required package dependencies and external asset checks passed on the development workstation. Hyprland and GTK portal services initialized successfully after reboot. The full fresh-install workflow has not been tested. Qt palette rendering and Hyprpaper startup after portability changes still need verification. Hyprland automatically selects preferred monitor mode and position at scale 1; review scale, layout and DDC/CI brightness commands on other hardware.
 
 ## Design System
 
@@ -187,6 +187,7 @@ python3 scripts/validate.py --strict
 
 | Check | Result |
 | --- | --- |
+| Dependency and deployment check | Passed (exit 0) |
 | Python regression tests | 21 passed |
 | Neovim behavioural tests | 8 passed |
 | Native configuration checks | 6 passed |
@@ -214,8 +215,10 @@ not a guaranteed startup time.
 ## Security and Privacy
 
 The development workstation uses Proton VPN with WireGuard,
-a permanent kill switch, encrypted DNS and a stateful firewall.
-Reboot persistence and initial leak tests have been verified.
+a standard kill switch, encrypted DNS and a stateful firewall.
+Initial leak tests were performed with the previous permanent mode.
+The current CLI configuration permits manual disconnection;
+unexpected tunnel failure protection remains unverified.
 These tests do not guarantee complete anonymity.
 
 
@@ -249,7 +252,8 @@ protections. See the browser documentation for details.
 - A complete fresh Arch Linux installation remains unverified.
 - Native configuration checks do not cover every interactive behaviour.
 - Hardware-specific monitor and brightness settings may require adjustment.
-- The previously observed AMDGPU display-related I/O stall remains unresolved.
+- Persistent idle I/O pressure was resolved locally by selecting Ghostty's epoll backend.
+- A separate AMDGPU boot-time REG_WAIT warning remains unresolved.
 - Large-project Neovim search memory usage is not comprehensively tested.
 - Actual language-server attachment and Git refresh races require further testing.
 - Tree-sitter archive availability depends on upstream.
@@ -282,7 +286,7 @@ To remove managed links for a package without deleting the source:
 stow --target="$HOME" --no-folding --delete waybar
 ```
 
-Use each guide's reload instructions. Runtime caches, browser state, shell history and installed editor tools are not backups of your configuration. Keep separate backups of personal data. A persistent AMDGPU display-related I/O stall was observed during performance review; diagnosis was deferred. No claim of a verified GPU fix or guaranteed performance is made.
+Use each guide's reload instructions. Runtime caches, browser state, shell history and installed editor tools are not backups of your configuration. Keep separate backups of personal data. Persistent idle I/O pressure was resolved locally by selecting Ghostty's epoll backend. No GPU driver fix or universal performance improvement is claimed.
 
 ## Credits and licensing
 

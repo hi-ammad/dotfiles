@@ -2,6 +2,56 @@
 
 Notable changes to Spectral Glass are documented here.
 
+## [1.4.0] - 2026-12-13
+
+### Added
+
+- Arche BTW workstation identity.
+- Standard kill-switch support for Proton VPN CLI.
+- Cached VPN configuration detection.
+- Site-specific LibreWolf canvas permission prompts.
+
+### Improved
+
+- Cached Waybar temperature, disk and network sampling.
+- Reuse unchanged resource gauge SVG files.
+- Reduced redundant VPN CLI invocations.
+- Updated component documentation and privacy limitations.
+
+### Fixed
+
+- Persistent idle I/O pressure observed with Ghostty's
+  previous asynchronous backend by selecting epoll.
+- Striped screenshot uploads caused by restricted canvas
+  extraction on trusted websites.
+
+### Verified
+
+- Arch Linux LTS kernel operation.
+- CPU idle states and AMD P-state management.
+- Hardware-accelerated graphics.
+- Storage SMART health and SATA extended self-test.
+- Negligible sustained idle CPU and I/O pressure.
+- 21 Python regression tests passed.
+- 569 static checks passed, 91 skipped, no failures or warnings.
+- Six native configuration checks passed.
+- 100 valid relative deployment symlinks.
+- Installer idempotency and existing file protection.
+- All required dependency and external asset checks passed.
+- Hyprland and GTK portal initialization after reboot.
+
+### Limitations
+
+- Full-load hardware stability remains untested.
+- AMDGPU boot-time REG_WAIT warning remains unresolved.
+- Manual VPN disconnection permits non-VPN traffic.
+- Unexpected tunnel failure protection remains unverified.
+- Canvas permissions reduce fingerprinting protection
+  for approved websites.
+- Interactive screen sharing remains untested.
+- Complete fresh Arch Linux installation remains unverified.
+- Disk encryption and Secure Boot remain separate tasks.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

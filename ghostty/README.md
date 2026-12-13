@@ -49,6 +49,7 @@ Ghostty, Maple Mono NF, a supported GTK/Wayland compositor, Bash (for this repos
 | Quick terminal | Center, 40% × 40%, no auto-hide |
 | Quick terminal layer / namespace | top / mine-terminal |
 | Shaders | Disabled |
+| Async I/O backend | epoll |
 
 `style.css` removes GTK window background and gives the quick terminal a square 1px border. Other included palettes are cyberdream, cyberdream-light, rosepine and rosepine-custom; only Tokyo Night is loaded. The shell integration disables cursor overrides. New windows inherit working directory and close confirmation is enabled.
 
@@ -63,6 +64,17 @@ Ghostty, Maple Mono NF, a supported GTK/Wayland compositor, Bash (for this repos
 | Mouse selection | Copy to both clipboard selections |
 
 The comment in the config header mentions a different reload shortcut; the explicit prefix mapping above is authoritative. Outside Ghostty, Hyprland provides global comma/n actions via a submap. The regular terminal receives a shell and PTY output; Tmux can multiplex this output without needing another terminal window. Shell history belongs to Bash, not Ghostty.
+
+## Async I/O compatibility
+
+The development workstation exhibited persistent idle I/O pressure
+with the previous asynchronous backend. Selecting `async-backend = epoll`
+resolved the observed pressure locally.
+
+Changing this setting requires a full application restart.
+This is a compatibility workaround, not a universal performance guarantee.
+
+Reference: https://ghostty.org/docs/config/reference#async-backend
 
 ## Customize and troubleshoot
 

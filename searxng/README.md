@@ -20,8 +20,15 @@ A self-hosted SearXNG instance integrated with Spectral Glass.
 Browser -> Local SearXNG -> Search engines
 
 Network traffic follows the host routing policy.
-Proton VPN and its permanent kill switch are configured
-separately.
+Proton VPN is configured separately using the Linux CLI
+with WireGuard and the standard kill switch.
+
+SearXNG does not enforce VPN-only routing independently.
+Manual VPN disconnection may expose search-engine requests
+through the host's regular internet connection.
+
+Unexpected tunnel failure protection has not been independently
+verified with the current configuration.
 
 ## Requirements
 

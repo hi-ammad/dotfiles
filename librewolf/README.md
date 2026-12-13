@@ -162,6 +162,13 @@ Resist Fingerprinting (RFP) is enabled.
     privacy.resistFingerprinting = true
     privacy.resistFingerprinting.autoDeclineNoUserInputCanvasPrompts = false
 
+Canvas permission prompts are enabled for site-specific compatibility.
+Grant access only to trusted websites when required.
+Allowing canvas extraction reduces protection against canvas fingerprinting
+for that website. Site permissions remain private browser profile data.
+
+Reference: https://librewolf.net/docs/faq/
+
 LibreWolf's default FPP settings are inherited.
 No custom keyboard fingerprinting exception is configured.
 
