@@ -89,7 +89,7 @@ def identity_loop():
         days,rem=divmod(mins,1440); hours,minutes=divmod(rem,60)
         uptime=(f'{days}d ' if days else '')+f'{hours}h {minutes:02d}m'
         sep=span(' / ',MUTED)
-        text=span('󰆍 Syed',BLUE)+sep+span('Linux',FG)+sep+span(uptime,PURPLE)+sep+span('● '+label,color)
+        text=span('󰆍 Arche BTW',BLUE)+sep+span('Linux',FG)+sep+span(uptime,PURPLE)+sep+span('● '+label,color)
         tip=f'CPU: {cpu}%\nRAM: {ram}%\nCPU temperature: {temperature if temperature is not None else "Unavailable"}\nRoot disk free: {free:.1f}%\nDefault network route: {online}\nRepository updates: {updates if updates is not None else "Unknown / checking"}\nUptime: {uptime}\nStatus only covers monitored metrics.'
         if issues: tip+='\nAlerts: '+', '.join(x[0] for x in issues)
         emit(text,tip)
