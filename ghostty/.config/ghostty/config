@@ -53,3 +53,6 @@ keybind = ctrl+shift+b>n=new_window
 
 # Disable custom post-processing
 custom-shader =
+
+# Avoid misleading io_uring idle I/O pressure
+async-backend = epoll
