@@ -1,0 +1,75 @@
+#!no-check
+# ==================================================
+# SPECTRAL — VIMIUM C
+# ==================================================
+
+# Navigation
+map J nextTab
+map K previousTab
+
+# Vomnibar
+map o Vomnibar.activateInNewTab
+map O Vomnibar.activate
+mapKey <c-j:o> <down>
+mapKey <c-k:o> <up>
+
+# ==================================================
+# STREAMING
+# ==================================================
+
+map zy focusOrLaunch url="https://www.youtube.com/" prefix
+map zm focusOrLaunch url="https://music.youtube.com/" prefix
+map zs focusOrLaunch url="https://open.spotify.com/" prefix
+map zn focusOrLaunch url="https://www.netflix.com/" prefix
+map zp focusOrLaunch url="https://www.primevideo.com/" prefix
+map zh focusOrLaunch url="https://www.hbomax.com/" prefix
+
+# ==================================================
+# DEVELOPMENT
+# ==================================================
+
+map zg focusOrLaunch url="https://github.com/" prefix
+map zG focusOrLaunch url="https://gitlab.com/" prefix
+map za focusOrLaunch url="https://wiki.archlinux.org/" prefix
+map zA focusOrLaunch url="https://aws.amazon.com/" prefix
+map zt focusOrLaunch url="https://about.gitea.com/" prefix
+map zj focusOrLaunch url="https://nodejs.org/" prefix
+map zN focusOrLaunch url="https://nextjs.org/" prefix
+map zS focusOrLaunch url="https://stackoverflow.com/" prefix
+map zb focusOrLaunch url="https://www.npmjs.com/" prefix
+map zd focusOrLaunch url="https://developer.mozilla.org/" prefix
+map zB focusOrLaunch url="https://leetcode.com/" prefix
+
+# ==================================================
+# WORK
+# ==================================================
+
+map zf focusOrLaunch url="https://www.figma.com/" prefix
+map zl focusOrLaunch url="https://slack.com/" prefix
+map zu focusOrLaunch url="https://www.upwork.com/" prefix
+map zv focusOrLaunch url="https://www.canva.com/" prefix
+map zL focusOrLaunch url="https://www.loom.com/" prefix
+
+# ==================================================
+# AI
+# ==================================================
+
+map zc focusOrLaunch url="https://chatgpt.com/" prefix
+map zC focusOrLaunch url="https://claude.ai/" prefix
+map ze focusOrLaunch url="https://gemini.google.com/" prefix
+map zo focusOrLaunch url="https://ollama.com/" prefix
+map zH focusOrLaunch url="https://huggingface.co/" prefix
+map zP focusOrLaunch url="https://www.perplexity.ai/" prefix
+map zU focusOrLaunch url="https://lumo.proton.me/" prefix
+
+# ==================================================
+# PERSONAL
+# ==================================================
+
+map zM focusOrLaunch url="https://mail.google.com/" prefix
+map zi focusOrLaunch url="https://www.linkedin.com/" prefix
+map zx focusOrLaunch url="https://x.com/" prefix
+map zK focusOrLaunch url="https://pass.proton.me/" prefix
+map zE focusOrLaunch url="https://mail.proton.me/" prefix
+map zT focusOrLaunch url="https://app.tuta.com/" prefix
+map zw focusOrLaunch url="https://web.whatsapp.com/" prefix

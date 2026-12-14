@@ -9,7 +9,10 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 - Native browser session restoration
 - Square corners and consistent typography
 - Sidebery vertical tabs and container-based panels
-- Vimium keyboard navigation
+- Vimium C keyboard navigation and website launchers
+- Automatic website-to-container routing
+- Focus-or-launch shortcuts using the z prefix
+- Local SearXNG through Vimium C
 - Global website typography via userContent CSS
 - Optional YouTube scriptlet retained for future development
 - Resist Fingerprinting (RFP) enabled
@@ -19,7 +22,7 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
 
 - LibreWolf
 - Sidebery
-- Vimium
+- Vimium C
 - uBlock Origin
 - Dark Reader (optional)
 - SF Compact
@@ -33,13 +36,18 @@ for Arch Linux and Hyprland, using the Tokyo Night color palette.
     │   ├── darkreader/
     │   │   └── settings.json
     │   ├── sidebery/
-    │   │   └── settings.json
+    │   │   ├── settings.json
+    │   │   └── theme.css
     │   ├── ublock/
     │   │   ├── filters.txt
     │   │   ├── scriptlets.js
     │   │   └── settings.json
-    │   └── vimium/
-    │       └── settings.json
+    │   ├── vimium/
+    │   │   └── settings.json
+    │   └── vimium-c/
+    │       ├── settings.json
+    │       ├── theme.css
+    │       └── keymaps.txt
     ├── profile/
     │   ├── chrome/
     │   │   ├── tokens.css
@@ -74,7 +82,10 @@ Restart LibreWolf after installation.
 
 ## Extensions
 
-Install Sidebery, Vimium and uBlock Origin.
+Install Sidebery, Vimium C and uBlock Origin.
+
+The legacy Vimium configuration is retained for rollback.
+Do not enable Vimium and Vimium C simultaneously.
 
 Import each extension's settings.json using its
 built-in backup and restore interface.
@@ -84,22 +95,42 @@ manual configuration through about:addons.
 
 ### Sidebery
 
-Provides vertical tabs and separate container-based panels:
+Provides vertical tabs and five dedicated containers.
 
-- Development
-- Work
-- AI
-- Personal
-- Banking
-- Shopping
+| Panel | Container | Purpose |
+| --- | --- | --- |
+| Tabs | Default | General browsing |
+| Development | Development | Engineering and documentation |
+| Work | Work | Design and professional services |
+| AI | AI | AI platforms |
+| Personal | Personal | Communication and personal accounts |
+| Streaming | Streaming | Video and music services |
+
+Known websites are assigned through container reopening
+rules. Panel movement is configured separately.
+
+Containers isolate cookies and website storage, but do not
+provide separate IP addresses or complete fingerprint isolation.
+
+Shared authentication domains are not globally assigned.
+Unknown websites have no explicit forced domain assignment.
+
+Banking is intentionally excluded from this configuration.
+
+Import the configuration using Sidebery's built-in interface.
+Verify existing container identities, reopening rules and panel
+movement after import. Importing settings into an existing
+profile may not apply all container rules automatically.
+
+The standalone theme.css mirrors the sidebarCSS setting.
 
 Browsing snapshots and favicon caches are excluded
 from the repository.
 
-### Vimium
+### Vimium C
 
-Uses native Vim-style navigation with customized
-tab switching and Tokyo Night styling.
+Provides native Vim-style navigation, Tokyo Night styling,
+and focus-or-launch website shortcuts.
 
 | Key | Action |
 | --- | --- |
@@ -111,9 +142,25 @@ tab switching and Tokyo Night styling.
 | K | Previous tab |
 | f | Link hints |
 | / | Find |
+| o | Vomnibar, open in new tab |
+| O | Vomnibar, open in current tab |
+| ge | Edit current URL |
+| Ctrl+j | Next Vomnibar suggestion |
+| Ctrl+k | Previous Vomnibar suggestion |
+| t | Open local SearXNG |
 
-No YouTube-specific exclusion rule is required
-with the tested configuration.
+Website launchers use the z prefix. Press both keys
+sequentially in normal browsing mode.
+
+Matching existing URL prefixes are reused where supported.
+Otherwise, a new tab is created and Sidebery handles routing.
+
+The complete shortcut reference is available in:
+
+    extensions/vimium-c/keymaps.txt
+
+Settings synchronization is disabled.
+The standalone CSS and keymaps mirror the importable JSON.
 
 ### uBlock Origin
 
@@ -199,14 +246,21 @@ Run these commands from the librewolf directory.
 - Custom YouTube keyboard controls are deferred.
 - The reviewed scriptlet source is retained for future development.
 - Remote scriptlet loading and trusted user filters are disabled.
-- Vimium scrolling remains available on YouTube.
-- Use Vimium Insert Mode (i) for native playback controls.
-- Press Escape to resume Vimium navigation.
+- Vimium C scrolling remains available on YouTube.
+- Use Vimium C Insert Mode (i) for native playback controls.
+- Press Escape to resume Vimium C navigation.
 - Website typography and square corners may not apply to
   every isolated or canvas-rendered component.
 - Dark Reader does not guarantee identical colors on every website.
 - Browser customization may increase fingerprintability.
 - Extension settings require manual import.
+- Website launchers require normal browsing mode.
+- URL-prefix matching may not reuse tabs on alternate subdomains.
+- Container reopening is not a network firewall.
+- Workspace colors depend on the configured panel order.
+- Native Ctrl+T behavior is unchanged.
+- Local Ollama and llama.cpp launchers are deferred.
+- Custom CSS uses locally installed fonts without remote imports.
 
 Security and privacy take priority over custom keyboard controls.
 Resist Fingerprinting remains enabled.

@@ -9,8 +9,15 @@
       "colorCode": "#37adff",
       "proxified": false,
       "proxy": null,
-      "reopenRulesActive": false,
-      "reopenRules": [],
+      "reopenRulesActive": true,
+      "reopenRules": [
+        {
+          "id": "tUkKYjWuEd51",
+          "active": true,
+          "type": 1,
+          "url": "/^https?:\\/\\/([a-zA-Z0-9-]+\\.)*(mail\\.google\\.com|linkedin\\.com|x\\.com|twitter\\.com|pass\\.proton\\.me|mail\\.proton\\.me|tuta\\.com|tutanota\\.com|whatsapp\\.com)(\\/|$)/"
+        }
+      ],
       "userAgentActive": false,
       "userAgent": ""
     },
@@ -23,36 +30,36 @@
       "colorCode": "#37adff",
       "proxified": false,
       "proxy": null,
-      "reopenRulesActive": false,
-      "reopenRules": [],
-      "userAgentActive": false,
-      "userAgent": ""
-    },
-    "firefox-container-3": {
-      "id": "firefox-container-3",
-      "cookieStoreId": "firefox-container-3",
-      "name": "Banking",
-      "icon": "dollar",
-      "color": "green",
-      "colorCode": "#37adff",
-      "proxified": false,
-      "proxy": null,
-      "reopenRulesActive": false,
-      "reopenRules": [],
+      "reopenRulesActive": true,
+      "reopenRules": [
+        {
+          "id": "viciHzgjT541",
+          "active": true,
+          "type": 1,
+          "url": "/^https?:\\/\\/([a-zA-Z0-9-]+\\.)*(figma\\.com|slack\\.com|upwork\\.com|canva\\.com|loom\\.com)(\\/|$)/"
+        }
+      ],
       "userAgentActive": false,
       "userAgent": ""
     },
     "firefox-container-4": {
       "id": "firefox-container-4",
       "cookieStoreId": "firefox-container-4",
-      "name": "Shopping",
+      "name": "Streaming",
       "icon": "cart",
       "color": "pink",
       "colorCode": "#37adff",
       "proxified": false,
       "proxy": null,
-      "reopenRulesActive": false,
-      "reopenRules": [],
+      "reopenRulesActive": true,
+      "reopenRules": [
+        {
+          "id": "bz07-JCkJU41",
+          "active": true,
+          "type": 1,
+          "url": "/^https?:\\/\\/([a-zA-Z0-9-]+\\.)*(youtube\\.com|youtu\\.be|netflix\\.com|primevideo\\.com|hbomax\\.com|max\\.com|spotify\\.com)(\\/|$)/"
+        }
+      ],
       "userAgentActive": false,
       "userAgent": ""
     },
@@ -65,8 +72,15 @@
       "colorCode": "#455fe7",
       "proxified": false,
       "proxy": null,
-      "reopenRulesActive": false,
-      "reopenRules": [],
+      "reopenRulesActive": true,
+      "reopenRules": [
+        {
+          "id": "qtT2PCn66Y41",
+          "active": true,
+          "type": 1,
+          "url": "/^https?:\\/\\/([a-zA-Z0-9-]+\\.)*(github\\.com|gitlab\\.com|archlinux\\.org|aws\\.amazon\\.com|gitea\\.com|nodejs\\.org|nextjs\\.org|stackoverflow\\.com|npmjs\\.com|developer\\.mozilla\\.org|leetcode\\.com)(\\/|$)/"
+        }
+      ],
       "userAgentActive": false,
       "userAgent": ""
     },
@@ -79,8 +93,15 @@
       "colorCode": "#10a4ca",
       "proxified": false,
       "proxy": null,
-      "reopenRulesActive": false,
-      "reopenRules": [],
+      "reopenRulesActive": true,
+      "reopenRules": [
+        {
+          "id": "ZNvU7miC9_41",
+          "active": true,
+          "type": 1,
+          "url": "/^https?:\\/\\/([a-zA-Z0-9-]+\\.)*(chatgpt\\.com|claude\\.ai|gemini\\.google\\.com|ollama\\.com|huggingface\\.co|perplexity\\.ai|lumo\\.proton\\.me)(\\/|$)/"
+        }
+      ],
       "userAgentActive": false,
       "userAgent": ""
     }
@@ -125,9 +146,9 @@
     "subPanelRecentlyClosedBar": true,
     "subPanelBookmarks": true,
     "subPanelHistory": true,
-    "subPanelSync": false,
+    "subPanelSync": true,
     "groupLayout": "grid",
-    "containersSortByName": false,
+    "containersSortByName": true,
     "skipEmptyPanels": false,
     "dndTabAct": true,
     "dndTabActDelay": 750,
@@ -168,8 +189,8 @@
     "tabsReloadLimit": 5,
     "tabsReloadLimitNotif": true,
     "showNewTabBtns": true,
-    "newTabBarPosition": "after_tabs",
-    "tabsPanelSwitchActMove": false,
+    "newTabBarPosition": "bottom",
+    "tabsPanelSwitchActMove": true,
     "tabsPanelSwitchActMoveAuto": true,
     "tabsUrlInTooltip": "full",
     "tabsContainerInTooltip": true,
@@ -347,11 +368,9 @@
       "tn-panel-work",
       "tn-panel-ai",
       "tn-panel-personal",
-      "tn-panel-banking",
       "tn-panel-shopping",
       "add_tp",
-      "sp-0",
-      "settings"
+      "search"
     ],
     "panels": {
       "POB5ACIg-qWE": {
@@ -371,8 +390,9 @@
         "moveExcludedTo": -1,
         "bookmarksFolderId": -1,
         "newTabBtns": [
-          "https://duckduckgo.com/",
-          "https://archlinux.org/"
+          "http://localhost:8080",
+          "https://archlinux.org/",
+          ""
         ],
         "srcPanelConfig": null
       },
@@ -387,9 +407,15 @@
         "lockedPanel": false,
         "skipOnSwitching": false,
         "noEmpty": false,
-        "newTabCtx": "firefox-container-6",
+        "newTabCtx": "none",
         "dropTabCtx": "none",
-        "moveRules": [],
+        "moveRules": [
+          {
+            "id": "5ejPpuecpGf2",
+            "active": true,
+            "containerId": "firefox-container-6"
+          }
+        ],
         "moveExcludedTo": -1,
         "bookmarksFolderId": -1,
         "newTabBtns": [
@@ -414,9 +440,15 @@
         "lockedPanel": false,
         "skipOnSwitching": false,
         "noEmpty": false,
-        "newTabCtx": "firefox-container-2",
+        "newTabCtx": "none",
         "dropTabCtx": "none",
-        "moveRules": [],
+        "moveRules": [
+          {
+            "id": "s5M1oCaTnlg2",
+            "active": true,
+            "containerId": "firefox-container-2"
+          }
+        ],
         "moveExcludedTo": -1,
         "bookmarksFolderId": -1,
         "newTabBtns": [
@@ -438,9 +470,15 @@
         "lockedPanel": false,
         "skipOnSwitching": false,
         "noEmpty": false,
-        "newTabCtx": "firefox-container-7",
+        "newTabCtx": "none",
         "dropTabCtx": "none",
-        "moveRules": [],
+        "moveRules": [
+          {
+            "id": "S5Ml4RbCAsg2",
+            "active": true,
+            "containerId": "firefox-container-7"
+          }
+        ],
         "moveExcludedTo": -1,
         "bookmarksFolderId": -1,
         "newTabBtns": [
@@ -463,9 +501,15 @@
         "lockedPanel": false,
         "skipOnSwitching": false,
         "noEmpty": false,
-        "newTabCtx": "firefox-container-1",
+        "newTabCtx": "none",
         "dropTabCtx": "none",
-        "moveRules": [],
+        "moveRules": [
+          {
+            "id": "JJE69wLX_ug2",
+            "active": true,
+            "containerId": "firefox-container-1"
+          }
+        ],
         "moveExcludedTo": -1,
         "bookmarksFolderId": -1,
         "newTabBtns": [
@@ -478,32 +522,10 @@
         ],
         "srcPanelConfig": null
       },
-      "tn-panel-banking": {
-        "type": 2,
-        "id": "tn-panel-banking",
-        "name": "Banking",
-        "color": "toolbar",
-        "iconSVG": "icon_tabs",
-        "iconIMGSrc": "",
-        "iconIMG": "",
-        "lockedPanel": false,
-        "skipOnSwitching": false,
-        "noEmpty": false,
-        "newTabCtx": "firefox-container-3",
-        "dropTabCtx": "none",
-        "moveRules": [],
-        "moveExcludedTo": -1,
-        "bookmarksFolderId": -1,
-        "newTabBtns": [
-          "Banking, https://wise.com/",
-          "Banking, https://www.payoneer.com/"
-        ],
-        "srcPanelConfig": null
-      },
       "tn-panel-shopping": {
         "type": 2,
         "id": "tn-panel-shopping",
-        "name": "Shopping",
+        "name": "Streaming",
         "color": "toolbar",
         "iconSVG": "icon_tabs",
         "iconIMGSrc": "",
@@ -511,21 +533,181 @@
         "lockedPanel": false,
         "skipOnSwitching": false,
         "noEmpty": false,
-        "newTabCtx": "firefox-container-4",
+        "newTabCtx": "none",
         "dropTabCtx": "none",
-        "moveRules": [],
+        "moveRules": [
+          {
+            "id": "a5htiRhbdxg2",
+            "active": true,
+            "containerId": "firefox-container-4"
+          }
+        ],
         "moveExcludedTo": -1,
         "bookmarksFolderId": -1,
         "newTabBtns": [
-          "Shopping, https://www.daraz.pk/",
-          "Shopping, https://www.amazon.com/",
-          "Shopping, https://www.aliexpress.com/"
+          "https://primevideo.com",
+          "https://www.netflix.com/",
+          "https://www.youtube.com/",
+          ""
         ],
         "srcPanelConfig": null
       }
     }
   },
-  "sidebarCSS": "/* ==================================================\n   Sidebery — Tokyo Night\n   ================================================== */\n\n/* Design tokens */\n\n#root.root {\n    /* Palette */\n    --tn-bg: #1a1b26;\n    --tn-surface: #292e42;\n    --tn-hover: #24283b;\n    --tn-border: #414868;\n    --tn-fg: #c0caf5;\n    --tn-muted: #565f89;\n    --tn-secondary: #9aa5ce;\n    --tn-blue: #7aa2f7;\n    --tn-purple: #bb9af7;\n    --tn-cyan: #7dcfff;\n    --tn-orange: #ff9e64;\n    --tn-red: #f7768e;\n\n    /* Typography */\n    --tn-font: \"SF Compact Text\", sans-serif;\n\n    /* Geometry */\n    --tn-square: 16px;\n    --tn-row-height: 32px;\n\n    /* Native theme */\n    --frame-bg: var(--tn-bg);\n    --toolbar-bg: var(--tn-bg);\n    --toolbar-fg: var(--tn-fg);\n\n    --tabs-font: 400 13px var(--tn-font);\n    --tabs-height: var(--tn-row-height);\n    --tabs-border-radius: 0px;\n\n    --tabs-normal-fg: var(--tn-fg);\n    --tabs-activated-fg: var(--tn-fg);\n    --tabs-activated-bg: var(--tn-surface);\n    --tabs-hover-bg: var(--tn-hover);\n\n    --tabs-discarded-title-opacity: 1;\n    --tabs-discarded-favicon-opacity: 0.85;\n\n    --nav-btn-width: 30px;\n    --nav-btn-height: 30px;\n    --bottom-bar-height: 36px;\n}\n\n#root * {\n    border-radius: 0 !important;\n}\n\n\n/* ==================================================\n   Tabs\n   ================================================== */\n\n.Tab .title {\n    font: 400 13px var(--tn-font) !important;\n    color: var(--tn-fg) !important;\n    opacity: 1 !important;\n}\n\n.Tab[data-active=\"true\"] .body {\n    background: var(--tn-surface) !important;\n    box-shadow: inset 2px 0 0 var(--tn-blue) !important;\n}\n\n.Tab[data-active=\"true\"] .title {\n    font-weight: 500 !important;\n}\n\n\n/* ==================================================\n   Workspace Navigation\n   ================================================== */\n\n.NavigationBar {\n    padding: 4px 6px !important;\n    border-bottom: 1px solid var(--tn-surface) !important;\n}\n\n.NavigationBar .main-items {\n    justify-content: space-between !important;\n    flex-wrap: nowrap !important;\n}\n\n.NavigationBar .nav-item[data-type=\"tabs\"] {\n    position: relative;\n    background: transparent !important;\n    border: none !important;\n    box-shadow: none !important;\n    opacity: 1 !important;\n}\n\n.NavigationBar .nav-item[data-type=\"tabs\"]:is(\n    :hover,\n    :focus-visible\n) {\n    background: var(--tn-surface) !important;\n}\n\n/* Hide redundant controls */\n\n.NavigationBar .nav-item[data-type=\"tabs\"] :is(\n    .icon,\n    .name-box,\n    .len\n),\n.NavigationBar :is(\n    #add_tp,\n    #settings,\n    [data-type=\"add_tp\"],\n    [data-type=\"settings\"],\n    [data-class=\"space\"]\n) {\n    display: none !important;\n}\n\n/* Workspace squares */\n\n.NavigationBar .nav-item[data-type=\"tabs\"]::after {\n    content: \"\";\n    position: absolute;\n    top: 50%;\n    left: 50%;\n\n    width: var(--tn-square);\n    height: var(--tn-square);\n\n    transform: translate(-50%, -50%);\n    background: var(--workspace-color, var(--tn-muted));\n    pointer-events: none;\n}\n\n/* General */\n.NavigationBar .nav-item:nth-child(1 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-muted);\n}\n\n/* Development */\n.NavigationBar .nav-item:nth-child(2 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-blue);\n}\n\n/* Work */\n.NavigationBar .nav-item:nth-child(3 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-purple);\n}\n\n/* AI */\n.NavigationBar .nav-item:nth-child(4 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-cyan);\n}\n\n/* Personal */\n.NavigationBar .nav-item:nth-child(5 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-fg);\n}\n\n/* Banking */\n.NavigationBar .nav-item:nth-child(6 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-orange);\n}\n\n/* Shopping */\n.NavigationBar .nav-item:nth-child(7 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-red);\n}\n\n/* Active workspace */\n\n.NavigationBar .nav-item[data-type=\"tabs\"][data-active=\"true\"]::after {\n    outline: 1px solid var(--workspace-color);\n    outline-offset: 3px;\n}\n\n\n/* ==================================================\n   Website Launchers\n   ================================================== */\n\n.TabsPanel .new-tab-btns {\n    position: relative !important;\n    bottom: auto !important;\n\n    display: flex !important;\n    flex-direction: column !important;\n    flex-wrap: nowrap !important;\n    align-items: stretch !important;\n\n    width: 100% !important;\n    box-sizing: border-box !important;\n    padding: 6px 8px !important;\n    gap: 0 !important;\n}\n\n.TabsPanel .new-tab-btns::before,\n.TabsPanel .new-tab-btns::after {\n    display: none !important;\n}\n\n/* Launcher rows */\n\n.TabsPanel .new-tab-btn {\n    position: relative !important;\n\n    display: flex !important;\n    align-items: center !important;\n    justify-content: flex-start !important;\n\n    width: 100% !important;\n    height: var(--tn-row-height) !important;\n    flex: none !important;\n\n    margin: 0 !important;\n    padding: 0 10px !important;\n    box-sizing: border-box !important;\n\n    background: transparent !important;\n    border: none !important;\n    box-shadow: none !important;\n\n    color: var(--tn-fg) !important;\n    font: 400 13px var(--tn-font) !important;\n\n    cursor: pointer;\n}\n\n.TabsPanel .new-tab-btn.-custom {\n    border-bottom: 1px solid var(--tn-surface) !important;\n}\n\n.TabsPanel .new-tab-btn:hover {\n    background: var(--tn-surface) !important;\n}\n\n.TabsPanel .new-tab-btn:focus-visible {\n    outline: 1px solid var(--tn-blue);\n    outline-offset: -1px;\n}\n\n/* Website favicons */\n\n.TabsPanel .new-tab-btn > :is(svg.-icon, img) {\n    position: relative !important;\n    width: 16px !important;\n    height: 16px !important;\n    flex-shrink: 0 !important;\n    mask: none !important;\n}\n\n/* Remove favicon plus badge */\n\n.TabsPanel .new-tab-btn > svg.-badge {\n    display: none !important;\n}\n\n/* Website labels */\n\n.TabsPanel .new-tab-btn.-custom[title]::after {\n    content: var(--site-name, attr(title));\n    position: relative;\n\n    min-width: 0;\n    margin-left: 10px;\n\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n\n    color: var(--tn-fg);\n    font: 400 13px var(--tn-font);\n}\n\n/* Native new-tab button */\n\n.TabsPanel .new-tab-btn:not(.-custom) {\n    order: 999;\n    justify-content: center !important;\n    margin-top: 6px !important;\n    gap: 8px;\n}\n\n.TabsPanel .new-tab-btn:not(.-custom)::after {\n    content: \"New tab\";\n    color: var(--tn-secondary);\n    font: 400 12px var(--tn-font);\n}\n\n.TabsPanel .new-tab-btn:not(.-custom) > svg {\n    position: relative !important;\n    fill: var(--tn-secondary) !important;\n}\n\n/* Hide native separators */\n\n.TabsPanel .new-tab-btn[data-br=\"true\"] {\n    display: none !important;\n}\n\n\n/* ==================================================\n   Website Names\n   ================================================== */\n\n/* General */\n\n.new-tab-btn[title*=\"duckduckgo.com\"] {\n    --site-name: \"DuckDuckGo\";\n}\n\n.new-tab-btn[title*=\"https://archlinux.org\"] {\n    --site-name: \"Arch Linux\";\n}\n\n/* Development */\n\n.new-tab-btn[title*=\"github.com\"] {\n    --site-name: \"GitHub\";\n}\n\n.new-tab-btn[title*=\"wiki.archlinux.org\"] {\n    --site-name: \"ArchWiki\";\n}\n\n.new-tab-btn[title*=\"developer.mozilla.org\"] {\n    --site-name: \"MDN Web Docs\";\n}\n\n.new-tab-btn[title*=\"stackoverflow.com\"] {\n    --site-name: \"Stack Overflow\";\n}\n\n.new-tab-btn[title*=\"npmjs.com\"] {\n    --site-name: \"npm\";\n}\n\n.new-tab-btn[title*=\"nodejs.org\"] {\n    --site-name: \"Node.js\";\n}\n\n.new-tab-btn[title*=\"leetcode.com\"] {\n    --site-name: \"LeetCode\";\n}\n\n/* Work */\n\n.new-tab-btn[title*=\"figma.com\"] {\n    --site-name: \"Figma\";\n}\n\n.new-tab-btn[title*=\"slack.com\"] {\n    --site-name: \"Slack\";\n}\n\n.new-tab-btn[title*=\"notion.so\"] {\n    --site-name: \"Notion\";\n}\n\n.new-tab-btn[title*=\"drive.google.com\"] {\n    --site-name: \"Google Drive\";\n}\n\n/* AI */\n\n.new-tab-btn[title*=\"chatgpt.com\"] {\n    --site-name: \"ChatGPT\";\n}\n\n.new-tab-btn[title*=\"claude.ai\"] {\n    --site-name: \"Claude\";\n}\n\n.new-tab-btn[title*=\"gemini.google.com\"] {\n    --site-name: \"Gemini\";\n}\n\n.new-tab-btn[title*=\"perplexity.ai\"] {\n    --site-name: \"Perplexity\";\n}\n\n.new-tab-btn[title*=\"deepseek.com\"] {\n    --site-name: \"DeepSeek\";\n}\n\n/* Personal */\n\n.new-tab-btn[title*=\"youtube.com\"] {\n    --site-name: \"YouTube\";\n}\n\n.new-tab-btn[title*=\"mail.google.com\"] {\n    --site-name: \"Gmail\";\n}\n\n.new-tab-btn[title*=\"mail.proton.me\"] {\n    --site-name: \"Proton Mail\";\n}\n\n.new-tab-btn[title*=\"pass.proton.me\"] {\n    --site-name: \"Proton Pass\";\n}\n\n.new-tab-btn[title*=\"reddit.com\"] {\n    --site-name: \"Reddit\";\n}\n\n.new-tab-btn[title*=\"linkedin.com\"] {\n    --site-name: \"LinkedIn\";\n}\n\n/* Banking */\n\n.new-tab-btn[title*=\"wise.com\"] {\n    --site-name: \"Wise\";\n}\n\n.new-tab-btn[title*=\"payoneer.com\"] {\n    --site-name: \"Payoneer\";\n}\n\n/* Shopping */\n\n.new-tab-btn[title*=\"daraz.pk\"] {\n    --site-name: \"Daraz\";\n}\n\n.new-tab-btn[title*=\"amazon.com\"] {\n    --site-name: \"Amazon\";\n}\n\n.new-tab-btn[title*=\"aliexpress.com\"] {\n    --site-name: \"AliExpress\";\n}\n\n\n/* ==================================================\n   Bottom Toolbar\n   ================================================== */\n\n.BottomBar {\n    display: flex !important;\n    align-items: center !important;\n    justify-content: space-evenly !important;\n\n    width: 100% !important;\n    height: var(--bottom-bar-height) !important;\n    box-sizing: border-box !important;\n\n    padding: 4px 8px !important;\n\n    background: var(--tn-bg) !important;\n    border-top: 1px solid var(--tn-surface) !important;\n}\n\n.BottomBar .tool-btn {\n    flex: 1 !important;\n    background: transparent !important;\n    box-shadow: none !important;\n}\n\n.BottomBar .tool-btn > svg {\n    width: 18px !important;\n    height: 18px !important;\n    fill: var(--tn-fg) !important;\n    opacity: 0.85 !important;\n}\n\n.BottomBar .tool-btn:hover {\n    background: var(--tn-surface) !important;\n}\n\n.BottomBar .tool-btn:hover > svg {\n    opacity: 1 !important;\n}\n",
+  "contextMenu": {
+    "tabs": [
+      {
+        "opts": [
+          "undoRmTab",
+          "mute",
+          "reload",
+          "bookmark"
+        ]
+      },
+      "separator-1",
+      {
+        "name": "%menu.tab.move_to_sub_menu_name",
+        "opts": [
+          "moveToNewWin",
+          "moveToWin",
+          "separator-5",
+          "moveToPanel",
+          "moveToNewPanel"
+        ]
+      },
+      {
+        "name": "%menu.tab.reopen_in_sub_menu_name",
+        "opts": [
+          "reopenInNewWin",
+          "reopenInWin",
+          "separator-6",
+          "reopenInCtr",
+          "reopenInNewCtr"
+        ]
+      },
+      {
+        "name": "%menu.tab.colorize_",
+        "opts": [
+          "colorizeTab"
+        ]
+      },
+      {
+        "name": "%menu.tab.sort_sub_menu_name",
+        "opts": [
+          "sortTabsTreeByTitleAscending",
+          "sortTabsTreeByTitleDescending",
+          "sortTabsTreeByUrlAscending",
+          "sortTabsTreeByUrlDescending",
+          "sortTabsTreeByAccessTimeAscending",
+          "sortTabsTreeByAccessTimeDescending",
+          "separator-45654",
+          "sortTabsByTitleAscending",
+          "sortTabsByTitleDescending",
+          "sortTabsByUrlAscending",
+          "sortTabsByUrlDescending",
+          "sortTabsByAccessTimeAscending",
+          "sortTabsByAccessTimeDescending"
+        ]
+      },
+      "separator-2",
+      "pin",
+      "duplicate",
+      "discard",
+      "copyTabsUrls",
+      "copyTabsTitles",
+      "editTabTitle",
+      "separator-3",
+      "group",
+      "flatten",
+      "separator-4",
+      "urlConf",
+      "close"
+    ],
+    "tabsPanel": [
+      {
+        "opts": [
+          "undoRmTab",
+          "muteAllAudibleTabs",
+          "reloadTabs",
+          "discardTabs"
+        ]
+      },
+      "separator-1224",
+      {
+        "name": "%menu.tabs_panel.sort_all_sub_menu_name",
+        "opts": [
+          "sortAllTabsByTitleAscending",
+          "sortAllTabsByTitleDescending",
+          "sortAllTabsByUrlAscending",
+          "sortAllTabsByUrlDescending",
+          "sortAllTabsByAccessTimeAscending",
+          "sortAllTabsByAccessTimeDescending"
+        ]
+      },
+      "separator-7",
+      "selectAllTabs",
+      "collapseInactiveBranches",
+      "closeTabsDuplicates",
+      "closeTabs",
+      "separator-8",
+      "bookmarkTabsPanel",
+      "restoreFromBookmarks",
+      "convertToBookmarksPanel",
+      "separator-9",
+      "openPanelConfig",
+      "hidePanel",
+      "removePanel"
+    ],
+    "bookmarks": [
+      {
+        "name": "%menu.bookmark.open_in_sub_menu_name",
+        "opts": [
+          "openInNewWin",
+          "openInNewPrivWin",
+          "separator-9",
+          "openInPanel",
+          "openInNewPanel",
+          "separator-10",
+          "openInCtr"
+        ]
+      },
+      {
+        "name": "%menu.bookmark.sort_sub_menu_name",
+        "opts": [
+          "sortByNameAscending",
+          "sortByNameDescending",
+          "sortByLinkAscending",
+          "sortByLinkDescending",
+          "sortByTimeAscending",
+          "sortByTimeDescending"
+        ]
+      },
+      "separator-5",
+      "createBookmark",
+      "createFolder",
+      "createSeparator",
+      "separator-8",
+      "openAsBookmarksPanel",
+      "openAsTabsPanel",
+      "separator-7",
+      "copyBookmarksUrls",
+      "copyBookmarksTitles",
+      "moveBookmarksTo",
+      "edit",
+      "delete"
+    ],
+    "bookmarksPanel": [
+      "collapseAllFolders",
+      "switchViewMode",
+      "convertToTabsPanel",
+      "separator-9",
+      "unloadPanelType",
+      "openPanelConfig",
+      "hidePanel",
+      "removePanel"
+    ]
+  },
+  "sidebarCSS": "/* ==================================================\n   Sidebery — Tokyo Night\n   ================================================== */\n\n/* Design tokens */\n\n#root.root {\n    /* Palette */\n    --tn-bg: #1a1b26;\n    --tn-surface: #292e42;\n    --tn-hover: #24283b;\n    --tn-border: #414868;\n    --tn-fg: #c0caf5;\n    --tn-muted: #565f89;\n    --tn-secondary: #9aa5ce;\n    --tn-blue: #7aa2f7;\n    --tn-purple: #bb9af7;\n    --tn-cyan: #7dcfff;\n    --tn-orange: #ff9e64;\n    --tn-red: #f7768e;\n\n    /* Typography */\n    --tn-font: \"SF Compact Text\", sans-serif;\n\n    /* Geometry */\n    --tn-square: 16px;\n    --tn-row-height: 32px;\n\n    /* Native theme */\n    --frame-bg: var(--tn-bg);\n    --toolbar-bg: var(--tn-bg);\n    --toolbar-fg: var(--tn-fg);\n\n    --tabs-font: 400 13px var(--tn-font);\n    --tabs-height: var(--tn-row-height);\n    --tabs-border-radius: 0px;\n\n    --tabs-normal-fg: var(--tn-fg);\n    --tabs-activated-fg: var(--tn-fg);\n    --tabs-activated-bg: var(--tn-surface);\n    --tabs-hover-bg: var(--tn-hover);\n\n    --tabs-discarded-title-opacity: 1;\n    --tabs-discarded-favicon-opacity: 0.85;\n\n    --nav-btn-width: 30px;\n    --nav-btn-height: 30px;\n    --bottom-bar-height: 36px;\n}\n\n#root * {\n    border-radius: 0 !important;\n}\n\n\n/* ==================================================\n   Tabs\n   ================================================== */\n\n.Tab .title {\n    font: 400 13px var(--tn-font) !important;\n    color: var(--tn-fg) !important;\n    opacity: 1 !important;\n}\n\n.Tab[data-active=\"true\"] .body {\n    background: var(--tn-surface) !important;\n    box-shadow: inset 2px 0 0 var(--tn-blue) !important;\n}\n\n.Tab[data-active=\"true\"] .title {\n    font-weight: 500 !important;\n}\n\n\n/* ==================================================\n   Workspace Navigation\n   ================================================== */\n\n.NavigationBar {\n    padding: 4px 6px !important;\n    border-bottom: 1px solid #1e1e1e !important;\n}\n\n.NavigationBar .main-items {\n    justify-content: space-between !important;\n}\n\n/* Main navigation items only */\n\n.NavigationBar .main-items > .nav-item[data-type=\"tabs\"] {\n    position: relative;\n    background: transparent !important;\n    border: none !important;\n    box-shadow: none !important;\n    opacity: 1 !important;\n}\n\n.NavigationBar .main-items > .nav-item[data-type=\"tabs\"]:is(\n    :hover,\n    :focus-visible\n) {\n    background: var(--tn-surface) !important;\n}\n\n/* Preserve native icons and names inside popups */\n\n.NavigationBar .main-items > .nav-item[data-type=\"tabs\"] :is(\n    .icon,\n    .name-box,\n    .len\n) {\n    display: none !important;\n}\n\n/* Hide redundant main navigation controls */\n\n.NavigationBar .main-items > :is(\n    #add_tp,\n    #settings,\n    [data-type=\"add_tp\"],\n    [data-type=\"settings\"],\n    [data-class=\"space\"]\n) {\n    display: none !important;\n}\n\n/* Workspace squares */\n\n.NavigationBar .main-items > .nav-item[data-type=\"tabs\"]::after {\n    content: \"\";\n    position: absolute;\n    top: 50%;\n    left: 50%;\n\n    width: var(--tn-square);\n    height: var(--tn-square);\n\n    transform: translate(-50%, -50%);\n    background: var(--workspace-color, var(--tn-muted));\n    pointer-events: none;\n}\n\n/* Tabs */\n.NavigationBar .main-items > .nav-item:nth-child(1 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-muted);\n}\n\n/* Development */\n.NavigationBar .main-items > .nav-item:nth-child(2 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-blue);\n}\n\n/* Work */\n.NavigationBar .main-items > .nav-item:nth-child(3 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-purple);\n}\n\n/* AI */\n.NavigationBar .main-items > .nav-item:nth-child(4 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-cyan);\n}\n\n/* Personal */\n.NavigationBar .main-items > .nav-item:nth-child(5 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-fg);\n}\n\n/* Streaming */\n.NavigationBar .main-items > .nav-item:nth-child(6 of [data-type=\"tabs\"]) {\n    --workspace-color: var(--tn-red);\n}\n\n/* Active workspace */\n\n.NavigationBar .main-items > .nav-item[data-type=\"tabs\"][data-active=\"true\"]::after {\n    outline: 1px solid var(--workspace-color);\n    outline-offset: 3px;\n}\n\n\n/* ==================================================\n   Website Launchers\n   ================================================== */\n\n.TabsPanel .new-tab-btns {\n    position: relative !important;\n    bottom: auto !important;\n\n    display: flex !important;\n    flex-direction: column !important;\n    flex-wrap: nowrap !important;\n    align-items: stretch !important;\n\n    width: 100% !important;\n    box-sizing: border-box !important;\n    padding: 6px 8px !important;\n    gap: 0 !important;\n}\n\n.TabsPanel .new-tab-btns::before,\n.TabsPanel .new-tab-btns::after {\n    display: none !important;\n}\n\n/* Launcher rows */\n\n.TabsPanel .new-tab-btn {\n    position: relative !important;\n\n    display: flex !important;\n    align-items: center !important;\n    justify-content: flex-start !important;\n\n    width: 100% !important;\n    height: var(--tn-row-height) !important;\n    flex: none !important;\n\n    margin: 0 !important;\n    padding: 0 10px !important;\n    box-sizing: border-box !important;\n\n    background: transparent !important;\n    border: none !important;\n    box-shadow: none !important;\n\n    color: var(--tn-fg) !important;\n    font: 400 13px var(--tn-font) !important;\n\n    cursor: pointer;\n}\n\n.TabsPanel .new-tab-btn.-custom {\n    border-bottom: 1px solid var(--tn-surface) !important;\n}\n\n.TabsPanel .new-tab-btn:hover {\n    background: var(--tn-surface) !important;\n}\n\n.TabsPanel .new-tab-btn:focus-visible {\n    outline: 1px solid var(--tn-blue);\n    outline-offset: -1px;\n}\n\n/* Website favicons */\n\n.TabsPanel .new-tab-btn > :is(svg.-icon, img) {\n    position: relative !important;\n    width: 16px !important;\n    height: 16px !important;\n    flex-shrink: 0 !important;\n    mask: none !important;\n}\n\n/* Remove favicon plus badge */\n\n.TabsPanel .new-tab-btn > svg.-badge {\n    display: none !important;\n}\n\n/* Website labels */\n\n.TabsPanel .new-tab-btn.-custom[title]::after {\n    content: var(--site-name, attr(title));\n    position: relative;\n\n    min-width: 0;\n    margin-left: 10px;\n\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n\n    color: var(--tn-fg);\n    font: 400 13px var(--tn-font);\n}\n\n/* Native new-tab button */\n\n.TabsPanel .new-tab-btn:not(.-custom) {\n    order: 999;\n    justify-content: center !important;\n    margin-top: 6px !important;\n    gap: 8px;\n}\n\n.TabsPanel .new-tab-btn:not(.-custom)::after {\n    content: \"New tab\";\n    color: var(--tn-secondary);\n    font: 400 12px var(--tn-font);\n}\n\n.TabsPanel .new-tab-btn:not(.-custom) > svg {\n    position: relative !important;\n    fill: var(--tn-secondary) !important;\n}\n\n/* Hide native separators */\n\n.TabsPanel .new-tab-btn[data-br=\"true\"] {\n    display: none !important;\n}\n\n\n/* ==================================================\n   Website Names\n   ================================================== */\n\n/* General */\n\n.new-tab-btn[title*=\"duckduckgo.com\"] {\n    --site-name: \"DuckDuckGo\";\n}\n\n.new-tab-btn[title*=\"https://archlinux.org\"] {\n    --site-name: \"Arch Linux\";\n}\n\n/* Development */\n\n.new-tab-btn[title*=\"github.com\"] {\n    --site-name: \"GitHub\";\n}\n\n.new-tab-btn[title*=\"wiki.archlinux.org\"] {\n    --site-name: \"ArchWiki\";\n}\n\n.new-tab-btn[title*=\"developer.mozilla.org\"] {\n    --site-name: \"MDN Web Docs\";\n}\n\n.new-tab-btn[title*=\"stackoverflow.com\"] {\n    --site-name: \"Stack Overflow\";\n}\n\n.new-tab-btn[title*=\"npmjs.com\"] {\n    --site-name: \"npm\";\n}\n\n.new-tab-btn[title*=\"nodejs.org\"] {\n    --site-name: \"Node.js\";\n}\n\n.new-tab-btn[title*=\"leetcode.com\"] {\n    --site-name: \"LeetCode\";\n}\n\n/* Work */\n\n.new-tab-btn[title*=\"figma.com\"] {\n    --site-name: \"Figma\";\n}\n\n.new-tab-btn[title*=\"slack.com\"] {\n    --site-name: \"Slack\";\n}\n\n.new-tab-btn[title*=\"notion.so\"] {\n    --site-name: \"Notion\";\n}\n\n.new-tab-btn[title*=\"drive.google.com\"] {\n    --site-name: \"Google Drive\";\n}\n\n/* AI */\n\n.new-tab-btn[title*=\"chatgpt.com\"] {\n    --site-name: \"ChatGPT\";\n}\n\n.new-tab-btn[title*=\"claude.ai\"] {\n    --site-name: \"Claude\";\n}\n\n.new-tab-btn[title*=\"gemini.google.com\"] {\n    --site-name: \"Gemini\";\n}\n\n.new-tab-btn[title*=\"perplexity.ai\"] {\n    --site-name: \"Perplexity\";\n}\n\n.new-tab-btn[title*=\"deepseek.com\"] {\n    --site-name: \"DeepSeek\";\n}\n\n/* Personal */\n\n.new-tab-btn[title*=\"youtube.com\"] {\n    --site-name: \"YouTube\";\n}\n\n.new-tab-btn[title*=\"mail.google.com\"] {\n    --site-name: \"Gmail\";\n}\n\n.new-tab-btn[title*=\"mail.proton.me\"] {\n    --site-name: \"Proton Mail\";\n}\n\n.new-tab-btn[title*=\"pass.proton.me\"] {\n    --site-name: \"Proton Pass\";\n}\n\n.new-tab-btn[title*=\"reddit.com\"] {\n    --site-name: \"Reddit\";\n}\n\n.new-tab-btn[title*=\"linkedin.com\"] {\n    --site-name: \"LinkedIn\";\n}\n\n/* Banking */\n\n.new-tab-btn[title*=\"wise.com\"] {\n    --site-name: \"Wise\";\n}\n\n.new-tab-btn[title*=\"payoneer.com\"] {\n    --site-name: \"Payoneer\";\n}\n\n/* Shopping */\n\n.new-tab-btn[title*=\"daraz.pk\"] {\n    --site-name: \"Daraz\";\n}\n\n.new-tab-btn[title*=\"amazon.com\"] {\n    --site-name: \"Amazon\";\n}\n\n.new-tab-btn[title*=\"aliexpress.com\"] {\n    --site-name: \"AliExpress\";\n}\n\n\n/* ==================================================\n   Bottom Toolbar\n   ================================================== */\n\n.BottomBar {\n    display: flex !important;\n    align-items: center !important;\n    justify-content: space-evenly !important;\n\n    width: 100% !important;\n    height: var(--bottom-bar-height) !important;\n    box-sizing: border-box !important;\n\n    padding: 4px 8px !important;\n\n    background: var(--tn-bg) !important;\n    border-top: 1px solid var(--tn-surface) !important;\n}\n\n.BottomBar .tool-btn {\n    flex: 1 !important;\n    background: transparent !important;\n    box-shadow: none !important;\n}\n\n.BottomBar .tool-btn > svg {\n    width: 18px !important;\n    height: 18px !important;\n    fill: var(--tn-fg) !important;\n    opacity: 0.85 !important;\n}\n\n.BottomBar .tool-btn:hover {\n    background: var(--tn-surface) !important;\n}\n\n.BottomBar .tool-btn:hover > svg {\n    opacity: 1 !important;\n}\n",
   "snapshotsV2": [],
   "favicons": [],
   "favDomains": {},
