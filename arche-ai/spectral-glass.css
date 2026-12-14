@@ -1,0 +1,126 @@
+/* ==================================================
+   Spectral Glass — Arche AI
+   ================================================== */
+
+html.dark {
+    --arche-border: #1e1e1e;
+    --arche-surface: #16161e;
+    --arche-active: #292e42;
+    --arche-blue: #7aa2f7;
+    --arche-purple: #bb9af7;
+    --arche-muted: #a9b1d6;
+    --border: var(--arche-border) !important;
+}
+
+/* Code blocks */
+
+html.dark .code-block-wrapper {
+    background: var(--arche-surface) !important;
+    border: 1px solid var(--arche-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.dark .code-block-wrapper pre,
+html.dark .code-block-wrapper pre code {
+    display: block !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Composer */
+
+html.dark .chat-form-surface,
+html.dark .chat-form-surface:focus-within {
+    background: transparent !important;
+    border: 1px solid var(--arche-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html.dark .chat-form-surface::before,
+html.dark .chat-form-surface::after {
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* Sidebar */
+
+html.dark aside[class*="sidebar-surface"] {
+    background: var(--arche-surface) !important;
+    border: 1px solid var(--arche-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Sidebar logo */
+
+html.dark aside button.matte-key {
+    background: var(--arche-active) !important;
+    border: 1px solid var(--arche-border) !important;
+    border-radius: 0 !important;
+}
+
+/* Sidebar navigation */
+
+html.dark aside button[data-slot="button"] {
+    color: var(--arche-muted) !important;
+    min-height: 34px;
+}
+
+html.dark aside button[data-slot="button"]:hover {
+    background: var(--arche-active) !important;
+    color: var(--arche-blue) !important;
+}
+
+/* Active conversation */
+
+html.dark aside button.selected-row-surface {
+    background: var(--arche-active) !important;
+    color: var(--arche-blue) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 2px 0 var(--arche-blue) !important;
+}
+
+/* Sidebar branding */
+
+html.dark aside.is-expanded::after {
+    content: "◈ ARCHE INTELLIGENCE\A LOCAL · PRIVATE";
+    white-space: pre-line;
+    display: block;
+    text-align: center;
+    color: var(--arche-purple);
+    font: 500 11px/2 "Maple Mono NF", monospace;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--arche-border);
+    padding: 12px 0 4px;
+    margin: 8px 4px;
+}
+
+/* Arche Identity */
+
+html.dark aside button.matte-key {
+    position: relative;
+    box-shadow: none !important;
+}
+
+html.dark aside button.matte-key svg {
+    opacity: 0 !important;
+}
+
+html.dark aside button.matte-key::after {
+    content: "◈";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #bb9af7;
+    font-size: 23px;
+    pointer-events: none;
+}
+/* End — Spectral Glass */

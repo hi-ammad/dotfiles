@@ -64,6 +64,19 @@ Each package has its own guide covering requirements, configuration files, deplo
 | [xsettingsd](xsettingsd/README.md) | X11 appearance |
 | [yazi](yazi/README.md) | File manager |
 
+### Arche AI — Local Intelligence
+
+Optional CPU-based local AI powered by llama.cpp.
+
+- Local inference with a 9B quantized model.
+- 32K context and hardware-tuned CPU execution.
+- Hardened, manually managed systemd service.
+- Loopback-only API with restricted external networking.
+- Spectral Glass WebUI customization.
+
+See [Arche AI documentation](arche-ai/README.md)
+for installation, benchmarks, configuration and limitations.
+
 ## Installation
 
 Target: an existing Arch Linux installation with a regular user account. The installer does not install Arch, configure a bootloader or set up a display manager. Back up existing configurations, review this repository and the package manifests, and keep the clone in a permanent directory (Stow links depend on it).

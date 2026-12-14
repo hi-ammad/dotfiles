@@ -1,0 +1,56 @@
+[Unit]
+Description=Arche AI - Private Local Intelligence
+After=local-fs.target
+
+[Service]
+Type=simple
+User=openSource
+WorkingDirectory=/tmp
+Environment=HOME=/tmp
+Environment=PATH=/usr/bin
+UMask=0077
+
+ExecStart=/home/openSource/.local/bin/llama serve \
+    --offline \
+    -m /home/openSource/.local/share/arche-ai/models/general/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf \
+    --alias Arche-AI \
+    --device none \
+    --gpu-layers 0 \
+    --threads 12 \
+    --threads-batch 12 \
+    --ctx-size 32768 \
+    --parallel 1 \
+    --poll 0 \
+    --flash-attn auto \
+    --host 127.0.0.1 \
+    --port 8081 \
+    --cors-origins localhost \
+    --no-cors-credentials \
+    --no-agent \
+    --no-ui-mcp-proxy \
+    --no-slots
+
+# Network isolation
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictAddressFamilies=AF_INET AF_INET6
+
+# Filesystem isolation
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=/home/openSource/.local/bin/llama
+BindReadOnlyPaths=/home/openSource/.local/share/arche-ai/models/general
+PrivateTmp=true
+PrivateDevices=true
+
+# Process isolation
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+
+Restart=no

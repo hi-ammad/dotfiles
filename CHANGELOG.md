@@ -2,6 +2,32 @@
 
 Notable changes to Spectral Glass are documented here.
 
+## [1.5.0] - 2026-12-14
+
+### Added
+
+- Optional Arche AI local inference environment.
+- Hardware-tuned CPU inference with 32K context.
+- Hardened systemd service with restricted networking.
+- Spectral Glass customization for the local AI WebUI.
+- Model integrity verification and benchmark documentation.
+
+### Verified
+
+- Model SHA-256 integrity.
+- CPU thread and GPU offloading benchmarks.
+- Manual service startup and shutdown.
+- Direct external network restriction.
+- Repository service matches the live configuration.
+
+### Limitations
+
+- Full-context inference performance remains unverified.
+- Browser networking is outside the service sandbox.
+- Other permitted localhost services remain accessible.
+- Fresh installation has not been reproduced independently.
+- Runtime and model weights are installed separately.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
